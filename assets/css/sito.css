@@ -11,7 +11,7 @@
 :root {
   --verde: #0E5C36;
   --verde-notte: #0A4127;
-  --tuorlo: #F4C430;
+  --tuorlo: #F6D99A;
   --calce: #F2EFE6;
   --carta: #FAF8F2;
   --ferro: #141310;
@@ -78,7 +78,7 @@ table { border-collapse: collapse; }
 
 /* ---------- tipografia ricorrente ---------- */
 .titolo-insegna {
-  font: 850 clamp(64px, 9.4vw, 156px)/.84 var(--f-insegna);
+  font: 850 clamp(64px, 7.5vw, 115px)/.84 var(--f-insegna);
   letter-spacing: -.012em;
   color: var(--verde);
 }
@@ -196,33 +196,30 @@ html[data-momento="sera"] .insegna,
 html[data-momento="sera"] .testata,
 html[data-momento="sera"] .p-inizio .indice { background: var(--verde-notte); }
 .insegna__in {
+  --mega: min(16vw, 238px);
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-template-rows: auto auto;
-  column-gap: var(--gutter);
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto auto;
+  column-gap: clamp(32px, 6vw, 92px);
   max-width: var(--max); margin-inline: auto;
-  padding: clamp(8px, 2vw, 28px) var(--margine) clamp(40px, 5vw, 80px);
-  --mega: min(30.5vw, 74svh, 470px);
+  padding: clamp(14px, 2vw, 32px) var(--margine) clamp(36px, 4vw, 60px);
 }
 .insegna__nome {
-  grid-column: 1 / -1; grid-row: 1 / 3;
-  display: grid; grid-template-columns: subgrid; grid-template-rows: subgrid;
-  font: 900 var(--mega)/.76 var(--f-insegna);
-  letter-spacing: -.018em;
-  margin-left: -.035em;
+  grid-column: 1; grid-row: 1 / 3;
+  display: grid; grid-template-rows: subgrid;
+  font: 900 var(--mega)/.78 var(--f-insegna);
+  letter-spacing: -.018em; margin-left: -.035em;
 }
-.insegna__gallo-parola { grid-column: 1 / span 9; grid-row: 1; }
-.insegna__verde-parola { grid-column: 5 / -1; grid-row: 2; justify-self: end; margin-right: -.02em; margin-top: -.035em; }
+.insegna__verde-parola { grid-row: 2; justify-self: end; margin-right: -.02em; }
 .insegna__gallo {
-  grid-column: 9 / -1; grid-row: 1; align-self: end; justify-self: end;
-  width: min(100%, calc(var(--mega) * .92));
-  color: var(--tuorlo);
-  margin-bottom: calc(var(--mega) * -.035);
-  position: relative;
+  grid-column: 1; grid-row: 1; align-self: end; justify-self: end;
+  width: calc(var(--mega) * .76); color: var(--tuorlo); position: relative;
 }
+.insegna__foto { grid-column: 2; grid-row: 1 / 4; position: relative; }
+.insegna__foto .foto__cornice { position: absolute; inset: 0; aspect-ratio: auto; }
 .insegna__gallo .gallo { width: 100%; height: auto; overflow: visible; }
-.insegna__testo { grid-column: 1 / 5; grid-row: 2; align-self: end; padding-bottom: calc(var(--mega) * .03); position: relative; z-index: 1; }
-.insegna__lede { font: 400 clamp(19px, 1.65vw, 25px)/1.38 var(--f-testo); max-width: 25em; margin-bottom: 24px; }
+.insegna__testo { grid-column: 1; grid-row: 3; margin-top: clamp(24px, 2.8vw, 42px); }
+.insegna__lede { font: 400 clamp(19px, 1.65vw, 25px)/1.32 var(--f-testo); max-width: 24em; margin-bottom: 20px; }
 .insegna__azioni { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
 
 /* il gallo canta */
@@ -251,8 +248,6 @@ html[data-momento="sera"] .p-inizio .indice { background: var(--verde-notte); }
 .foto__cornice { position: relative; overflow: hidden; background: var(--calce); aspect-ratio: var(--rapporto, 4 / 5); }
 .foto__cornice img { width: 100%; height: 100%; object-fit: cover; object-position: var(--fuoco, 50% 50%); }
 .foto__esempio { position: absolute; right: 8px; top: 8px; background: rgb(20 19 16 / .78); color: var(--calce); font: 600 12px/1 var(--f-ui); padding: 5px 7px; }
-.menu-sezione__foto { --rapporto: 32 / 9; margin-bottom: clamp(40px, 5vw, 72px); }
-@media (max-width: 560px) { .menu-sezione__foto { --rapporto: 2 / 1; } }
 .foto figcaption { font: italic 400 16px/1.35 var(--f-testo); color: var(--grigio); margin-top: 10px; }
 .foto--vuota .foto__cornice {
   background:
@@ -274,7 +269,6 @@ html[data-momento="sera"] .p-inizio .indice { background: var(--verde-notte); }
 .cucina__testo { grid-column: 8 / 13; grid-row: 1; padding-top: clamp(0px, 3vw, 48px); }
 .cucina__testo .titolo-insegna { margin-bottom: clamp(20px, 2.4vw, 36px); }
 .cucina__testo > p:not(.lede) { max-width: 30em; }
-.cucina__foto2 { grid-column: 9 / 13; grid-row: 2; --rapporto: 3 / 2; align-self: end; }
 
 .elenco-righe { margin-top: 28px; border-bottom: 1.5px solid var(--ferro); }
 .elenco-righe a {
@@ -318,26 +312,6 @@ html[data-momento="sera"] .p-inizio .indice { background: var(--verde-notte); }
 .storia__foto--b { grid-column: 8 / 10; --rapporto: 4 / 5; margin-top: clamp(40px, 8vw, 140px); }
 .storia__foto--c { grid-column: 10 / 13; --rapporto: 1 / 1; margin-top: clamp(0px, 2vw, 30px); }
 .storia__foto--b .foto__nota, .storia__foto--c .foto__nota { font-size: 13px; }
-
-/* ---------- sommario del menù ---------- */
-.sommario { background: var(--verde); color: var(--calce); padding-block: var(--sezione); transition: background-color .8s; }
-.sommario__in { row-gap: 48px; align-items: start; }
-.sommario__testa { grid-column: 1 / 6; position: sticky; top: 32px; }
-.sommario__testa .titolo-insegna { color: var(--calce); margin-bottom: 18px; }
-.sommario__testa .lede { margin-bottom: 30px; }
-.sommario__elenco { grid-column: 7 / 13; display: grid; gap: 48px; }
-.sommario__sezione h3 { font: italic 400 24px/1 var(--f-testo); color: var(--tuorlo); margin-bottom: 14px; }
-.sommario__sezione ul { border-bottom: 1px solid rgb(242 239 230 / .35); }
-.sommario__sezione a {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: baseline; gap: 18px;
-  padding: 14px 0 12px; border-top: 1px solid rgb(242 239 230 / .35);
-  text-decoration: none;
-}
-.sommario__voce { font: 700 clamp(30px, 3vw, 44px)/1 var(--f-insegna); transition: transform .3s var(--ease); }
-.sommario__conta { font: italic 400 17px var(--f-testo); opacity: .75; }
-.sommario__sezione .freccia { align-self: center; }
-.sommario__sezione a:hover .sommario__voce { transform: translateX(8px); }
-.sommario__sezione a:hover .freccia { color: var(--tuorlo); }
 
 /* ---------- orari ---------- */
 .orari { background: var(--tuorlo); padding-block: var(--sezione); }
@@ -441,10 +415,10 @@ body:has(.anteprima) .piede { padding-bottom: 28px; }
 .menu-testa { background: var(--verde); color: var(--calce); padding: clamp(20px, 3vw, 48px) 0 clamp(40px, 5vw, 72px); overflow: hidden; transition: background-color .8s; }
 html[data-momento="sera"] .menu-testa { background: var(--verde-notte); }
 .menu-testa__in { align-items: end; }
-.menu-testa__titolo { grid-column: 1 / 9; font: 900 clamp(110px, 22vw, 340px)/.8 var(--f-insegna); letter-spacing: -.02em; margin-left: -.03em; }
+.menu-testa__titolo { grid-column: 1 / 9; font: 900 clamp(110px, 10vw, 152px)/.8 var(--f-insegna); letter-spacing: -.02em; margin-left: -.03em; }
 .menu-testa__testo { grid-column: 1 / 7; margin-top: 28px; }
 .menu-testa__testo .lede { margin: 0; max-width: 22em; }
-.menu-testa__gallo { grid-column: 9 / 13; grid-row: 1 / 3; align-self: end; justify-self: end; width: min(100%, 300px); color: var(--tuorlo); }
+.menu-testa__gallo { grid-column: 9 / 13; grid-row: 1 / 3; align-self: end; justify-self: end; width: min(100%, 144px); color: var(--tuorlo); }
 
 .menu-barra {
   position: sticky; top: 0; z-index: 25;
@@ -510,9 +484,9 @@ html[data-momento="sera"] .menu-testa { background: var(--verde-notte); }
 .menu-esito:empty { display: none; }
 .menu-esito { max-width: var(--max); margin: 28px auto 0; padding-inline: var(--margine); font: 600 16px var(--f-ui); color: var(--grigio); }
 .menu-sezione { padding-top: clamp(48px, 6vw, 96px); }
-.menu-sezione--pizzeria { background: var(--calce); margin-top: clamp(48px, 6vw, 96px); padding-top: 0; padding-bottom: clamp(40px, 5vw, 80px); }
+.menu-sezione--pizzeria { background: var(--calce); margin-top: 24px; padding-bottom: clamp(40px, 5vw, 80px); }
 .menu-sezione__testa { align-items: baseline; margin-bottom: clamp(24px, 3vw, 48px); }
-.menu-sezione__titolo { grid-column: 1 / 8; font: 900 clamp(84px, 13vw, 210px)/.8 var(--f-insegna); color: var(--verde); letter-spacing: -.02em; margin-left: -.03em; }
+.menu-sezione__titolo { grid-column: 1 / 8; font: 900 clamp(84px, 7vw, 110px)/.8 var(--f-insegna); color: var(--verde); letter-spacing: -.02em; margin-left: -.03em; }
 .menu-sezione__sotto { grid-column: 8 / 13; font: italic 400 clamp(21px, 1.9vw, 27px)/1.3 var(--f-testo); }
 
 .categoria { padding-block: clamp(28px, 3vw, 44px); align-items: start; }
@@ -526,6 +500,8 @@ html[data-momento="sera"] .menu-testa { background: var(--verde-notte); }
 .piatto__riga { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
 .piatto__nome { font: 700 20px/1.25 var(--f-ui); letter-spacing: -.003em; }
 .piatto__prezzo { font: 650 19px var(--f-ui); font-variant-numeric: tabular-nums; flex: none; }
+.piatto__prezzo { color: var(--verde); text-align: right; }
+.piatto__prezzo small { display: block; font: 500 12px/1.1 var(--f-ui); color: var(--grigio); }
 .piatto__desc { font: 400 17.5px/1.45 var(--f-testo); color: var(--grigio); margin-top: 4px; max-width: 34em; }
 .piatto__segni { display: flex; gap: 14px; margin-top: 8px; font: 650 13.5px/1 var(--f-ui); color: var(--grigio); }
 .segno { display: inline-flex; align-items: center; gap: 6px; }
@@ -574,16 +550,9 @@ html[data-momento="sera"] .menu-testa { background: var(--verde-notte); }
   body.indice-aperto .testata { position: fixed; inset: 0 0 auto; }
   .marchio__nome { font-size: 28px; }
 
-  .insegna__in { --mega: min(37vw, 60svh); padding-top: 4px; grid-template-rows: auto auto auto; }
-  .insegna__nome { grid-row: 1 / 3; }
-  .insegna__gallo-parola { grid-column: 1 / -1; }
-  .insegna__verde-parola { grid-column: 1 / -1; justify-self: end; }
-  .insegna__gallo { grid-column: 8 / -1; width: calc(var(--mega) * .7); margin-bottom: calc(var(--mega) * .02); }
-  .insegna__testo { grid-column: 1 / -1; grid-row: 3; margin-top: 36px; }
 
   .cucina__foto { grid-column: 1 / -1; grid-row: auto; }
   .cucina__testo { grid-column: 1 / -1; grid-row: auto; padding-top: 0; }
-  .cucina__foto2 { grid-column: 4 / -1; grid-row: auto; }
   .cucina__in { row-gap: 40px; }
 
   .pizzeria__foto { --rapporto: 4 / 3; }
@@ -596,7 +565,6 @@ html[data-momento="sera"] .menu-testa { background: var(--verde-notte); }
   .storia__foto--b { grid-column: 1 / 7; margin-top: 32px; }
   .storia__foto--c { grid-column: 7 / -1; margin-top: 96px; }
 
-  .sommario__testa, .sommario__elenco { grid-column: 1 / -1; position: static; }
   .orari__ora, .orari__tabella { grid-column: 1 / -1; }
 
   .dove__indirizzo { grid-column: 1 / -1; }
@@ -623,9 +591,19 @@ html[data-momento="sera"] .menu-testa { background: var(--verde-notte); }
   .barra svg { width: 22px; height: 22px; }
 
   /* menù */
-  .menu-testa__titolo { grid-column: 1 / 10; }
+  .menu-testa { padding: 6px 0 16px; }
+  .menu-testa__titolo { grid-column: 1 / 10; font-size: 58px; }
+  .menu-testa__testo .lede, .menu-sezione__sotto { display: none; }
+  .menu-testa__testo, .menu-testa__testo .nota-anteprima { margin-top: 6px; }
+  .menu-strumenti { gap: 8px; padding-block: 12px 4px; }
+  .menu-sezione { padding-top: 14px; }
+  .menu-sezione--pizzeria { margin-top: 0; }
+  .menu-sezione__titolo { font-size: 42px; }
+  .categoria { padding-block: 12px; }
+  .categoria__titolo { font-size: 29px; }
+  .menu-esito { margin-top: 12px; }
   .menu-testa__testo { grid-column: 1 / -1; }
-  .menu-testa__gallo { grid-column: 9 / -1; grid-row: 1; width: 100%; max-width: 160px; }
+  .menu-testa__gallo { grid-column: 9 / -1; grid-row: 1; width: 100%; max-width: 52px; }
   .menu-barra__in { grid-template-columns: minmax(0, 1fr); padding-block: 10px 0; gap: 4px; }
   .interruttore { display: grid; }
   .categoria__testa, .piatti { grid-column: 1 / -1; }
@@ -636,16 +614,19 @@ html[data-momento="sera"] .menu-testa { background: var(--verde-notte); }
 }
 
 
+@media (max-width: 760px) {
+  .insegna__in { --mega: min(35vw, 182px); grid-template-columns: 1fr; padding-block: 8px 0; }
+  .insegna__foto { grid-column: 1; grid-row: 4; margin: 24px calc(-1 * var(--margine)) 0; height: clamp(188px, 58vw, 310px); }
+  .insegna__testo { margin-top: 22px; }
+  .insegna__lede { margin-bottom: 14px; }
+}
 @media (max-width: 560px) {
+  .insegna__azioni { gap: 10px 18px; }
+  .insegna__azioni .bottone { min-height: 48px; padding: 12px 14px; font-size: 16px; }
+  .insegna__azioni .link-freccia { font-size: 16px; }
   body { font-size: 18px; }
   .striscia { font-size: 14px; }
   .solo-largo { display: none; }
-  .insegna__in { --mega: 41.5vw; }
-  .insegna__gallo { grid-column: 7 / -1; }
-  .insegna__azioni { flex-direction: column; align-items: stretch; }
-  .insegna__azioni .bottone { justify-content: space-between; }
-  .insegna__azioni .link-freccia { align-self: start; }
-  .cucina__foto2 { grid-column: 3 / -1; }
   .storia__foto--b { grid-column: 1 / 8; }
   .storia__foto--c { grid-column: 8 / -1; margin-top: 64px; }
   .orari table { font-size: 17px; }

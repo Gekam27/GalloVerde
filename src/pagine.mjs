@@ -36,10 +36,11 @@ ${testata(ctx, 'inizio')}
     <div class="insegna__in">
       <h1 id="insegna-titolo" class="insegna__nome"><span class="insegna__gallo-parola">Gallo</span> <span class="insegna__verde-parola">Verde</span></h1>
       <div class="insegna__gallo">${gallo(ctx.galloSVG, { disegna: true })}</div>
+      ${foto(ctx, 'sala', { classe: 'insegna__foto', priorita: true, didascalia: false, sizes: '(max-width: 760px) 100vw, 46vw' })}
       <div class="insegna__testo">
-        <p class="insegna__lede">Ristorante e pizzeria a Gattico, vicino al Lago&nbsp;Maggiore. Cucina mediterranea, pesce e pizze dal forno a&nbsp;legna, in famiglia da ${esc(sito.storia.anni)}.</p>
+        <p class="insegna__lede">Ristorante e pizzeria a Gattico, vicino al Lago&nbsp;Maggiore. In famiglia da ${esc(sito.storia.anni)}.</p>
         <p class="insegna__azioni">
-          <a class="bottone" href="tel:${t0.tel}"><span>Prenota un tavolo</span><span class="bottone__num">${esc(t0.numero)}</span></a>
+          <a class="bottone" href="tel:${t0.tel}"><span>Prenota un tavolo</span></a>
           <a class="link-freccia link-freccia--chiaro" href="menu.html">Sfoglia il menù ${freccia}</a>
         </p>
       </div>
@@ -57,7 +58,6 @@ ${testata(ctx, 'inizio')}
           ${cucina.categorie.map((c) => `<li><a href="menu.html#${c.id}"><span>${esc(c.titolo)}</span>${freccia}</a></li>`).join('')}
         </ul>
       </div>
-      ${foto(ctx, 'sala', { classe: 'cucina__foto2', sizes: '(min-width: 900px) 25vw, 60vw' })}
     </div>
   </section>
 
@@ -87,25 +87,6 @@ ${testata(ctx, 'inizio')}
         ${foto(ctx, 'famiglia', { classe: 'storia__foto storia__foto--a', sizes: '(min-width: 900px) 30vw, 90vw' })}
         ${foto(ctx, 'archivio1', { classe: 'storia__foto storia__foto--b', sizes: '(min-width: 900px) 20vw, 60vw' })}
         ${foto(ctx, 'archivio2', { classe: 'storia__foto storia__foto--c', sizes: '(min-width: 900px) 20vw, 60vw' })}
-      </div>
-    </div>
-  </section>
-
-  <section class="sommario" aria-labelledby="sommario-titolo">
-    <div class="sommario__in griglia">
-      <div class="sommario__testa">
-        <h2 id="sommario-titolo" class="titolo-insegna">Il menù</h2>
-        <p class="lede">Dalla cucina e dal forno a legna.</p>
-        <a class="bottone bottone--calce" href="menu.html"><span>Apri il menù completo</span>${freccia}</a>
-      </div>
-      <div class="sommario__elenco">
-        ${menu.sezioni.map((s) => `
-        <div class="sommario__sezione">
-          <h3>${esc(s.titolo)}</h3>
-          <ul>
-            ${s.categorie.map((c) => `<li><a href="menu.html#${c.id}"><span class="sommario__voce">${esc(c.titolo)}</span><span class="sommario__conta">${c.piatti.length} ${s.id === 'pizzeria' ? (c.piatti.length === 1 ? 'pizza' : 'pizze') : (c.piatti.length === 1 ? 'piatto' : 'piatti')}</span>${freccia}</a></li>`).join('')}
-          </ul>
-        </div>`).join('')}
       </div>
     </div>
   </section>
@@ -177,13 +158,14 @@ ${coda(ctx, 'inizio')}`;
 /* ------------------------------------------------------------------ */
 /* Menù                                                                */
 /* ------------------------------------------------------------------ */
-const piatto = (p, sezione) => {
+const piatto = (p, demo) => {
+  const valore = demo ? p.prezzoDemo : p.prezzo;
   const segni = (p.segni || []).filter((s) => SEGNI[s]);
   const testoRicerca = [p.nome, p.descrizione, ...segni].join(' ').toLowerCase();
   return `<li class="piatto" data-cerca="${esc(testoRicerca)}" data-segni="${segni.join(' ')}">
     <div class="piatto__riga">
       <h4 class="piatto__nome">${esc(p.nome)}</h4>
-      ${p.prezzo != null ? `<span class="piatto__prezzo"><span class="visivamente-nascosto">Prezzo: </span>${prezzo(p.prezzo)}</span>` : ''}
+      ${valore != null ? `<span class="piatto__prezzo"><span class="visivamente-nascosto">Prezzo: </span>${prezzo(valore)}&nbsp;€${demo ? '<small>esempio</small>' : ''}</span>` : ''}
     </div>
     ${p.descrizione ? `<p class="piatto__desc">${esc(p.descrizione)}</p>` : ''}
     ${segni.length ? `<p class="piatto__segni">${segni.map((s) => `<span class="segno segno--${s}">${SEGNI[s]}</span>`).join('')}</p>` : ''}
@@ -193,6 +175,7 @@ const piatto = (p, sezione) => {
 const menuPagina = (ctx) => {
   const { sito, menu } = ctx;
   const t0 = sito.telefoni[0];
+  const demo = menu.esempio && sito.anteprima;
   const tutte = menu.sezioni.flatMap((s) => s.categorie.map((c) => ({ ...c, sezione: s.id })));
   return `${head(ctx, {
     titolo: `Menù · ${sito.nomeCompleto}`,
@@ -207,7 +190,7 @@ ${testata(ctx, 'menu')}
       <h1 class="menu-testa__titolo">Il menù</h1>
       <div class="menu-testa__testo">
         <p class="lede">Cucina mediterranea, specialità di pesce e pizze cotte nel forno a&nbsp;legna.</p>
-        ${menu.esempio && sito.anteprima ? '<p class="nota-anteprima nota-anteprima--scura">Menù di esempio: piatti indicativi in attesa del menù reale.</p>' : ''}
+        ${demo ? '<p class="nota-anteprima nota-anteprima--scura">Piatti e prezzi di esempio.</p>' : ''}
       </div>
       ${gallo(ctx.galloSVG, { classe: 'menu-testa__gallo' })}
     </div>
@@ -243,7 +226,6 @@ ${testata(ctx, 'menu')}
     <p class="menu-esito" data-esito aria-live="polite"></p>
     ${menu.sezioni.map((s) => `
     <section class="menu-sezione menu-sezione--${s.id}" id="${s.id}" aria-labelledby="t-${s.id}" data-sezione="${s.id}">
-      ${s.id === 'pizzeria' ? foto(ctx, 'legna', { classe: 'menu-sezione__foto', sizes: '100vw', didascalia: false }) : ''}
       <header class="menu-sezione__testa griglia">
         <h2 id="t-${s.id}" class="menu-sezione__titolo">${esc(s.titolo)}</h2>
         <p class="menu-sezione__sotto">${esc(s.sottotitolo)}</p>
@@ -255,7 +237,7 @@ ${testata(ctx, 'menu')}
           <p class="categoria__conta">${c.piatti.length} ${s.id === 'pizzeria' ? 'pizze' : 'piatti'}</p>
         </div>
         <ul class="piatti">
-          ${c.piatti.map((p) => piatto(p, s.id)).join('')}
+          ${c.piatti.map((p) => piatto(p, demo)).join('')}
         </ul>
       </section>`).join('')}
     </section>`).join('')}
@@ -274,7 +256,7 @@ ${testata(ctx, 'menu')}
       </div>
       <div>
         <h2 class="titolo-piccolo">Prezzi</h2>
-        <p>${menu.coperto != null ? `Coperto ${prezzo(menu.coperto)} €. ` : ''}${esc(menu.notaPrezzi)}${menu.aggiornato ? ` Menù aggiornato al ${esc(menu.aggiornato)}.` : ''}</p>
+        <p>${menu.coperto != null ? `Coperto ${prezzo(menu.coperto)} €. ` : ''}${demo ? 'Gli importi sono dimostrativi. Chiedi al ristorante il listino in vigore.' : esc(menu.notaPrezzi)}${menu.aggiornato ? ` Menù aggiornato al ${esc(menu.aggiornato)}.` : ''}</p>
       </div>
       <div>
         <h2 class="titolo-piccolo">Prenota</h2>

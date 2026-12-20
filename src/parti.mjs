@@ -1,7 +1,14 @@
 // Parti comuni a tutte le pagine.
 import { esc, jsonLD, indirizzoRiga, linkMappe, orariRaggruppati, giorniChiusura, GIORNI } from './dati.mjs';
 
-const ASSET_V = '2';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+
+const versione = path => createHash('sha256')
+  .update(readFileSync(new URL('../assets/' + path, import.meta.url)))
+  .digest('hex').slice(0, 12);
+const CSS_V = versione('css/sito.css');
+const JS_V = versione('js/sito.js');
 
 // Il gallo: disegno a linea (assets/img/gallo.svg). Con disegna=true ogni tratto viene animato.
 export const gallo = (svg, { classe = '', disegna = false, etichetta = '' } = {}) => {
@@ -61,7 +68,7 @@ ${pagina === '404' ? `<base href="${esc(radice)}">\n` : ''}${sito.anteprima ? '<
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/sofia-sans-extra-condensed.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/sofia-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/sito.css?v=${ASSET_V}">
+<link rel="stylesheet" href="assets/css/sito.css?v=${CSS_V}">
 <script type="application/ld+json">${jsonLD(sito)}</script>
 <script>document.documentElement.classList.add('js')</script>
 </head>`;
@@ -183,7 +190,7 @@ export const etichettaAnteprima = (ctx) => ctx.sito.anteprima
 export const coda = (ctx, attiva) => `${barra(ctx, attiva)}
 ${etichettaAnteprima(ctx)}
 ${datiOrari(ctx.sito)}
-<script src="assets/js/sito.js?v=${ASSET_V}" defer></script>
+<script src="assets/js/sito.js?v=${JS_V}" defer></script>
 </body>
 </html>
 `;

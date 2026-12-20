@@ -1,7 +1,7 @@
 // Parti comuni a tutte le pagine.
 import { esc, jsonLD, indirizzoRiga, linkMappe, orariRaggruppati, giorniChiusura, GIORNI } from './dati.mjs';
 
-const ASSET_V = '1';
+const ASSET_V = '2';
 
 // Il gallo: disegno a linea (assets/img/gallo.svg). Con disegna=true ogni tratto viene animato.
 export const gallo = (svg, { classe = '', disegna = false, etichetta = '' } = {}) => {
@@ -38,11 +38,13 @@ export const head = (ctx, { titolo, descrizione, pagina }) => {
   const { sito } = ctx;
   const base = sito.url.replace(/\/$/, '');
   const url = pagina === 'index' ? `${base}/` : `${base}/${pagina}.html`;
+  // La 404 può essere servita a qualsiasi profondità: <base> tiene validi i percorsi relativi
+  const radice = `${new URL(sito.url).pathname.replace(/\/?$/, '/')}`;
   return `<!DOCTYPE html>
 <html lang="it" data-momento="giorno">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+${pagina === '404' ? `<base href="${esc(radice)}">\n` : ''}${sito.anteprima ? '<meta name="robots" content="noindex">\n' : ''}<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(titolo)}</title>
 <meta name="description" content="${esc(descrizione)}">
 <link rel="canonical" href="${url}">

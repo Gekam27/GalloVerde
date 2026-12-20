@@ -6,6 +6,18 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const riduci = matchMedia('(prefers-reduced-motion: reduce)');
 
+  // Con <base> (pagina 404) i link "#..." punterebbero alla home: restano sulla pagina
+  if ($('base')) {
+    $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+      const meta = document.getElementById(a.getAttribute('href').slice(1));
+      if (!meta) return;
+      e.preventDefault();
+      if (!meta.hasAttribute('tabindex')) meta.setAttribute('tabindex', '-1');
+      meta.focus({ preventScroll: true });
+      meta.scrollIntoView({ behavior: riduci.matches ? 'auto' : 'smooth' });
+    }));
+  }
+
   /* ------------------------------------------------------------------
      Aperto adesso? Calcolato con l'ora italiana, dai dati in pagina.
      ------------------------------------------------------------------ */

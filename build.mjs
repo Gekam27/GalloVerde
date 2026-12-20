@@ -1,6 +1,6 @@
 // Gallo Verde: build statico senza dipendenze.
 // Legge content/*.json, genera le pagine in dist/ e copia gli asset.
-// Uso: node build.mjs
+// Uso: node build.mjs  (facoltativo: SITO_URL=https://.../ per un indirizzo diverso)
 
 import { readFile, writeFile, mkdir, cp, rm, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -12,6 +12,9 @@ const out = join(root, 'dist');
 
 const leggiJSON = async (p) => JSON.parse(await readFile(join(root, p), 'utf8'));
 const sito = await leggiJSON('content/sito.json');
+// Indirizzo pubblico del sito: per un'anteprima (es. GitHub Pages) si passa SITO_URL,
+// ad esempio SITO_URL=https://utente.github.io/GalloVerde/ node build.mjs
+if (process.env.SITO_URL) sito.url = process.env.SITO_URL.replace(/\/?$/, '/');
 const menu = await leggiJSON('content/menu.json');
 const galloSVG = await readFile(join(root, 'assets/img/gallo.svg'), 'utf8');
 const immagini = existsSync(join(root, 'assets/img/foto/manifest.json'))

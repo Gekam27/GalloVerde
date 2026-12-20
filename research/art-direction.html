@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallo Verde art direction</title>
+<meta name="claude:search" content="Visual research and four art directions for redesigning the website of a family-run Italian restaurant and pizzeria. Each direction has a live homepage mock-up, a phone mock-up, a colour palette with hex values, font pairings, photography and motion notes, and strengths and weaknesses. Reads like a design studio's creative brief or pitch deck for a restaurant brand.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Hanken+Grotesk:wght@400..800&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Instrument+Sans:wdth,wght@75..100,400..700&family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Sofia+Sans+Extra+Condensed:wght@500..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1411);--ink:light-dark(#171a17,#e9ece8);--mute:light-dark(#5b615b,#a3aba4);
+--rule:light-dark(#dcdfdb,#2a322c);--green:light-dark(#0e5c36,#7cc49b);--field:light-dark(#0e5c36,#0b2e1d);--soft:light-dark(#f1f4f1,#161d18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.58 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:500;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,6vw,76px);letter-spacing:-.02em}
+h2{font-size:clamp(32px,4.4vw,52px);letter-spacing:-.015em}
+h3{font-size:22px;line-height:1.2;font-weight:600}
+p{margin:0 0 .8em}
+a{color:inherit;text-underline-offset:3px}
+img{max-width:100%}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack th,.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:84px;text-align:start}.stack th{padding-inline-start:0}.stack td::before{content:attr(data-l);float:inline-start;width:76px;margin-inline-start:-84px;color:var(--mute);font-size:14px}.stack td:empty{display:none}}
+.lede{font-family:Newsreader,Georgia,serif;font-size:clamp(20px,2.2vw,26px);line-height:1.35;max-width:34em}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+
+/* cover */
+.cover{background:var(--field);color:#f2efe6}
+.cover .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end}
+.cover h1{color:#f2efe6}
+.cover .lede{color:#dfe9e2;margin-top:22px}
+.verdict{border-top:2px solid #f4c430;padding-top:18px}
+.verdict h3{color:#f4c430;font-family:"Instrument Sans",sans-serif;font-size:15px;font-weight:600;margin-bottom:6px}
+.verdict p{font-size:17px}
+.verdict ol{margin:0;padding-left:1.2em}
+.verdict li{margin-bottom:6px}
+.cover .rooster{width:min(260px,60%);color:#f4c430;display:block;margin-bottom:28px}
+
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav.toc .row{display:flex;gap:26px;padding:14px max(5vw,16px);white-space:nowrap;max-width:1340px;margin-inline:auto}
+nav.toc a{text-decoration:none;font-size:15px;color:var(--mute)}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--ink);text-decoration:underline}
+@media(max-width:900px){nav.toc{position:static}}
+
+/* facts */
+.facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px)}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
+th{font-weight:600;white-space:nowrap}
+td.src{color:var(--mute);font-size:14px}
+.flag{color:#b5521b;font-weight:600}
+:root[data-theme=dark] .flag{color:#f0a070}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .flag{color:#f0a070}}
+
+/* research */
+.refs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 40px;margin-top:36px}
+.ref{border-top:1px solid var(--ink);padding:16px 0 26px}
+.ref h3{font-size:21px}
+.ref .who{font-size:14px;color:var(--mute);margin:4px 0 10px}
+.ref .take{font-size:15.5px}
+.ref .take b{color:var(--green)}
+.note{background:var(--soft);padding:18px 20px;font-size:15px;max-width:60em;margin-top:28px}
+
+/* direction bands */
+.dir{position:relative}
+.dir .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:end;margin-bottom:clamp(24px,3vw,40px)}
+.dir .kicker{font-size:15px;opacity:.75;margin-bottom:10px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 248px;gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}.stage .phone{justify-self:center}}
+.frame{border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.14)}
+.frame .bar{height:26px;background:#e6e6e3;display:flex;align-items:center;gap:6px;padding-left:10px}
+.frame .bar i{width:9px;height:9px;border-radius:50%;background:#c4c4bf}
+.mock{container-type:inline-size;aspect-ratio:16/10.5;position:relative;overflow:hidden}
+.phone{width:248px;border-radius:30px;padding:8px;background:#121212}
+.phone .scr{container-type:inline-size;aspect-ratio:9/18.5;border-radius:23px;overflow:hidden;position:relative}
+.cap{font-size:13.5px;margin-top:10px;opacity:.75}
+.specs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:28px 40px;margin-top:clamp(32px,4vw,56px)}
+.specs h3{font-family:"Instrument Sans",sans-serif;font-size:15px;font-weight:700;margin-bottom:8px}
+.specs p,.specs li{font-size:15.5px}
+.specs ul{margin:0;padding-left:1.1em}
+.sw{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.sw div{flex:1 1 90px;font-size:13px;line-height:1.3}
+.sw span{display:block;height:54px;margin-bottom:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.spec-type .big{font-size:40px;line-height:1;margin:2px 0 6px}
+.pros-cons{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;grid-column:1/-1}
+@media(max-width:700px){.pros-cons,.dir .head,.facts,.cover .wrap{grid-template-columns:minmax(0,1fr)}}
+.test{grid-column:1/-1;padding-top:16px;border-top:1px solid currentColor;font-size:16px}
+.test b{font-weight:700}
+
+/* ---------- D1 Editoriale ---------- */
+.d1{background:#f5f3ee;color:#1c1b18}
+.d1 h2,.d1 h3{color:#1c1b18}
+.m1{background:#f5f3ee;color:#1c1b18;font-family:"Instrument Sans",sans-serif}
+.m1 .top{display:flex;justify-content:space-between;padding:1.6cqw 3cqw;font-size:1.25cqw;border-bottom:1px solid #1c1b18}
+.m1 .mast{font-family:Newsreader,serif;font-weight:400;font-size:15.5cqw;line-height:.86;letter-spacing:-.045em;padding:1.4cqw 2.6cqw .6cqw;font-optical-sizing:auto}
+.m1 .mast em{font-style:italic;color:#1f4d36}
+.m1 .sub{display:flex;justify-content:space-between;align-items:baseline;padding:.8cqw 3cqw;border-top:3px double #1c1b18;border-bottom:1px solid #1c1b18;font-size:1.35cqw}
+.m1 .sub nav{display:flex;gap:2.4cqw}
+.m1 .body{display:grid;grid-template-columns:7fr 3fr 3fr;gap:2.4cqw;padding:2.2cqw 3cqw}
+.m1 .ph{background:linear-gradient(160deg,#c8a27a,#7a4a2c 70%,#3e2617);height:35cqw;position:relative}
+.m1 .ph span,.m4 .ph span,.m2 .ph span,.m3 .ph span{position:absolute;left:1cqw;bottom:.8cqw;font:italic 1.2cqw/1.3 Newsreader,serif;color:#fff;opacity:.92;max-width:80%}
+.m1 .col{font-size:1.3cqw;line-height:1.45;border-left:1px solid #cfcac0;padding-left:1.6cqw}
+.m1 .col h4{font:italic 500 2.3cqw/1.05 Newsreader,serif;margin:0 0 1cqw}
+.m1 .col .k{font-weight:600;color:#1f4d36}
+.m1 .col a{color:#3a6386}
+.p1{background:#f5f3ee;color:#1c1b18;font-family:"Instrument Sans",sans-serif}
+.p1 .top{font-size:4.5cqw;padding:12cqw 6cqw 2cqw;display:flex;justify-content:space-between;border-bottom:1px solid #1c1b18}
+.p1 .mast{font:400 23cqw/.85 Newsreader,serif;letter-spacing:-.04em;padding:3cqw 5cqw}
+.p1 .mast em{color:#1f4d36}
+.p1 .today{margin:3cqw 6cqw;border:1px solid #1c1b18;padding:4cqw;font-size:5cqw;line-height:1.35}
+.p1 .today b{display:block;font:italic 500 7cqw Newsreader,serif}
+.p1 .ph{margin:0 6cqw;height:48cqw;background:linear-gradient(160deg,#c8a27a,#7a4a2c 70%,#3e2617)}
+.p1 .lede{font:italic 6cqw/1.3 Newsreader,serif;padding:4cqw 6cqw}
+
+/* ---------- D2 Comanda ---------- */
+.d2{background:#fdfcf9;color:#1a1a1a}
+.d2 h2,.d2 h3{color:#1a1a1a}
+.m2{background:#e9e6df;font-family:Archivo,sans-serif;color:#1a1a1a}
+.m2 .tabs{display:flex;gap:.6cqw;padding:2cqw 4cqw 0}
+.m2 .tabs span{background:#fdfcf9;padding:.9cqw 2cqw;font:600 1.35cqw Archivo,sans-serif;border-radius:.6cqw .6cqw 0 0}
+.m2 .tabs span.on{background:#f3cfc6}
+.m2 .pad{position:absolute;inset:6cqw 4cqw -2cqw 4cqw;background:#fdfcf9;display:grid;grid-template-columns:1.2fr 1fr;gap:3cqw;padding:3cqw}
+.m2 .pad::before{content:"";position:absolute;left:0;right:0;top:0;height:1.2cqw;background:radial-gradient(circle at .6cqw .6cqw,#e9e6df .35cqw,transparent .4cqw) 0 0/1.6cqw 1.2cqw}
+.m2 .stamp{display:inline-block;border:.35cqw solid #1e6b45;color:#1e6b45;font:900 4.2cqw/1 Archivo,sans-serif;font-stretch:125%;padding:.8cqw 1.6cqw;transform:rotate(-3deg);letter-spacing:.02em}
+.m2 h5{font:800 5.6cqw/.95 Archivo,sans-serif;font-stretch:112%;margin:3cqw 0 1.6cqw;letter-spacing:-.02em}
+.m2 .meta{font:1.35cqw/1.5 "IBM Plex Mono",monospace;color:#27348b}
+.m2 .ticket{position:relative;align-self:start}
+.m2 .ticket .sheet{position:absolute;inset:0;background:#f3cfc6;transform:translate(1.2cqw,1.2cqw) rotate(1.5deg)}
+.m2 .ticket .front{position:relative;background:#fff;border:1px solid #d8d3c8;padding:2cqw;height:100%}
+.m2 .ticket .no{display:flex;justify-content:space-between;font:600 1.3cqw Archivo,sans-serif;border-bottom:1px solid #1a1a1a;padding-bottom:.8cqw}
+.m2 .ticket .no b{color:#c0392b;font-family:"IBM Plex Mono",monospace;font-weight:500}
+.m2 .line{display:grid;grid-template-columns:5cqw 1fr;border-bottom:1px solid #dcd7cc;font:1.45cqw/2.9cqw Archivo,sans-serif}
+.m2 .line i{font:italic 1.8cqw/2.9cqw "IBM Plex Mono",monospace;color:#27348b}
+.m2 .call{margin-top:1.6cqw;background:#27348b;color:#fff;font:700 1.5cqw Archivo,sans-serif;padding:1.2cqw 1.6cqw;display:flex;justify-content:space-between}
+.p2{background:#fdfcf9;font-family:Archivo,sans-serif;color:#1a1a1a}
+.p2 .hd{padding:13cqw 6cqw 4cqw;display:flex;justify-content:space-between;align-items:center}
+.p2 .stamp{border:1.2cqw solid #1e6b45;color:#1e6b45;font:900 6.4cqw/1 Archivo,sans-serif;font-stretch:125%;padding:2cqw 3cqw;transform:rotate(-3deg)}
+.p2 .menu{font:600 4.6cqw Archivo,sans-serif}
+.p2 .rows{margin:0 6cqw}
+.p2 .line{display:grid;grid-template-columns:11cqw 1fr;border-bottom:1px solid #dcd7cc;font:5.2cqw/11cqw Archivo,sans-serif}
+.p2 .line i{font:italic 5.6cqw/11cqw "IBM Plex Mono",monospace;color:#27348b}
+.p2 .line.h{font-weight:700;border-bottom:1.5px solid #1a1a1a}
+.p2 .dock{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;font:700 5cqw Archivo,sans-serif}
+.p2 .dock span{padding:5cqw;text-align:center;background:#27348b;color:#fff}
+.p2 .dock span+span{background:#f3cfc6;color:#1a1a1a}
+
+/* ---------- D3 Insegna ---------- */
+.d3{background:#0e5c36;color:#f2efe6}
+.d3 h2,.d3 h3{color:#f2efe6}
+.d3 .frame{box-shadow:0 0 0 1px rgba(255,255,255,.2)}
+.m3{background:#0e5c36;color:#f2efe6;font-family:"Sofia Sans Extra Condensed",sans-serif}
+.m3 .strip{background:#f4c430;color:#141310;display:flex;justify-content:space-between;font:700 1.6cqw "Sofia Sans Extra Condensed",sans-serif;padding:.8cqw 3cqw}
+.m3 .nav{position:absolute;right:3cqw;top:5cqw;display:flex;gap:2.6cqw;font:700 2.2cqw "Sofia Sans Extra Condensed",sans-serif}
+.m3 .nav span:last-child{background:#f2efe6;color:#0e5c36;padding:0 1.2cqw}
+.m3 .word{position:absolute;left:2cqw;top:6.5cqw;font-weight:900;font-size:25.5cqw;line-height:.78;letter-spacing:-.01em;white-space:nowrap}
+.m3 .word span{display:block}
+.m3 .word span+span{padding-left:21cqw}
+.m3 svg{position:absolute;right:6cqw;top:7cqw;width:19cqw;color:#f4c430}
+.m3 .board{position:absolute;left:0;right:0;bottom:0;height:17.5cqw;background:#f2efe6;color:#141310;display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:3cqw;padding:2cqw 3cqw}
+.m3 .board h6{font:italic 500 2.6cqw/1 "Bodoni Moda",serif;margin:0 0 1cqw;color:#0e5c36}
+.m3 .board p{font:600 1.75cqw/1.35 "Sofia Sans Extra Condensed",sans-serif;margin:0;letter-spacing:.01em}
+.m3 .board .rule{display:flex;justify-content:space-between;border-bottom:1px solid #141310;font:700 1.9cqw/2.8cqw "Sofia Sans Extra Condensed",sans-serif}
+.p3{background:#0e5c36;color:#f2efe6;font-family:"Sofia Sans Extra Condensed",sans-serif}
+.p3 .strip{background:#f4c430;color:#141310;font:700 5.5cqw "Sofia Sans Extra Condensed",sans-serif;padding:11cqw 6cqw 2.5cqw}
+.p3 .word{font:900 44cqw/.78 "Sofia Sans Extra Condensed",sans-serif;padding:5cqw 4cqw 0;letter-spacing:-.01em}
+.p3 svg{width:40cqw;color:#f4c430;margin:4cqw 0 0 50cqw;display:block}
+.p3 .it{font:italic 7cqw/1.15 "Bodoni Moda",serif;padding:2cqw 6cqw}
+.p3 .dock{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr 1fr;font:800 5.4cqw "Sofia Sans Extra Condensed",sans-serif;background:#f2efe6;color:#0e5c36}
+.p3 .dock span{padding:5cqw 0;text-align:center;border-left:1px solid #0e5c36}
+.p3 .dock span:first-child{border:0}
+
+/* ---------- D4 Orario ---------- */
+.d4{background:#ffffff;color:#111}
+.d4 h2,.d4 h3{color:#111}
+.m4{--b:#fff;--i:#111;--g:#2d6a4f;--l:#e5e5e2;background:var(--b);color:var(--i);font-family:"Hanken Grotesk",sans-serif;transition:background .6s,color .6s}
+.m4.dusk{--b:#1c2431;--i:#f1ede4;--g:#e9b872;--l:#33405a}
+.m4 .grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(12,1fr);gap:0 1.6cqw;padding:0 3cqw;pointer-events:none}
+.m4 .grid i{border-inline:1px solid var(--l);opacity:.6}
+.m4 .top{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:0 1.6cqw;padding:2.2cqw 3cqw;font:600 1.4cqw "Hanken Grotesk",sans-serif}
+.m4 .top b{grid-column:1/5;font-weight:800}
+.m4 .top span{grid-column:span 2}
+.m4 .now{position:absolute;left:3cqw;top:9cqw;width:52cqw}
+.m4 .now small{display:block;font:600 1.5cqw "Hanken Grotesk",sans-serif;color:var(--g);margin-bottom:1cqw;font-variant-numeric:tabular-nums}
+.m4 .now strong{display:block;font:800 9.5cqw/.9 "Hanken Grotesk",sans-serif;letter-spacing:-.045em}
+.m4 .now p{font:500 2.4cqw/1.2 "Hanken Grotesk",sans-serif;margin-top:1.6cqw;max-width:40cqw}
+.m4 .ph{position:absolute;right:3cqw;top:9cqw;width:36.4cqw;height:31cqw;background:linear-gradient(200deg,#5b6b78,#2b3540)}
+.m4.dusk .ph{background:radial-gradient(circle at 40% 70%,#ffb15a,#c2501f 30%,#3a1a10 70%)}
+.m4 .idx{position:absolute;left:3cqw;right:3cqw;bottom:2.4cqw;display:grid;grid-template-columns:repeat(12,1fr);gap:0 1.6cqw;border-top:1.5px solid var(--i)}
+.m4 .idx div{grid-column:span 3;padding-top:1.1cqw;font:700 2.2cqw/1.1 "Hanken Grotesk",sans-serif}
+.m4 .idx div small{display:block;font:500 1.25cqw/1.4 "Hanken Grotesk",sans-serif;opacity:.7;margin-top:.5cqw}
+.p4{--b:#fff;--i:#111;--g:#2d6a4f;background:var(--b);color:var(--i);font-family:"Hanken Grotesk",sans-serif}
+.p4.dusk{--b:#1c2431;--i:#f1ede4;--g:#e9b872}
+.p4 .top{padding:13cqw 6cqw 0;font:800 5cqw "Hanken Grotesk",sans-serif}
+.p4 small{display:block;padding:10cqw 6cqw 2cqw;font:600 4.6cqw "Hanken Grotesk",sans-serif;color:var(--g)}
+.p4 strong{display:block;padding:0 6cqw;font:800 21cqw/.88 "Hanken Grotesk",sans-serif;letter-spacing:-.05em}
+.p4 p{padding:3cqw 6cqw;font:500 5.6cqw/1.25 "Hanken Grotesk",sans-serif;margin:0}
+.p4 .rows{position:absolute;left:6cqw;right:6cqw;bottom:6cqw}
+.p4 .rows div{border-top:1.5px solid var(--i);padding:3.4cqw 0;font:700 7cqw "Hanken Grotesk",sans-serif;display:flex;justify-content:space-between}
+
+/* recommendation */
+.rec{background:var(--field);color:#f2efe6}
+.rec h2{color:#f2efe6}
+.rec .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 48px;margin-top:32px}
+.rec h3{font-family:"Instrument Sans",sans-serif;font-size:16px;color:#f4c430;margin-bottom:8px}
+.rec li{margin-bottom:6px}
+.rec ul,.rec ol{padding-left:1.15em;margin:0}
+.bars{margin-top:36px;max-width:820px}
+.bars .r{display:grid;grid-template-columns:150px minmax(0,1fr) 44px;gap:14px;align-items:center;padding:7px 0;border-bottom:1px solid rgba(242,239,230,.18);font-size:15px}
+.bars .t{height:12px;background:rgba(242,239,230,.14)}
+.bars .t i{display:block;height:100%;background:#f2efe6}
+.bars .r.win .t i{background:#f4c430}
+.bars .r b{text-align:right;font-variant-numeric:tabular-nums}
+footer{font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="gallo" viewBox="0 0 200 200"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="131" cy="56" r="14"/><circle cx="134" cy="53" r="1.6" fill="currentColor"/><path d="M116 47q1-17 10-6q4-16 11-3q8-13 10 6"/><path d="M144 54l13 4-13 5"/><path d="M137 68q5 11-2 14q-6-4-2-14"/><path d="M120 66C112 84 96 96 74 104C54 112 46 132 58 148C72 166 112 168 132 150C150 134 150 108 138 92C134 86 134 78 138 70"/><path d="M72 104C46 74 52 32 88 22"/><path d="M66 110C34 88 30 48 56 30"/><path d="M60 122C20 114 6 78 22 52"/><path d="M56 134C22 136 4 110 8 88"/><path d="M96 160l-4 24M114 158l4 26M84 186h16M110 186h16"/></g></symbol></svg>
+
+<header class="band cover">
+  <div class="wrap">
+    <div>
+      <svg class="rooster" viewBox="0 0 200 200" stroke-width="5" aria-hidden="true"><use href="#gallo"/></svg>
+      <p style="font-size:15px;opacity:.8;margin-bottom:12px">Ristorante Pizzeria Gallo Verde · Gattico-Veruno, near Lake Maggiore</p>
+      <h1>Research and four art directions for the new website</h1>
+      <p class="lede">The name already holds the identity: one animal and one colour. Most of the work is making that legible, warm and easy to use for every generation of guests.</p>
+    </div>
+    <div class="verdict">
+      <h3>Recommendation</h3>
+      <p><b>Insegna Verde</b>, the signage-led direction, carries the time-aware "Oggi" bar from <i>Orario</i> and a plain, well-ruled menu. It is the only direction that passes the "ten other restaurants" test on its graphics alone.</p>
+      <h3 style="margin-top:18px">What I need from you</h3>
+      <ol>
+        <li>Choose a direction, or combine elements from more than one.</li>
+        <li>Send the logo files, photos (old family pictures too) and the current menus.</li>
+        <li>Confirm the hours, the founding year and the reservation channels. Public sources disagree on some of these.</li>
+      </ol>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections"><div class="row scroll">
+  <a href="#facts">What I could verify</a><a href="#research">Research</a><a href="#editoriale">Il Foglio</a><a href="#comanda">La Comanda</a><a href="#insegna">Insegna Verde</a><a href="#orario">Orario</a><a href="#scelta">Recommendation</a>
+</div></nav>
+
+<section class="band" id="facts">
+  <div class="wrap facts">
+    <div>
+      <h2>Start from facts, not assumptions</h2>
+      <p class="lede" style="margin-top:18px">The current site did not load from my working environment, so I could not inspect its logo, photography or menu format first-hand.</p>
+      <p>The facts on the right come from search results quoting the official site, and from directory listings. Every mock-up below uses only these facts. Hours and menu details are shown as placeholders until you confirm them.</p>
+      <p class="mute small">Not yet seen: the logo, the existing photographs, the menu format (PDF or page) and the current CMS. Before implementation, the logo and photographs will get a proper audit.</p>
+    </div>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Item</th><th>Detail</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><th>Address</th><td>Via Mazzini 66, 28013 Gattico-Veruno (NO) <span class="flag">· some listings say no. 10</span></td><td class="src">official site; Pagine Gialle; aggregators</td></tr>
+          <tr><th>Phone</th><td>0322 838174 · 349 3964837</td><td class="src">official site</td></tr>
+          <tr><th>Email</th><td>info@ristorantegalloverde.it</td><td class="src">official site</td></tr>
+          <tr><th>Hours</th><td>12:00–14:00 and 19:00–23:45, closed Wednesday <span class="flag">· Pagine Gialle says 12–15 and 19–02</span></td><td class="src">official site vs Pagine Gialle</td></tr>
+          <tr><th>Cuisine</th><td>Mediterranean cooking, fish specialities, pizza from a wood-fired oven</td><td class="src">official site</td></tr>
+          <tr><th>History</th><td>Family-run, over 40 years. Founding year unknown.</td><td class="src">your brief</td></tr>
+          <tr><th>Guests mention</th><td>Pasta, seafood spaghetti, paccheri, scaloppina with mushrooms, friendly service</td><td class="src">Wanderlog review summary (photography brief only, never site copy)</td></tr>
+          <tr><th>Reservations</th><td>By phone. WhatsApp, TheFork or a form: <span class="flag">not confirmed</span></td><td class="src">official site</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="research" style="background:var(--soft)">
+  <div class="wrap">
+    <h2>What the research says</h2>
+    <p class="lede" style="margin-top:18px">The strongest hospitality identities don't style an "Italian" mood. They take one real thing from the place (a name, a sign, a piece of paper) and build a whole system on it.</p>
+    <div class="refs">
+      <article class="ref"><h3><a href="https://www.pentagram.com/work/la-pecora-bianca">La Pecora Bianca</a></h3><div class="who">Pentagram · restaurant identity · New York</div>
+        <p class="take">Pentagram drew the name's animal as one motif, grew it into a tile pattern, and used one pastoral colour (sage) with white. The lettering comes from names painted on the walls of old European eateries. <b>For us:</b> "Gallo Verde" gives an animal and a colour too, so the identity needn't be invented. It only needs to be drawn well.</p></article>
+      <article class="ref"><h3><a href="https://www.pentagram.com/work/parla">Parla</a></h3><div class="who">Pentagram · restaurant identity</div>
+        <p class="take">Saturated colour and a tightly spaced wordmark, taken from Italian graphics of the 1960s and 70s. <b>For us:</b> commit to one colour field with confidence. <b>Avoid:</b> period pastiche, which can look borrowed.</p></article>
+      <article class="ref"><h3><a href="https://eyemagazine.com/feature/article/design-that-disappears-the-blackboard-at-st-john">The St. JOHN blackboard</a></h3><div class="who">Eye magazine, "Design that disappears" · London</div>
+        <p class="take">A bar menu written on a board, which an illustrator named as a favourite piece of information design. <b>For us:</b> the menu should be the plainest, fastest page on the site: well-ruled text, no PDFs, no cards, readable at 70.</p></article>
+      <article class="ref"><h3><a href="https://fontsinuse.com/uses/6839/apartamento-magazine-2008">Apartamento</a></h3><div class="who">Independent interiors magazine · Barcelona · Fonts In Use</div>
+        <p class="take">It has used the same recipe since 2008: Clearface Serial headings and Futura text, with unstaged photographs of real homes and the people who live in them. <b>For us:</b> photograph real service and real family members rather than staged food. Fix a small typographic recipe and never break it.</p></article>
+      <article class="ref"><h3><a href="https://bpando.org/2018/02/08/restaurant-branding-di-beppe/">Di Beppe</a></h3><div class="who">Glasfurd &amp; Walker · reviewed on BP&amp;O</div>
+        <p class="take">"A young Italian restaurant with an old Italian soul", built on Belwe, a period typeface with character, set in a modern way. <b>For us:</b> heritage comes from a typeface with history, not from sepia filters.</p></article>
+      <article class="ref"><h3><a href="https://the-brandidentity.com/project/coffee-brunch-wine-how-caterina-appignani-gave-italian-eatery-mammamia-an-informal-new-look">Mammamia</a></h3><div class="who">Caterina Appignani · The Brand Identity</div>
+        <p class="take">An informal Italian eatery set in Telegraf, Nib and Argesta, with a loose, conversational system. <b>For us:</b> informality can be designed with precision. A neighbourhood place needs no luxury codes.</p></article>
+      <article class="ref"><h3>Little Italy, Amman</h3><div class="who">Here Design · reviewed on BP&amp;O</div>
+        <p class="take">The typography comes from real Italian neon and handwritten signs, remixed across print and packaging. <b>For us:</b> research the actual lettering of Gattico's shopfronts and the restaurant's own sign, not generic "trattoria" type.</p></article>
+      <article class="ref"><h3><a href="https://www.awwwards.com/sites/big-mamma">Big Mamma</a></h3><div class="who">Awwwards · trattoria group website</div>
+        <p class="take"><b>Counter-reference.</b> A maximal, playful look with loud photography, right for a group of big-city restaurants. A family place 40 years old needs the opposite: calm, legibility and real people.</p></article>
+      <article class="ref"><h3>Metropolitana Milanese signage</h3><div class="who">Bob Noorda with Franco Albini · 1964</div>
+        <p class="take">A system of coloured bands and one sans serif that guides millions of people every day. <b>For us:</b> hours, directions and phone numbers belong to a wayfinding system with fixed positions, a fixed colour and large type.</p></article>
+      <article class="ref"><h3>Olivetti advertising</h3><div class="who">Giovanni Pintori · 1950s</div>
+        <p class="take">Playful modernism: numbers and simple shapes as images, with a lot of air. <b>For us:</b> one confident drawn sign (the rooster) can replace stock decoration and icons entirely.</p></article>
+      <article class="ref"><h3>Restaurant paper</h3><div class="who">Order pads, receipts, paper placemats</div>
+        <p class="take">The real, unglamorous printed matter of every Italian restaurant: carbon copies, numbered tickets, rubber stamps. <b>For us:</b> a source of graphic language nobody has to invent, and no visitor will mistake for a cliché.</p></article>
+    </div>
+    <p class="note"><b>A note on method.</b> From this environment I couldn't browse Awwwards, SiteInspire, Godly or Land-book interactively. The references above come from searching those sources, the design press (BP&amp;O, The Brand Identity, Eye, Fonts In Use) and well-documented projects. Every link goes to the real project. Before implementation, I'd like to do a second visual pass with screenshots.</p>
+  </div>
+</section>
+
+<!-- ============ D1 ============ -->
+<section class="band dir d1" id="editoriale">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="kicker">Direction one · Italian Editorial</div><h2>Il Foglio del Gallo</h2></div>
+      <p class="lede">The site reads like a village broadsheet: a masthead, sections, captions and a daily "edition". Stories about the family and the kitchen carry the warmth.</p>
+    </div>
+    <div class="stage">
+      <div>
+        <div class="frame"><div class="bar"><i></i><i></i><i></i></div>
+          <div class="mock m1">
+            <div class="top"><span>Gattico-Veruno · Lago Maggiore</span><span>Prenota: 0322 838174</span></div>
+            <div class="mast">Gallo <em>Verde</em></div>
+            <div class="sub"><span>Ristorante e pizzeria · da oltre quarant'anni</span><nav><span>Menù</span><span>Pizzeria</span><span>La famiglia</span><span>Orari</span><span>Dove siamo</span></nav></div>
+            <div class="body">
+              <div class="ph"><span>Foto: le mani nell'impasto, luce del pomeriggio</span></div>
+              <div class="col"><h4>Cucina mediterranea e forno a legna</h4>Specialità di pesce e pizze cotte nel forno a legna, in Via Mazzini 66.<br><br><a>Leggi il menù →</a></div>
+              <div class="col"><h4>Oggi</h4><span class="k">12:00–14:00<br>19:00–23:45</span><br>Mercoledì chiuso.<br><br>0322 838174<br>349 3964837</div>
+            </div>
+          </div>
+        </div>
+        <p class="cap">Desktop homepage. The masthead spans the full width, then content runs in a 7/3/3 newspaper column grid.</p>
+      </div>
+      <div class="phone"><div class="scr p1">
+        <div class="top"><span>Menù</span><span>Chiama</span></div>
+        <div class="mast">Gallo<br><em>Verde</em></div>
+        <div class="today"><b>Oggi</b>12:00–14:00 · 19:00–23:45<br>Mercoledì chiuso</div>
+        <div class="ph"></div>
+        <p class="lede">Specialità di pesce e pizze dal forno a legna.</p>
+      </div></div>
+    </div>
+    <div class="specs">
+      <div><h3>Moodboard references</h3><ul><li>Apartamento: real photography, long captions</li><li>The St. JOHN blackboard: menu as text</li><li>Regional Italian newspapers: mastheads and the "taglio basso" story below the fold</li><li>Di Beppe: a period serif in a modern setting</li></ul></div>
+      <div><h3>Palette</h3><div class="sw">
+        <div><span style="background:#f5f3ee"></span>Carta<br>#F5F3EE</div><div><span style="background:#1c1b18"></span>Inchiostro<br>#1C1B18</div><div><span style="background:#1f4d36"></span>Verde gallo<br>#1F4D36</div><div><span style="background:#3a6386"></span>Lago<br>#3A6386</div><div><span style="background:#cfcac0"></span>Filetto<br>#CFCAC0</div></div></div>
+      <div class="spec-type"><h3>Type</h3><div class="big" style="font-family:Newsreader,serif">Gallo <i>Verde</i></div><p>Licensed: Tiempos Headline + Untitled Sans (Klim). Free stand-in used here: Newsreader (Production Type) + Instrument Sans. Use optical sizes, set the masthead tight, and italics for captions.</p></div>
+      <div><h3>Photography</h3><p>Documentary and in available light: hands, the pass, the dining room in service, regulars. Captions name the person and the moment. Shoot it as a photo essay, never as hero shots.</p></div>
+      <div><h3>Homepage</h3><p>Masthead, then a lead story (photo and caption), a side column with "Oggi" (hours and phone), the menus as "sections", and "La famiglia" as a feature with old photographs.</p></div>
+      <div><h3>Navigation</h3><p>Newspaper sections in a ruled line under the masthead. The phone number always sits in the top line, like a dateline.</p></div>
+      <div><h3>Mobile</h3><p>The masthead stacks, and the "Oggi" box comes before any image. Menus are long, single-column text with sticky section names (Antipasti, Primi, Pizze…).</p></div>
+      <div><h3>Motion</h3><p>Almost none: hairline rules draw in once, and images arrive without parallax. Page turns are a 150 ms fade. Calm is part of the voice.</p></div>
+      <div class="pros-cons"><div><h3>Strengths</h3><ul><li>Warm, literate, well suited to telling 40 years of family history</li><li>Excellent text legibility for older guests</li><li>Cheap to keep alive: new stories, not new design</li></ul></div><div><h3>Weaknesses</h3><ul><li>Editorial serif sites are fashionable now. Without real stories, it turns generic.</li><li>Needs ongoing writing and photography from the family</li><li>Less playful than a pizzeria might want</li></ul></div></div>
+      <p class="test"><b>Ten-restaurants test: borderline.</b> The layout could belong to any restaurant. Only the family's own stories and photographs would make it theirs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ D2 ============ -->
+<section class="band dir d2" id="comanda">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="kicker">Direction two · Contemporary Trattoria, reworked</div><h2>La Comanda</h2></div>
+      <p class="lede">The identity comes from the restaurant's own paper: the order pad, the carbon copy, the rubber stamp. The menu works like a comanda, and booking starts on a ticket.</p>
+    </div>
+    <div class="stage">
+      <div>
+        <div class="frame"><div class="bar"><i></i><i></i><i></i></div>
+          <div class="mock m2">
+            <div class="tabs"><span class="on">Menù</span><span>Pizze</span><span>Prenota</span><span>Orari</span><span>Dove siamo</span></div>
+            <div class="pad">
+              <div>
+                <span class="stamp">GALLO VERDE</span>
+                <h5>Ristorante e pizzeria a Gattico, vicino al Lago Maggiore.</h5>
+                <div class="meta">Via Mazzini 66 · Gattico-Veruno (NO)<br>Cucina mediterranea · pesce · forno a legna<br>Mercoledì chiuso</div>
+              </div>
+              <div class="ticket"><div class="sheet"></div><div class="front">
+                <div class="no"><span>Comanda</span><b>N° 0322 838174</b></div>
+                <div class="line"><span>Q.tà</span><span>Portata</span></div>
+                <div class="line"><i>1</i><span>Antipasti</span></div>
+                <div class="line"><i>2</i><span>Primi di pesce</span></div>
+                <div class="line"><i>3</i><span>Pizze dal forno a legna</span></div>
+                <div class="line"><i>4</i><span>Dolci</span></div>
+                <div class="call"><span>Chiama per prenotare</span><span>→</span></div>
+              </div></div>
+            </div>
+          </div>
+        </div>
+        <p class="cap">Desktop homepage. The page is one order pad with a perforated edge. The menu categories are lines on the ticket, and the reservation call is the "send to kitchen" action.</p>
+      </div>
+      <div class="phone"><div class="scr p2">
+        <div class="hd"><span class="stamp">GALLO VERDE</span><span class="menu">Menù</span></div>
+        <div class="rows">
+          <div class="line h"><span>Q.tà</span><span>Portata</span></div>
+          <div class="line"><i>1</i><span>Antipasti</span></div>
+          <div class="line"><i>2</i><span>Primi</span></div>
+          <div class="line"><i>3</i><span>Secondi di pesce</span></div>
+          <div class="line"><i>4</i><span>Pizze</span></div>
+          <div class="line"><i>5</i><span>Dolci</span></div>
+        </div>
+        <div class="dock"><span>Chiama</span><span>Indicazioni</span></div>
+      </div></div>
+    </div>
+    <div class="specs">
+      <div><h3>Moodboard references</h3><ul><li>Order pads, carbon copies, numbered receipts</li><li>Little Italy by Here Design: real vernacular sources</li><li>Mammamia: designed informality</li><li>Rubber stamps and ticket printers' type</li></ul></div>
+      <div><h3>Palette</h3><div class="sw">
+        <div><span style="background:#fdfcf9"></span>Foglio<br>#FDFCF9</div><div><span style="background:#27348b"></span>Carta carbone<br>#27348B</div><div><span style="background:#f3cfc6"></span>Copia rosa<br>#F3CFC6</div><div><span style="background:#1e6b45"></span>Timbro verde<br>#1E6B45</div><div><span style="background:#1a1a1a"></span>Nero<br>#1A1A1A</div></div></div>
+      <div class="spec-type"><h3>Type</h3><div class="big" style="font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900">COMANDA</div><p>Licensed: ABC Diatype (Expanded / Mono) from Dinamo. Free stand-in used here: Archivo, whose width axis runs from condensed to expanded, and IBM Plex Mono for the "handwritten" carbon entries.</p></div>
+      <div><h3>Photography</h3><p>Flash and close-up, at the pass and on tables mid-meal. A plate as it leaves the kitchen, the ticket on the rail. Slightly raw, honest light, never styled.</p></div>
+      <div><h3>Homepage</h3><p>One full sheet. The stamp wordmark and the address come first. The ticket lists the menu sections, and the bottom of the ticket is the call to book.</p></div>
+      <div><h3>Navigation</h3><p>Divider tabs, like those on a waiter's pad. The active tab takes on the pink carbon-copy colour.</p></div>
+      <div><h3>Mobile</h3><p>The pad fills the screen. Each menu section opens as a long ticket. A two-button dock at the bottom: Chiama, Indicazioni.</p></div>
+      <div><h3>Motion</h3><p>Tactile: the stamp lands with a 2° rotation, and a sheet tears up as you open a section. Each happens once, quickly, and never on scroll.</p></div>
+      <div class="pros-cons"><div><h3>Strengths</h3><ul><li>Truly ownable, and taken from the restaurant's real working life</li><li>Turns usability (menu, booking) into the concept itself</li><li>Lovely in print: menus, receipts, takeaway bags</li></ul></div><div><h3>Weaknesses</h3><ul><li>Risks becoming a gimmick if the paper metaphor is pushed too far</li><li>The rooster and the green play a supporting role</li><li>Mono type needs care to stay readable for older guests</li></ul></div></div>
+      <p class="test"><b>Ten-restaurants test: passes, with a caveat.</b> The idea is distinctive, but any restaurant could make the same claim to order pads.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ D3 ============ -->
+<section class="band dir d3" id="insegna">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="kicker">Direction three · Modern Heritage through signage · recommended</div><h2>Insegna Verde</h2></div>
+      <p class="lede">The site works like a shop sign: a field of the gallo's green, a huge painted-sign wordmark and one drawn rooster. Below it, information is set as plainly as a board in the window.</p>
+    </div>
+    <div class="stage">
+      <div>
+        <div class="frame"><div class="bar"><i></i><i></i><i></i></div>
+          <div class="mock m3">
+            <div class="strip"><span class="js-status">Oggi: 12:00–14:00 · 19:00–23:45</span><span>0322 838174</span></div>
+            <div class="nav"><span>Menù</span><span>Pizze</span><span>Dove siamo</span><span>Prenota</span></div>
+            <div class="word"><span>Gallo</span><span>Verde</span></div>
+            <svg viewBox="0 0 200 200" stroke-width="5" aria-hidden="true"><use href="#gallo"/></svg>
+            <div class="board">
+              <div><h6>Ristorante e pizzeria</h6><p>Cucina mediterranea, specialità di pesce e pizze cotte nel forno a legna. Da oltre quarant'anni a Gattico.</p></div>
+              <div><h6>Il menù</h6><div class="rule"><span>Antipasti</span><span>→</span></div><div class="rule"><span>Primi e secondi</span><span>→</span></div><div class="rule"><span>Pizze</span><span>→</span></div></div>
+              <div><h6>Dove siamo</h6><p>Via Mazzini 66<br>Gattico-Veruno (NO)<br>Mercoledì chiuso</p></div>
+            </div>
+          </div>
+        </div>
+        <p class="cap">Desktop homepage. The wordmark is set at the scale of a street sign. The yellow strip shows whether the restaurant is open right now (live, by Italian time, from the hours still to be confirmed).</p>
+      </div>
+      <div class="phone"><div class="scr p3">
+        <div class="strip js-status-short">Oggi aperti dalle 19:00</div>
+        <div class="word">Gallo<br>Verde</div>
+        <svg viewBox="0 0 200 200" stroke-width="6" aria-hidden="true"><use href="#gallo"/></svg>
+        <p class="it">Pesce e pizze dal forno a legna</p>
+        <div class="dock"><span>Chiama</span><span>Menù</span><span>Mappa</span></div>
+      </div></div>
+    </div>
+    <div class="specs">
+      <div><h3>Moodboard references</h3><ul><li>La Pecora Bianca: an animal motif from the name, painted lettering</li><li>Parla: confidence in one saturated colour</li><li>Noorda's Metropolitana: information as wayfinding bands</li><li>Pintori's Olivetti posters: one drawn sign, lots of air</li><li>The restaurant's real sign and Gattico's shopfronts (to photograph on site)</li></ul></div>
+      <div><h3>Palette</h3><div class="sw">
+        <div><span style="background:#0e5c36"></span>Verde gallo<br>#0E5C36</div><div><span style="background:#f4c430"></span>Tuorlo<br>#F4C430</div><div><span style="background:#f2efe6"></span>Calce<br>#F2EFE6</div><div><span style="background:#141310"></span>Ferro<br>#141310</div><div><span style="background:#b8452a"></span>Mattone del forno, rare<br>#B8452A</div></div></div>
+      <div class="spec-type"><h3>Type</h3><div class="big" style="font-family:'Sofia Sans Extra Condensed',sans-serif;font-weight:900;font-size:52px">Gallo Verde</div><p>Wordmark: drawn with a sign painter, based on condensed Italian grotesques of the Nebiolo era. Licensed text faces: Druk Condensed + Caponi (Commercial Type). Free stand-in used here: Sofia Sans Extra Condensed + Bodoni Moda italic for warm subtitles.</p></div>
+      <div><h3>Photography</h3><p>Straight, frontal and well lit: the sign at dusk, the oven mouth, whole tables from above, family members at the door. The green field and the rooster carry the site, so uneven photos don't spoil it.</p></div>
+      <div><h3>Homepage</h3><p>A green field with the wordmark cropped at the edge and the rooster. A live status strip on top. A chalk-white "board" band with three plain blocks: who we are, the menu, where we are.</p></div>
+      <div><h3>Navigation</h3><p>Four words, right-aligned, with "Prenota" set in reverse (chalk on green). No hamburger on desktop. Hours and the phone number live in the strip, always.</p></div>
+      <div><h3>Mobile</h3><p>Designed separately: the wordmark stacks vertically and fills the screen width, and a three-part dock (Chiama · Menù · Mappa) stays fixed at the thumb. The menu is a single-column board.</p></div>
+      <div><h3>Motion</h3><p>One gesture: on first load the rooster is drawn in a single stroke (about 1.2 s). The wordmark doesn't move. Everything else is instant. Off under reduced motion.</p></div>
+      <div class="pros-cons"><div><h3>Strengths</h3><ul><li>Ownable: name, colour and animal form one system</li><li>Clear for every age, from children to grandparents</li><li>Extends to the real sign, menus, aprons and boxes</li><li>Survives uneven photography</li></ul></div><div><h3>Weaknesses</h3><ul><li>Needs a properly drawn rooster and wordmark, so a budget for an illustrator</li><li>A saturated green must be controlled carefully on screen and in print</li><li>Could look nostalgic if the signage references become literal</li></ul></div></div>
+      <p class="test"><b>Ten-restaurants test: passes.</b> Remove the logo and the green rooster is still there. It cannot be any other restaurant.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ D4 ============ -->
+<section class="band dir d4" id="orario">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="kicker">Direction four · European Minimalism with behaviour</div><h2>Orario</h2></div>
+      <p class="lede">A precise Swiss grid built around the restaurant's day. The first thing you read is whether Gallo Verde is open now. After 19:00, when the oven is lit, the site turns to evening.</p>
+    </div>
+    <div class="stage">
+      <div>
+        <div class="frame"><div class="bar"><i></i><i></i><i></i></div>
+          <div class="mock m4" id="m4">
+            <div class="grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="top"><b>Gallo Verde</b><span>Menù</span><span>Pizze</span><span>Dove</span><span>0322 838174</span></div>
+            <div class="now"><small class="js-clock">Gattico · ora italiana</small><strong class="js-big">Aperto.</strong><p class="js-sub">Cucina fino alle 14:00. Prenota allo 0322 838174.</p></div>
+            <div class="ph"><span class="js-photo">Foto: la sala di giorno</span></div>
+            <div class="idx"><div>Menù<small>Antipasti, primi, secondi, pesce</small></div><div>Pizze<small>Forno a legna</small></div><div>Orari<small>Mercoledì chiuso</small></div><div>Come arrivare<small>Via Mazzini 66</small></div></div>
+          </div>
+        </div>
+        <p class="cap">Desktop homepage, live. The status line and the day/evening palette follow the current time in Italy, using the hours still to be confirmed.</p>
+      </div>
+      <div class="phone"><div class="scr p4" id="p4">
+        <div class="top">Gallo Verde</div>
+        <small class="js-clock">Gattico · ora italiana</small>
+        <strong class="js-big">Aperto.</strong>
+        <p class="js-sub">Cucina fino alle 14:00.</p>
+        <div class="rows"><div><span>Chiama</span><span>→</span></div><div><span>Menù</span><span>→</span></div><div><span>Come arrivare</span><span>→</span></div></div>
+      </div></div>
+    </div>
+    <div class="specs">
+      <div><h3>Moodboard references</h3><ul><li>Noorda's Metropolitana: system over decoration</li><li>Swiss railway timetables: time as the primary interface</li><li>Apartamento: a fixed recipe</li><li>Contemporary gallery and hotel sites with strict grids</li></ul></div>
+      <div><h3>Palette</h3><div class="sw">
+        <div><span style="background:#ffffff"></span>Giorno<br>#FFFFFF</div><div><span style="background:#111111"></span>Nero<br>#111111</div><div><span style="background:#2d6a4f"></span>Verde<br>#2D6A4F</div><div><span style="background:#1c2431"></span>Sera<br>#1C2431</div><div><span style="background:#e9b872"></span>Luce del forno<br>#E9B872</div></div></div>
+      <div class="spec-type"><h3>Type</h3><div class="big" style="font-family:'Hanken Grotesk',sans-serif;font-weight:800;letter-spacing:-.04em">Aperto.</div><p>Licensed: Suisse Int'l + Suisse Works (Swiss Typefaces). Free stand-in used here: Hanken Grotesk, with tabular figures for every time and number.</p></div>
+      <div><h3>Photography</h3><p>A sequence across the day, shot from fixed tripod positions: dough in the morning, lunch light, the oven at 19:00, the last table. The homepage shows the photo that matches the time.</p></div>
+      <div><h3>Homepage</h3><p>A live status headline, the photo of the hour, and an index of four ruled entries. Nothing else above the fold.</p></div>
+      <div><h3>Navigation</h3><p>Top row aligned to the 12-column grid. The phone number is the last item, always visible.</p></div>
+      <div><h3>Mobile</h3><p>Status first, set huge, then three full-width rows: Chiama, Menù, Come arrivare. These are the three things people on phones want.</p></div>
+      <div><h3>Motion</h3><p>The palette shifts slowly between day and evening. Otherwise it's static, and precision is the pleasure.</p></div>
+      <div class="pros-cons"><div><h3>Strengths</h3><ul><li>The most useful homepage: it answers "are they open?" instantly</li><li>The time-aware behaviour is a real, memorable signature</li><li>Fast, accessible, easy to maintain</li></ul></div><div><h3>Weaknesses</h3><ul><li>Visually cool for a warm family place</li><li>Depends on accurate hours, holidays and closures being kept up to date</li><li>Swiss minimalism is common among restaurants right now</li></ul></div></div>
+      <p class="test"><b>Ten-restaurants test: fails on looks, passes on behaviour.</b> Swap the logo and it could be anyone's. The idea is strong enough to lend to another direction.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band rec" id="scelta">
+  <div class="wrap">
+    <h2>Recommendation: Insegna Verde, with borrowings</h2>
+    <p class="lede" style="color:#dfe9e2;margin-top:18px">Gallo Verde's biggest asset is its name: a colour and an animal that people of every age remember. The signage direction turns that into a system, with a green field, a drawn rooster and a painted-sign wordmark. That system also works on the real sign, the menus and the pizza boxes.</p>
+    <div class="bars" role="img" aria-label="My scores out of 10 for how each direction fits the brief">
+      <div class="r win"><span>Insegna Verde</span><div class="t"><i style="width:90%"></i></div><b>9</b></div>
+      <div class="r"><span>La Comanda</span><div class="t"><i style="width:75%"></i></div><b>7.5</b></div>
+      <div class="r"><span>Orario</span><div class="t"><i style="width:65%"></i></div><b>6.5</b></div>
+      <div class="r"><span>Il Foglio</span><div class="t"><i style="width:60%"></i></div><b>6</b></div>
+      <p class="small" style="opacity:.7;margin-top:8px">My scores out of 10 for originality, warmth, usability for all ages and fit with real assets.</p>
+    </div>
+    <div class="cols">
+      <div><h3>Borrowings</h3><ul><li><b>From Orario:</b> a live "Oggi" status strip and the evening palette after 19:00.</li><li><b>From the St. JOHN board:</b> menus as plain, fast, well-ruled text pages, no PDFs.</li><li><b>From Il Foglio, later:</b> a "La famiglia" page with archive photographs, if the family has them.</li></ul></div>
+      <div><h3>Risks I'll manage</h3><ul><li>The rooster must be drawn by a real illustrator. The sketch here only marks its role.</li><li>Keep signage references abstract, so the site doesn't turn nostalgic.</li><li>Test the green for contrast. Text on the green stays chalk white at large sizes only.</li></ul></div>
+      <div><h3>Next, once you choose</h3><ol><li>Audit the existing logo, photographs and menus</li><li>Design the homepage and menu page at full fidelity, desktop and mobile separately</li><li>Write the photography brief and the shot list</li><li>Build: static, fast, accessible, all copy in Italian</li></ol></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap mute">Sources for facts: search results quoting ristorantegalloverde.it; <a href="https://www.paginegialle.it/gattico-no/ristoranti/gallo-verde-trovato-giuseppa-c">Pagine Gialle</a>; <a href="https://firmania.it/gattico-veruno/ristorante-pizzeria-gallo-verde-3272726">Firmania</a>; Wanderlog. Mock-up text uses only these facts. Photo areas are placeholders that describe the shot to commission.</div>
+</footer>
+
+<script>
+{
+  const fmt = new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Rome',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const names = ['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
+  const pad = n => String(n).padStart(2,'0');
+  const tick = () => {
+    const p = Object.fromEntries(fmt.formatToParts(new Date()).map(x=>[x.type,x.value]));
+    const d = days.indexOf(p.weekday), h = +p.hour % 24, mi = +p.minute, m = h*60+mi;
+    const next = (d+1)%7, nextName = next===3 ? 'giovedì' : 'domani';
+    let big, sub, short, photo, dusk = m>=1110 || m<360;
+    if (d===3){ big='Chiuso.'; sub='Il mercoledì riposiamo. Riapriamo giovedì alle 12:00.'; short='Oggi chiuso · giovedì dalle 12:00'; photo='Foto: la sala vuota, sedie sui tavoli'; }
+    else if (m<720){ big='Apriamo alle 12.'; sub='Pranzo 12:00–14:00, cena 19:00–23:45.'; short='Oggi aperti dalle 12:00'; photo='Foto: l\'impasto del mattino'; }
+    else if (m<840){ big='Aperto.'; sub='Cucina fino alle 14:00. Prenota allo 0322 838174.'; short='Aperti ora · fino alle 14:00'; photo='Foto: la sala a pranzo'; }
+    else if (m<1140){ big='A stasera.'; sub='Riapriamo alle 19:00, il forno si accende.'; short='Oggi aperti dalle 19:00'; photo='Foto: la sala di pomeriggio'; }
+    else if (m<1425){ big='Aperto.'; sub='Forno acceso fino alle 23:45. Prenota allo 0322 838174.'; short='Aperti ora · fino alle 23:45'; photo='Foto: la bocca del forno, sera'; }
+    else { big='Chiuso.'; sub='Riapriamo '+nextName+' alle 12:00.'; short='Chiuso · '+nextName+' dalle 12:00'; photo='Foto: l\'insegna di notte'; }
+    const clock = 'Gattico, '+names[d]+' '+pad(h)+':'+pad(mi)+' · orari da confermare';
+    document.querySelectorAll('.js-big').forEach(e=>e.textContent=big);
+    document.querySelectorAll('.js-sub').forEach(e=>e.textContent=sub);
+    document.querySelectorAll('.js-clock').forEach(e=>e.textContent=clock);
+    document.querySelectorAll('.js-status-short').forEach(e=>e.textContent=short);
+    document.querySelectorAll('.js-status').forEach(e=>e.textContent=short+' · Mercoledì chiuso');
+    document.querySelectorAll('.js-photo').forEach(e=>e.textContent=photo);
+    ['m4','p4'].forEach(id=>document.getElementById(id)?.classList.toggle('dusk',dusk));
+  };
+  tick(); setInterval(tick,30000);
+}
+</script>
+</body>
+</html>

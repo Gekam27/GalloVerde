@@ -27,7 +27,8 @@ export const foto = (ctx, chiave, { classe = '', sizes = '100vw', priorita = fal
   const cap = didascalia && f.didascalia ? `<figcaption>${esc(f.didascalia)}</figcaption>` : '';
   if (img) {
     const srcset = img.varianti.map((v) => `assets/img/foto/${v.file} ${v.w}w`).join(', ');
-    return `<figure class="foto ${classe}"><div class="foto__cornice"><img src="assets/img/foto/${img.predefinita}" srcset="${srcset}" sizes="${sizes}" width="${img.w}" height="${img.h}" alt="${esc(f.alt)}" ${priorita ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" style="--fuoco:${img.fuoco || '50% 50%'}"></div>${cap}</figure>`;
+    const esempio = ctx.sito.anteprima && f.esempio ? '<span class="foto__esempio">Foto di esempio</span>' : '';
+    return `<figure class="foto ${classe}"><div class="foto__cornice"><img src="assets/img/foto/${img.predefinita}" srcset="${srcset}" sizes="${sizes}" width="${img.w}" height="${img.h}" alt="${esc(f.alt)}" ${priorita ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" style="--fuoco:${esc(f.fuoco || '50% 50%')}">${esempio}</div>${cap}</figure>`;
   }
   const nota = ctx.sito.anteprima ? `<span class="foto__nota"><b>Foto da realizzare</b>${esc(f.scatto || '')}</span>` : '';
   return `<figure class="foto foto--vuota ${classe}"><div class="foto__cornice" role="img" aria-label="${esc(f.alt)}">${gallo(ctx.galloSVG, { classe: 'foto__gallo' })}${nota}</div>${cap}</figure>`;

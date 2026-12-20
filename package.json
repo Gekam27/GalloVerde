@@ -1,0 +1,15 @@
+{
+  "name": "gallo-verde",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sito del Ristorante Pizzeria Gallo Verde",
+  "scripts": {
+    "build": "node build.mjs",
+    "immagini": "node scripts/immagini.mjs",
+    "anteprima": "node build.mjs && python3 -m http.server 8000 --directory dist"
+  },
+  "devDependencies": {
+    "sharp": "^0.33.5"
+  }
+}

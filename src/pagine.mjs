@@ -62,7 +62,7 @@ ${testata(ctx, 'inizio')}
   </section>
 
   <section class="pizzeria" id="pizzeria" aria-labelledby="pizzeria-titolo">
-    ${foto(ctx, 'forno', { classe: 'pizzeria__foto', sizes: '100vw' })}
+    ${foto(ctx, 'pizza', { classe: 'pizzeria__foto', sizes: '100vw' })}
     <div class="pizzeria__tavola">
       <h2 id="pizzeria-titolo" class="titolo-insegna">La pizzeria</h2>
       <p class="lede">${esc(pizzeria.sottotitolo)}.</p>
@@ -155,7 +155,7 @@ ${testata(ctx, 'inizio')}
           <button class="link-sottile copia" type="button" data-copia="${esc(sito.nomeCompleto + ', ' + indirizzoRiga(sito.indirizzo))}">Copia indirizzo</button>
         </p>
       </div>
-      ${foto(ctx, 'insegna', { classe: 'dove__foto', sizes: '(min-width: 900px) 40vw, 100vw' })}
+      ${foto(ctx, 'lago', { classe: 'dove__foto', sizes: '(min-width: 900px) 34vw, 100vw' })}
       <div class="prenota" id="prenota" aria-labelledby="prenota-titolo">
         <h2 id="prenota-titolo" class="titolo-sezione">Prenota</h2>
         <p>Per prenotare un tavolo chiama il ristorante.</p>
@@ -243,6 +243,7 @@ ${testata(ctx, 'menu')}
     <p class="menu-esito" data-esito aria-live="polite"></p>
     ${menu.sezioni.map((s) => `
     <section class="menu-sezione menu-sezione--${s.id}" id="${s.id}" aria-labelledby="t-${s.id}" data-sezione="${s.id}">
+      ${s.id === 'pizzeria' ? foto(ctx, 'legna', { classe: 'menu-sezione__foto', sizes: '100vw', didascalia: false }) : ''}
       <header class="menu-sezione__testa griglia">
         <h2 id="t-${s.id}" class="menu-sezione__titolo">${esc(s.titolo)}</h2>
         <p class="menu-sezione__sotto">${esc(s.sottotitolo)}</p>

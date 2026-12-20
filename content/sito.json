@@ -60,14 +60,14 @@
   },
 
   "foto": {
-    "_nota": "Percorsi relativi alla cartella assets/img. Se ’src’ è null viene mostrato un riquadro segnaposto con la descrizione dello scatto da realizzare.",
-    "forno":    { "src": null, "alt": "Il forno a legna della pizzeria, acceso", "didascalia": "Il forno a legna, la sera.", "scatto": "Bocca del forno con la fiamma viva, inquadratura frontale, luce del fuoco." },
-    "pizza":    { "src": null, "alt": "Una pizza appena sfornata sul tavolo", "didascalia": "Appena sfornata.", "scatto": "Pizza appena sfornata, dall’alto, sul tavolo apparecchiato, luce naturale." },
-    "pesce":    { "src": null, "alt": "Un piatto di pasta ai frutti di mare", "didascalia": "Dalla cucina: primi di pesce.", "scatto": "Primo di pesce al pass, appena impiattato, luce laterale." },
-    "sala":     { "src": null, "alt": "La sala del ristorante apparecchiata", "didascalia": "La sala, prima del servizio.", "scatto": "La sala apparecchiata, luce del pomeriggio, nessuna persona in posa." },
+    "_nota": "Gli originali stanno in content/foto/. Dopo averne aggiunto o sostituito uno: npm run immagini, poi node build.mjs. Se 'src' è null viene mostrato un riquadro disegnato con la descrizione dello scatto da realizzare. 'esempio': true segnala (solo in anteprima) che è una foto di repertorio da sostituire. 'fuoco' sposta il ritaglio (es. \"50% 30%\").",
+    "pesce":    { "src": "pesce.jpg", "esempio": true, "fuoco": "50% 45%", "alt": "Spaghetti alle vongole con limone, su un tavolo di legno", "didascalia": "Dalla cucina: primi di pesce.", "scatto": "Un primo di pesce appena impiattato al pass, luce laterale.", "credito": "Unsplash, photo-1595295333158" },
+    "sala":     { "src": "sala.jpg", "esempio": true, "fuoco": "40% 60%", "alt": "Tavolo rotondo apparecchiato in una sala con sedie di legno", "didascalia": "La sala, prima del servizio.", "scatto": "La sala apparecchiata, luce del pomeriggio, nessuna persona in posa.", "credito": "Unsplash, photo-1544148103" },
+    "pizza":    { "src": "pizza.jpg", "esempio": true, "fuoco": "50% 50%", "alt": "Una pizza margherita appena sfornata, con il cornicione bruciacchiato", "didascalia": "Appena uscita dal forno.", "scatto": "La bocca del forno a legna con una pizza sulla pala, oppure una pizza appena sfornata dall’alto.", "credito": "Unsplash, photo-1574071318508" },
+    "legna":    { "src": "legna.jpg", "esempio": true, "fuoco": "50% 50%", "alt": "Una catasta di legna spaccata", "didascalia": "La legna per il forno.", "scatto": "La legna accatastata accanto al forno.", "credito": "Mika Baumeister, Unsplash" },
+    "lago":     { "src": "lago.jpg", "esempio": true, "fuoco": "50% 60%", "alt": "La riva di un lago con canne e acqua calma", "didascalia": "Verso il lago.", "scatto": "Il Lago Maggiore da Arona o Meina, oppure l’insegna del ristorante la sera.", "credito": "Jade Stephens, Unsplash" },
     "famiglia": { "src": null, "alt": "La famiglia del Gallo Verde all’ingresso del ristorante", "didascalia": "La famiglia del Gallo Verde.", "scatto": "Ritratto della famiglia all’ingresso, sotto l’insegna, luce naturale." },
     "archivio1":{ "src": null, "alt": "Fotografia d’archivio del ristorante", "didascalia": "Dall’archivio di famiglia.", "scatto": "Foto d’archivio: l’insegna o la sala nei primi anni." },
-    "archivio2":{ "src": null, "alt": "Fotografia d’archivio della famiglia al lavoro", "didascalia": "Dall’archivio di famiglia.", "scatto": "Foto d’archivio: la famiglia al lavoro." },
-    "insegna":  { "src": null, "alt": "L’insegna del Gallo Verde la sera", "didascalia": "Via Mazzini, la sera.", "scatto": "L’insegna accesa al tramonto, dalla strada." }
+    "archivio2":{ "src": null, "alt": "Fotografia d’archivio della famiglia al lavoro", "didascalia": "Dall’archivio di famiglia.", "scatto": "Foto d’archivio: la famiglia al lavoro." }
   }
 }

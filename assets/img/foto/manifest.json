@@ -1,0 +1,137 @@
+{
+  "lago.jpg": {
+    "w": 2400,
+    "h": 1600,
+    "predefinita": "lago-1200.jpg",
+    "varianti": [
+      {
+        "file": "lago-480.webp",
+        "w": 480
+      },
+      {
+        "file": "lago-800.webp",
+        "w": 800
+      },
+      {
+        "file": "lago-1200.webp",
+        "w": 1200
+      },
+      {
+        "file": "lago-1800.webp",
+        "w": 1800
+      },
+      {
+        "file": "lago-2400.webp",
+        "w": 2400
+      }
+    ]
+  },
+  "legna.jpg": {
+    "w": 2400,
+    "h": 3593,
+    "predefinita": "legna-1200.jpg",
+    "varianti": [
+      {
+        "file": "legna-480.webp",
+        "w": 480
+      },
+      {
+        "file": "legna-800.webp",
+        "w": 800
+      },
+      {
+        "file": "legna-1200.webp",
+        "w": 1200
+      },
+      {
+        "file": "legna-1800.webp",
+        "w": 1800
+      },
+      {
+        "file": "legna-2400.webp",
+        "w": 2400
+      }
+    ]
+  },
+  "pesce.jpg": {
+    "w": 2400,
+    "h": 2400,
+    "predefinita": "pesce-1200.jpg",
+    "varianti": [
+      {
+        "file": "pesce-480.webp",
+        "w": 480
+      },
+      {
+        "file": "pesce-800.webp",
+        "w": 800
+      },
+      {
+        "file": "pesce-1200.webp",
+        "w": 1200
+      },
+      {
+        "file": "pesce-1800.webp",
+        "w": 1800
+      },
+      {
+        "file": "pesce-2400.webp",
+        "w": 2400
+      }
+    ]
+  },
+  "pizza.jpg": {
+    "w": 2400,
+    "h": 1602,
+    "predefinita": "pizza-1200.jpg",
+    "varianti": [
+      {
+        "file": "pizza-480.webp",
+        "w": 480
+      },
+      {
+        "file": "pizza-800.webp",
+        "w": 800
+      },
+      {
+        "file": "pizza-1200.webp",
+        "w": 1200
+      },
+      {
+        "file": "pizza-1800.webp",
+        "w": 1800
+      },
+      {
+        "file": "pizza-2400.webp",
+        "w": 2400
+      }
+    ]
+  },
+  "sala.jpg": {
+    "w": 2400,
+    "h": 1602,
+    "predefinita": "sala-1200.jpg",
+    "varianti": [
+      {
+        "file": "sala-480.webp",
+        "w": 480
+      },
+      {
+        "file": "sala-800.webp",
+        "w": 800
+      },
+      {
+        "file": "sala-1200.webp",
+        "w": 1200
+      },
+      {
+        "file": "sala-1800.webp",
+        "w": 1800
+      },
+      {
+        "file": "sala-2400.webp",
+        "w": 2400
+      }
+    ]
+  }
+}

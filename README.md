@@ -49,14 +49,18 @@ Everything that changes lives in `content/`. Values set to `null` are simply not
 
 ## Photos
 
-Each photo slot is declared in `content/sito.json → foto` with its `alt` text, its caption and a brief for the shot (`scatto`).
-With `src: null`, the site shows a drawn placeholder that describes the photo to take.
+Each photo slot is declared in `content/sito.json → foto` with its `alt` text, its caption (`didascalia`), the focal point for cropping (`fuoco`, a CSS `object-position`) and a brief for the shot (`scatto`).
+
+- `src: null` shows a drawn placeholder that describes the photo to take. The family and archive slots use this on purpose: stock photos never stand in for real people or the restaurant's history.
+- `esempio: true` marks a stock placeholder. In preview mode it carries a small "Foto di esempio" label.
+
+The current placeholders come from Unsplash (Unsplash License). They are listed in `content/foto/CREDITI.md`. Replace them with the restaurant's own photos before launch.
 
 To add or replace a photo:
 
-1. Put the original JPEG in `assets/img/foto/originali/`.
-2. Run the image script (see `scripts/immagini.mjs`, if present). It generates the responsive WebP/JPEG sizes and `assets/img/foto/manifest.json`.
-3. Set `src` to the file name in `content/sito.json`, then run `node build.mjs`.
+1. Put the original (JPEG, PNG or WebP, ideally 2400 px wide or more) in `content/foto/`, for example `content/foto/forno.jpg`.
+2. Run `npm install` once (it installs `sharp`, used only for this step), then `npm run immagini`. This regenerates the responsive WebP and JPEG sizes in `assets/img/foto/` and `assets/img/foto/manifest.json`.
+3. In `content/sito.json`, set the slot's `src` to the file name (`"forno.jpg"`), remove `esempio`, adjust `fuoco` if the crop needs it, then run `node build.mjs`.
 
 ## To confirm before launch
 
@@ -69,5 +73,5 @@ Public sources disagree on some facts, so every item below is marked in the cont
 - [ ] The real menu, with prices. The current dishes are an example structure: some come from dishes guests mention in reviews, the rest are typical classics.
 - [ ] VAT number (P. IVA) for the footer. It's a legal requirement for Italian business websites.
 - [ ] Social profiles, if any.
-- [ ] Real photography: the oven, the dining room, dishes, the family, archive photos, the sign.
+- [ ] Real photography to replace the stock placeholders: dishes, pizza, the dining room, the wood-fired oven, the family, archive photos, the sign.
 - [ ] Map coordinates (optional, for more precise directions).

@@ -481,7 +481,7 @@ html[data-momento="sera"] .menu-testa { background: var(--verde-notte); }
 .filtro[aria-pressed="true"]::before { content: "✓ "; }
 
 .menu-corpo { padding-bottom: var(--sezione); }
-.menu-esito:empty { display: none; }
+.menu-esito:empty, .menu-esito:not(:empty) ~ .menu-sezione .categoria__conta { display: none; }
 .menu-esito { max-width: var(--max); margin: 28px auto 0; padding-inline: var(--margine); font: 600 16px var(--f-ui); color: var(--grigio); }
 .menu-sezione { padding-top: clamp(48px, 6vw, 96px); }
 .menu-sezione--pizzeria { background: var(--calce); margin-top: 24px; padding-bottom: clamp(40px, 5vw, 80px); }
@@ -592,7 +592,7 @@ html[data-momento="sera"] .menu-testa { background: var(--verde-notte); }
 
   /* menù */
   .menu-testa { padding: 6px 0 16px; }
-  .menu-testa__titolo { grid-column: 1 / 10; font-size: 58px; }
+  .menu-testa__titolo { grid-column: 1 / 9; grid-row: 1; font-size: 58px; }
   .menu-testa__testo .lede, .menu-sezione__sotto { display: none; }
   .menu-testa__testo, .menu-testa__testo .nota-anteprima { margin-top: 6px; }
   .menu-strumenti { gap: 8px; padding-block: 12px 4px; }

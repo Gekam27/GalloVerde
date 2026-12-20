@@ -1,0 +1,73 @@
+{
+  "_leggimi": "Dati del ristorante. Modifica questo file e poi esegui `node build.mjs`. I valori null non vengono mostrati sul sito. Vedi README.md per l’elenco delle informazioni da confermare.",
+
+  "anteprima": true,
+  "_anteprima": "Con true il sito mostra una piccola etichetta ’Anteprima’ e segnala i contenuti di esempio. Metti false quando tutti i dati sono confermati.",
+
+  "url": "https://www.ristorantegalloverde.it",
+  "nome": "Gallo Verde",
+  "nomeCompleto": "Ristorante Pizzeria Gallo Verde",
+  "descrizione": "Ristorante e pizzeria a Gattico-Veruno, vicino al Lago Maggiore. Cucina mediterranea, specialità di pesce e pizze cotte nel forno a legna. A conduzione familiare da oltre quarant’anni.",
+  "storia": {
+    "anni": "oltre quarant’anni",
+    "annoApertura": null,
+    "_annoApertura": "Inserire l’anno di apertura (es. 1983): comparirà nella sezione Storia e nel piè di pagina."
+  },
+
+  "indirizzo": {
+    "via": "Via Mazzini 66",
+    "cap": "28013",
+    "comune": "Gattico-Veruno",
+    "provincia": "NO",
+    "regione": "Piemonte",
+    "nazione": "IT",
+    "zona": "Lago Maggiore",
+    "_nota": "Alcuni portali indicano il civico 10: verificare. CAP da confermare."
+  },
+  "coordinate": null,
+  "_coordinate": "Facoltativo: { \"lat\": 45.7, \"lng\": 8.5 } per un link alle mappe più preciso. Se null si usa l’indirizzo.",
+
+  "telefoni": [
+    { "etichetta": "Ristorante", "numero": "0322 838174", "tel": "+390322838174" },
+    { "etichetta": "Cellulare", "numero": "349 3964837", "tel": "+393493964837" }
+  ],
+  "email": "info@ristorantegalloverde.it",
+  "whatsapp": null,
+  "_whatsapp": "Se il cellulare accetta prenotazioni su WhatsApp, inserire il numero in formato internazionale senza + (es. \"393493964837\").",
+  "prenotazioneOnline": null,
+  "_prenotazioneOnline": "Facoltativo: { \"nome\": \"TheFork\", \"url\": \"https://...\" }",
+  "social": {
+    "facebook": null,
+    "instagram": null
+  },
+  "partitaIva": null,
+
+  "orari": {
+    "fusoOrario": "Europe/Rome",
+    "_nota": "Orari dal sito attuale; Pagine Gialle riporta orari diversi (12-15 e 19-02). Da confermare. Ogni giorno è un elenco di fasce [apertura, chiusura]; un elenco vuoto significa giorno di chiusura.",
+    "settimana": {
+      "lunedi":    [["12:00", "14:00"], ["19:00", "23:45"]],
+      "martedi":   [["12:00", "14:00"], ["19:00", "23:45"]],
+      "mercoledi": [],
+      "giovedi":   [["12:00", "14:00"], ["19:00", "23:45"]],
+      "venerdi":   [["12:00", "14:00"], ["19:00", "23:45"]],
+      "sabato":    [["12:00", "14:00"], ["19:00", "23:45"]],
+      "domenica":  [["12:00", "14:00"], ["19:00", "23:45"]]
+    },
+    "chiusure": [],
+    "_chiusure": "Chiusure straordinarie o ferie, es. [{ \"dal\": \"2027-01-07\", \"al\": \"2027-01-21\", \"nota\": \"Ferie invernali\" }]",
+    "nota": "Per tavoli numerosi e ricorrenze è consigliato telefonare."
+  },
+
+  "foto": {
+    "_nota": "Percorsi relativi alla cartella assets/img. Se ’src’ è null viene mostrato un riquadro segnaposto con la descrizione dello scatto da realizzare.",
+    "forno":    { "src": null, "alt": "Il forno a legna della pizzeria, acceso", "didascalia": "Il forno a legna, la sera.", "scatto": "Bocca del forno con la fiamma viva, inquadratura frontale, luce del fuoco." },
+    "pizza":    { "src": null, "alt": "Una pizza appena sfornata sul tavolo", "didascalia": "Appena sfornata.", "scatto": "Pizza appena sfornata, dall’alto, sul tavolo apparecchiato, luce naturale." },
+    "pesce":    { "src": null, "alt": "Un piatto di pasta ai frutti di mare", "didascalia": "Dalla cucina: primi di pesce.", "scatto": "Primo di pesce al pass, appena impiattato, luce laterale." },
+    "sala":     { "src": null, "alt": "La sala del ristorante apparecchiata", "didascalia": "La sala, prima del servizio.", "scatto": "La sala apparecchiata, luce del pomeriggio, nessuna persona in posa." },
+    "famiglia": { "src": null, "alt": "La famiglia del Gallo Verde all’ingresso del ristorante", "didascalia": "La famiglia del Gallo Verde.", "scatto": "Ritratto della famiglia all’ingresso, sotto l’insegna, luce naturale." },
+    "archivio1":{ "src": null, "alt": "Fotografia d’archivio del ristorante", "didascalia": "Dall’archivio di famiglia.", "scatto": "Foto d’archivio: l’insegna o la sala nei primi anni." },
+    "archivio2":{ "src": null, "alt": "Fotografia d’archivio della famiglia al lavoro", "didascalia": "Dall’archivio di famiglia.", "scatto": "Foto d’archivio: la famiglia al lavoro." },
+    "insegna":  { "src": null, "alt": "L’insegna del Gallo Verde la sera", "didascalia": "Via Mazzini, la sera.", "scatto": "L’insegna accesa al tramonto, dalla strada." }
+  }
+}

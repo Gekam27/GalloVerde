@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <g class="g-testa">
+  <!-- cresta -->
+  <path d="M150 52c-3-9 3-15 9-10c0-10 9-13 13-5c3-9 13-9 14 0c6-6 14-1 10 8"/>
+  <!-- testa e becco -->
+  <path d="M150 56c4-6 14-9 24-7c10 2 17 9 19 17"/>
+  <path d="M193 66l15 5l-16 5"/>
+  <circle cx="178" cy="62" r="2.6" fill="currentColor" stroke="none"/>
+  <!-- bargigli -->
+  <path d="M188 80c3 9 0 17-7 17c-6 0-7-8-3-15"/>
+  </g>
+  <g class="g-corpo">
+  <!-- collo anteriore e petto -->
+  <path d="M182 82c-2 14-1 24 4 36c6 16 2 36-12 48c-14 12-36 15-56 10"/>
+  <!-- mantellina (collo posteriore) -->
+  <path d="M150 56c-8 14-10 30-6 44"/>
+  <path d="M157 74c-5 10-6 22-3 32"/>
+  <!-- dorso -->
+  <path d="M144 100c-10 6-24 8-38 6"/>
+  <!-- ala -->
+  <path d="M116 134c12-14 38-18 54-6"/>
+  <path d="M116 134c16 14 40 16 54 4"/>
+  </g>
+  <g class="g-coda">
+  <!-- coda: falciformi -->
+  <path d="M106 104c-2-46-22-80-50-78c-18 2-26 20-18 36"/>
+  <path d="M103 113c-8-36-28-62-52-60c-18 2-24 20-16 34"/>
+  <path d="M102 123c-14-24-36-38-58-32c-16 6-18 24-8 34"/>
+  <path d="M104 134c-16-10-38-12-56-2c-12 8-12 22-4 28"/>
+  <path d="M108 146c-12 4-28 12-36 26"/>
+  </g>
+  <g class="g-zampe">
+  <!-- ventre e sottocoda -->
+  <path d="M118 176c-10-4-16-14-16-26"/>
+  <!-- zampe -->
+  <path d="M136 176l-4 32"/>
+  <path d="M156 172l6 36"/>
+  <path d="M132 208l-12 6M132 208l2 10M132 208l12 4"/>
+  <path d="M162 208l-12 6M162 208l2 10M162 208l14 2"/>
+  <path d="M133 196l-6-3"/>
+  </g>
+</svg>

@@ -1,5 +1,5 @@
 {
-  "_leggimi": "Menù del ristorante. ATTENZIONE: i piatti qui sotto sono un ESEMPIO di struttura (i primi di pesce, i paccheri e le scaloppine ai funghi sono citati nelle recensioni dei clienti). Sostituirli con il menù reale. ’prezzo’ è un numero (es. 9.5) oppure null per non mostrarlo. ’segni’ può contenere: vegetariano, pesce, piccante.",
+  "_leggimi": "Menù del ristorante. ATTENZIONE: i piatti qui sotto sono un ESEMPIO di struttura (i primi di pesce, i paccheri e le scaloppine ai funghi sono citati nelle recensioni dei clienti). Sostituirli con il menù reale. ’prezzo’ è un numero (es. 9.5) oppure null per non mostrarlo. ’prezzoDemo’ si usa solo con esempio e anteprima attivi. ’segni’ può contenere: vegetariano, pesce, piccante.",
 
   "esempio": true,
   "aggiornato": null,
@@ -17,48 +17,48 @@
           "id": "antipasti",
           "titolo": "Antipasti",
           "piatti": [
-            { "nome": "Insalata di mare", "descrizione": "Polpo, calamari, gamberi e cozze, sedano, limone e olio extravergine", "prezzo": null, "segni": ["pesce"] },
-            { "nome": "Cozze alla marinara", "descrizione": "Cozze, aglio, prezzemolo, vino bianco e pane abbrustolito", "prezzo": null, "segni": ["pesce"] },
-            { "nome": "Vitello tonnato", "descrizione": "Girello di vitello, salsa tonnata e capperi", "prezzo": null, "segni": [] },
-            { "nome": "Bruschette al pomodoro", "descrizione": "Pane casereccio, pomodoro, basilico, aglio e olio extravergine", "prezzo": null, "segni": ["vegetariano"] }
+            { "nome": "Insalata di mare", "descrizione": "Polpo, calamari, gamberi e cozze, sedano, limone e olio extravergine", "prezzo": null, "prezzoDemo": 15, "segni": ["pesce"] },
+            { "nome": "Cozze alla marinara", "descrizione": "Cozze, aglio, prezzemolo, vino bianco e pane abbrustolito", "prezzo": null, "prezzoDemo": 12, "segni": ["pesce"] },
+            { "nome": "Vitello tonnato", "descrizione": "Girello di vitello, salsa tonnata e capperi", "prezzo": null, "prezzoDemo": 13, "segni": [] },
+            { "nome": "Bruschette al pomodoro", "descrizione": "Pane casereccio, pomodoro, basilico, aglio e olio extravergine", "prezzo": null, "prezzoDemo": 7, "segni": ["vegetariano"] }
           ]
         },
         {
           "id": "primi",
           "titolo": "Primi",
           "piatti": [
-            { "nome": "Spaghetti ai frutti di mare", "descrizione": "Vongole, cozze, gamberi e calamari, pomodorini e prezzemolo", "prezzo": null, "segni": ["pesce"] },
-            { "nome": "Paccheri al pesce", "descrizione": "Paccheri con sugo di pesce e pomodorini", "prezzo": null, "segni": ["pesce"] },
-            { "nome": "Risotto ai funghi porcini", "descrizione": "Riso Carnaroli, porcini, burro e Parmigiano", "prezzo": null, "segni": ["vegetariano"] },
-            { "nome": "Tagliatelle al ragù", "descrizione": "Pasta all’uovo e ragù di carne", "prezzo": null, "segni": [] },
-            { "nome": "Penne all’arrabbiata", "descrizione": "Pomodoro, aglio e peperoncino", "prezzo": null, "segni": ["vegetariano", "piccante"] }
+            { "nome": "Spaghetti ai frutti di mare", "descrizione": "Vongole, cozze, gamberi e calamari, pomodorini e prezzemolo", "prezzo": null, "prezzoDemo": 17, "segni": ["pesce"] },
+            { "nome": "Paccheri al pesce", "descrizione": "Paccheri con sugo di pesce e pomodorini", "prezzo": null, "prezzoDemo": 18, "segni": ["pesce"] },
+            { "nome": "Risotto ai funghi porcini", "descrizione": "Riso Carnaroli, porcini, burro e Parmigiano", "prezzo": null, "prezzoDemo": 15, "segni": ["vegetariano"] },
+            { "nome": "Tagliatelle al ragù", "descrizione": "Pasta all’uovo e ragù di carne", "prezzo": null, "prezzoDemo": 12, "segni": [] },
+            { "nome": "Penne all’arrabbiata", "descrizione": "Pomodoro, aglio e peperoncino", "prezzo": null, "prezzoDemo": 10, "segni": ["vegetariano", "piccante"] }
           ]
         },
         {
           "id": "secondi-pesce",
           "titolo": "Secondi di pesce",
           "piatti": [
-            { "nome": "Frittura di calamari e gamberi", "descrizione": "Con limone e insalata", "prezzo": null, "segni": ["pesce"] },
-            { "nome": "Branzino al forno", "descrizione": "Con patate, olive e pomodorini", "prezzo": null, "segni": ["pesce"] },
-            { "nome": "Grigliata di pesce", "descrizione": "Pesce e crostacei alla griglia secondo il mercato", "prezzo": null, "segni": ["pesce"] }
+            { "nome": "Frittura di calamari e gamberi", "descrizione": "Con limone e insalata", "prezzo": null, "prezzoDemo": 20, "segni": ["pesce"] },
+            { "nome": "Branzino al forno", "descrizione": "Con patate, olive e pomodorini", "prezzo": null, "prezzoDemo": 22, "segni": ["pesce"] },
+            { "nome": "Grigliata di pesce", "descrizione": "Pesce e crostacei alla griglia secondo il mercato", "prezzo": null, "prezzoDemo": 25, "segni": ["pesce"] }
           ]
         },
         {
           "id": "secondi-carne",
           "titolo": "Secondi di carne",
           "piatti": [
-            { "nome": "Scaloppine ai funghi", "descrizione": "Fettine di vitello, funghi e un fondo di vino bianco", "prezzo": null, "segni": [] },
-            { "nome": "Tagliata di manzo", "descrizione": "Con rucola e scaglie di Grana", "prezzo": null, "segni": [] },
-            { "nome": "Cotoletta alla milanese", "descrizione": "Con patate al forno", "prezzo": null, "segni": [] }
+            { "nome": "Scaloppine ai funghi", "descrizione": "Fettine di vitello, funghi e un fondo di vino bianco", "prezzo": null, "prezzoDemo": 16, "segni": [] },
+            { "nome": "Tagliata di manzo", "descrizione": "Con rucola e scaglie di Grana", "prezzo": null, "prezzoDemo": 21, "segni": [] },
+            { "nome": "Cotoletta alla milanese", "descrizione": "Con patate al forno", "prezzo": null, "prezzoDemo": 15, "segni": [] }
           ]
         },
         {
           "id": "dolci",
           "titolo": "Dolci",
           "piatti": [
-            { "nome": "Tiramisù", "descrizione": "Savoiardi, caffè, mascarpone e cacao", "prezzo": null, "segni": ["vegetariano"] },
-            { "nome": "Panna cotta", "descrizione": "Con caramello o frutti di bosco", "prezzo": null, "segni": ["vegetariano"] },
-            { "nome": "Sorbetto al limone", "descrizione": "", "prezzo": null, "segni": ["vegetariano"] }
+            { "nome": "Tiramisù", "descrizione": "Savoiardi, caffè, mascarpone e cacao", "prezzo": null, "prezzoDemo": 6, "segni": ["vegetariano"] },
+            { "nome": "Panna cotta", "descrizione": "Con caramello o frutti di bosco", "prezzo": null, "prezzoDemo": 5.5, "segni": ["vegetariano"] },
+            { "nome": "Sorbetto al limone", "descrizione": "", "prezzo": null, "prezzoDemo": 4, "segni": ["vegetariano"] }
           ]
         }
       ]
@@ -72,34 +72,34 @@
           "id": "pizze-rosse",
           "titolo": "Le classiche",
           "piatti": [
-            { "nome": "Marinara", "descrizione": "Pomodoro, aglio, origano, olio extravergine", "prezzo": null, "segni": ["vegetariano"] },
-            { "nome": "Margherita", "descrizione": "Pomodoro, mozzarella, basilico", "prezzo": null, "segni": ["vegetariano"] },
-            { "nome": "Napoli", "descrizione": "Pomodoro, mozzarella, acciughe, origano", "prezzo": null, "segni": ["pesce"] },
-            { "nome": "Prosciutto", "descrizione": "Pomodoro, mozzarella, prosciutto cotto", "prezzo": null, "segni": [] },
-            { "nome": "Funghi", "descrizione": "Pomodoro, mozzarella, funghi", "prezzo": null, "segni": ["vegetariano"] },
-            { "nome": "Prosciutto e funghi", "descrizione": "Pomodoro, mozzarella, prosciutto cotto, funghi", "prezzo": null, "segni": [] },
-            { "nome": "Capricciosa", "descrizione": "Pomodoro, mozzarella, prosciutto cotto, funghi, carciofini, olive", "prezzo": null, "segni": [] },
-            { "nome": "Quattro stagioni", "descrizione": "Pomodoro, mozzarella, prosciutto cotto, funghi, carciofini, olive, in quattro spicchi", "prezzo": null, "segni": [] },
-            { "nome": "Diavola", "descrizione": "Pomodoro, mozzarella, salame piccante", "prezzo": null, "segni": ["piccante"] },
-            { "nome": "Tonno e cipolla", "descrizione": "Pomodoro, mozzarella, tonno, cipolla", "prezzo": null, "segni": ["pesce"] },
-            { "nome": "Vegetariana", "descrizione": "Pomodoro, mozzarella, verdure grigliate", "prezzo": null, "segni": ["vegetariano"] }
+            { "nome": "Marinara", "descrizione": "Pomodoro, aglio, origano, olio extravergine", "prezzo": null, "prezzoDemo": 5.5, "segni": ["vegetariano"] },
+            { "nome": "Margherita", "descrizione": "Pomodoro, mozzarella, basilico", "prezzo": null, "prezzoDemo": 7, "segni": ["vegetariano"] },
+            { "nome": "Napoli", "descrizione": "Pomodoro, mozzarella, acciughe, origano", "prezzo": null, "prezzoDemo": 8, "segni": ["pesce"] },
+            { "nome": "Prosciutto", "descrizione": "Pomodoro, mozzarella, prosciutto cotto", "prezzo": null, "prezzoDemo": 8.5, "segni": [] },
+            { "nome": "Funghi", "descrizione": "Pomodoro, mozzarella, funghi", "prezzo": null, "prezzoDemo": 8, "segni": ["vegetariano"] },
+            { "nome": "Prosciutto e funghi", "descrizione": "Pomodoro, mozzarella, prosciutto cotto, funghi", "prezzo": null, "prezzoDemo": 9, "segni": [] },
+            { "nome": "Capricciosa", "descrizione": "Pomodoro, mozzarella, prosciutto cotto, funghi, carciofini, olive", "prezzo": null, "prezzoDemo": 10, "segni": [] },
+            { "nome": "Quattro stagioni", "descrizione": "Pomodoro, mozzarella, prosciutto cotto, funghi, carciofini, olive, in quattro spicchi", "prezzo": null, "prezzoDemo": 10, "segni": [] },
+            { "nome": "Diavola", "descrizione": "Pomodoro, mozzarella, salame piccante", "prezzo": null, "prezzoDemo": 9, "segni": ["piccante"] },
+            { "nome": "Tonno e cipolla", "descrizione": "Pomodoro, mozzarella, tonno, cipolla", "prezzo": null, "prezzoDemo": 9, "segni": ["pesce"] },
+            { "nome": "Vegetariana", "descrizione": "Pomodoro, mozzarella, verdure grigliate", "prezzo": null, "prezzoDemo": 9.5, "segni": ["vegetariano"] }
           ]
         },
         {
           "id": "pizze-bianche",
           "titolo": "Le bianche",
           "piatti": [
-            { "nome": "Focaccia", "descrizione": "Olio extravergine, sale, rosmarino", "prezzo": null, "segni": ["vegetariano"] },
-            { "nome": "Quattro formaggi", "descrizione": "Mozzarella, gorgonzola, fontina, Grana", "prezzo": null, "segni": ["vegetariano"] },
-            { "nome": "Bianca con crudo e rucola", "descrizione": "Mozzarella, prosciutto crudo, rucola, scaglie di Grana", "prezzo": null, "segni": [] }
+            { "nome": "Focaccia", "descrizione": "Olio extravergine, sale, rosmarino", "prezzo": null, "prezzoDemo": 5, "segni": ["vegetariano"] },
+            { "nome": "Quattro formaggi", "descrizione": "Mozzarella, gorgonzola, fontina, Grana", "prezzo": null, "prezzoDemo": 10, "segni": ["vegetariano"] },
+            { "nome": "Bianca con crudo e rucola", "descrizione": "Mozzarella, prosciutto crudo, rucola, scaglie di Grana", "prezzo": null, "prezzoDemo": 11, "segni": [] }
           ]
         },
         {
           "id": "pizze-mare",
           "titolo": "Di mare",
           "piatti": [
-            { "nome": "Frutti di mare", "descrizione": "Pomodoro, frutti di mare, aglio, prezzemolo", "prezzo": null, "segni": ["pesce"] },
-            { "nome": "Gamberi e zucchine", "descrizione": "Mozzarella, gamberi, zucchine", "prezzo": null, "segni": ["pesce"] }
+            { "nome": "Frutti di mare", "descrizione": "Pomodoro, frutti di mare, aglio, prezzemolo", "prezzo": null, "prezzoDemo": 13, "segni": ["pesce"] },
+            { "nome": "Gamberi e zucchine", "descrizione": "Mozzarella, gamberi, zucchine", "prezzo": null, "prezzoDemo": 11.5, "segni": ["pesce"] }
           ]
         }
       ]

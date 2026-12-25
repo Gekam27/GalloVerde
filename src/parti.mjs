@@ -3,7 +3,15 @@
 // porta dalla cartella della lingua alla radice del sito, dove stanno gli asset.
 import { esc, jsonLD, indirizzoRiga, linkMappe, orariRaggruppati, giorniChiusura, GIORNI } from './dati.mjs';
 
-const ASSET_V = '3';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+
+// Versione di stili e script ricavata dal contenuto: cambia solo quando cambia il file
+const versione = (path) => createHash('sha256')
+  .update(readFileSync(new URL('../assets/' + path, import.meta.url)))
+  .digest('hex').slice(0, 12);
+const CSS_V = versione('css/sito.css');
+const JS_V = versione('js/sito.js');
 
 // Il gallo: disegno a linea (assets/img/gallo.svg). Con disegna=true ogni tratto viene animato.
 export const gallo = (svg, { classe = '', disegna = false, etichetta = '' } = {}) => {
@@ -81,7 +89,7 @@ ${tradotta ? lingue.filter((l) => l !== lingua).map((l) => `<meta property="og:l
 <link rel="manifest" href="${radice}site.webmanifest">
 <link rel="preload" href="${radice}assets/fonts/sofia-sans-extra-condensed.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${radice}assets/fonts/sofia-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${radice}assets/css/sito.css?v=${ASSET_V}">
+<link rel="stylesheet" href="${radice}assets/css/sito.css?v=${CSS_V}">
 <script type="application/ld+json">${jsonLD(sito, {
     url: urlAssoluto(sito, lingua, 'index'),
     menu: urlAssoluto(sito, lingua, 'menu'),
@@ -247,7 +255,7 @@ ${etichettaAnteprima(ctx)}
 ${datiOrari(ctx.sito)}
 ${testiScript(ctx)}
 ${datiLingue(ctx, pagina)}
-<script src="${ctx.radice}assets/js/sito.js?v=${ASSET_V}" defer></script>
+<script src="${ctx.radice}assets/js/sito.js?v=${JS_V}" defer></script>
 </body>
 </html>
 `;

@@ -42,7 +42,7 @@
     "anteprima": "Anteprima",
     "anteprimaTesto": "Contenuti e foto da confermare",
 
-    "inizioLede": "Ristorante e pizzeria a Gattico, vicino al Lago\u00a0Maggiore. Cucina mediterranea, pesce e pizze dal forno a\u00a0legna, in famiglia da {anni}.",
+    "inizioLede": "Ristorante e pizzeria a Gattico, vicino al Lago\u00a0Maggiore. In famiglia da {anni}.",
     "prenotaTavolo": "Prenota un tavolo",
     "sfogliaMenu": "Sfoglia il menù",
 
@@ -60,9 +60,6 @@
     "storiaCorpo": "Un posto dove venire per una pizza tra amici, una cena di pesce o un pranzo della domenica in famiglia.",
     "storiaNotaAnteprima": "Qui andrà la storia raccontata dalla famiglia: l’anno di apertura, chi c’è in sala e in cucina, le foto d’archivio.",
 
-    "sommarioTitolo": "Il menù",
-    "sommarioLede": "Dalla cucina e dal forno a legna.",
-    "apriMenu": "Apri il menù completo",
     "piatti": { "one": "{n} piatto", "other": "{n} piatti" },
     "pizze": { "one": "{n} pizza", "other": "{n} pizze" },
 
@@ -104,7 +101,7 @@
 
     "menuTitolo": "Il menù",
     "menuLede": "Cucina mediterranea, specialità di pesce e pizze cotte nel forno a\u00a0legna.",
-    "menuEsempio": "Menù di esempio: piatti indicativi in attesa del menù reale.",
+    "menuEsempio": "Piatti e prezzi di esempio.",
     "cercaEtichetta": "Cerca un piatto o un ingrediente",
     "cercaSegnaposto": "Cerca: mozzarella, gamberi…",
     "filtriEtichetta": "Filtra i piatti",
@@ -122,6 +119,8 @@
     "note": "Note",
     "allergeniTitolo": "Allergeni",
     "prezziTitolo": "Prezzi",
+    "prezzoEsempio": "esempio",
+    "prezziDemo": "Gli importi sono dimostrativi. Chiedi al ristorante il listino in vigore.",
     "coperto": "Coperto {prezzo} €.",
     "aggiornato": "Menù aggiornato al {data}.",
 

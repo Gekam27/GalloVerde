@@ -1,0 +1,418 @@
+{
+  "_lingua": {
+    "nome": "English",
+    "locale": "en-GB",
+    "og": "en_GB",
+    "minuscoleElenco": true
+  },
+  "testi": {
+    "metaTitoloInizio": "{nome} · Gattico-Veruno, Lake Maggiore",
+    "metaTitoloMenu": "Menu · {nome}",
+    "metaDescrizioneMenu": "The menu of {nome} in Gattico-Veruno: Mediterranean cooking, fish specialities and pizzas baked in a wood-fired oven.",
+    "metaTitolo404": "Page not found · {nome}",
+    "metaDescrizione404": "The page you were looking for does not exist.",
+    "cucine": [
+      "Italian",
+      "Mediterranean",
+      "Seafood",
+      "Pizza"
+    ],
+    "salta": "Skip to content",
+    "marchioEtichetta": "{nome}, home page",
+    "navPrincipale": "Main",
+    "navInizio": "Home",
+    "navMenu": "Menu",
+    "navPizze": "Pizzas",
+    "navStoria": "Our story",
+    "navOrari": "Hours",
+    "navDove": "Find us",
+    "navPrenota": "Book",
+    "indice": "Contents",
+    "chiudi": "Close",
+    "azioniRapide": "Quick actions",
+    "chiama": "Call",
+    "indicazioni": "Directions",
+    "lingua": "Language",
+    "strisciaPranzoCena": "Lunch and dinner",
+    "strisciaChiuso": "Closed {giorni}",
+    "strisciaPrenota": "Book",
+    "fotoEsempio": "Sample photo",
+    "fotoDaRealizzare": "Photo to come",
+    "anteprima": "Preview",
+    "anteprimaTesto": "Content and photos to be confirmed",
+    "inizioLede": "Restaurant and pizzeria in Gattico, near Lake Maggiore. Mediterranean cooking, fish and pizzas from the wood-fired oven, run by the same family for {anni}.",
+    "prenotaTavolo": "Book a table",
+    "sfogliaMenu": "Browse the menu",
+    "cucinaTitolo": "The kitchen",
+    "cucinaTesto": "Starters, first and main courses, from the sea and from the land, and desserts to finish. You can see the full menu here and in the restaurant.",
+    "pizzeriaTitolo": "The pizzeria",
+    "pizzeriaTesto": "{categorie}: {pizze} to choose from, to enjoy at the table with friends.",
+    "tuttePizze": "All the pizzas",
+    "storiaDal": "Since {anno}",
+    "storiaDa": "For {anni}",
+    "storiaTitolo": "One family, one dining room, one oven",
+    "storiaTesto": "Gallo Verde is a family-run restaurant. For {anni} it has been laying the table in Gattico, for the people who live here and for those passing through on their way around Lake Maggiore.",
+    "storiaCorpo": "A place to come for a pizza with friends, a fish dinner or a Sunday lunch with the family.",
+    "storiaNotaAnteprima": "This is where the family’s own story will go: the year we opened, who works in the dining room and in the kitchen, photos from the archive.",
+    "sommarioTitolo": "The menu",
+    "sommarioLede": "From the kitchen and the wood-fired oven.",
+    "apriMenu": "Open the full menu",
+    "piatti": {
+      "one": "{n} dish",
+      "other": "{n} dishes"
+    },
+    "pizze": {
+      "one": "{n} pizza",
+      "other": "{n} pizzas"
+    },
+    "orariTitolo": "Opening hours",
+    "orariPranzoCena": "Lunch and dinner.",
+    "orariChiusi": "Closed on {giorni}.",
+    "orariDidascalia": "Weekly opening hours",
+    "orariGiorno": "Day",
+    "orariPranzo": "Lunch",
+    "orariCena": "Dinner",
+    "chiuso": "Closed",
+    "chiusoMinuscolo": "closed",
+    "oggi": "today",
+    "chiusura": "Closure",
+    "chiusuraPeriodo": "{nota}: from {dal} to {al}",
+    "orariNotaAnteprima": "Hours taken from the current website, still to be confirmed: some websites list different hours.",
+    "doveTitolo": "Find us",
+    "doveZona": "{regione}, near {zona}.",
+    "paese": "Italy",
+    "indicazioniStradali": "Get directions",
+    "mappeApple": "Open in Apple Maps",
+    "copiaIndirizzo": "Copy address",
+    "copiato": "Copied",
+    "prenotaTitolo": "Book",
+    "prenotaTesto": "To book a table, please call the restaurant.",
+    "whatsappScrivici": "Message us",
+    "prenotaSu": "Book on {nome}",
+    "prenotaMail": "You can also email us:",
+    "piedeSotto": "Restaurant and pizzeria",
+    "piedeDal": "Restaurant and pizzeria since {anno}",
+    "piedeIndirizzo": "Address",
+    "piedeTelefono": "Phone",
+    "piedeOrari": "Hours",
+    "piedeCookie": "This website uses no cookies and no tracking.",
+    "partitaIva": "VAT no.",
+    "menuTitolo": "The menu",
+    "menuLede": "Mediterranean cooking, fish specialities and pizzas baked in a wood-fired oven.",
+    "menuEsempio": "Sample menu: example dishes until the real menu is ready.",
+    "cercaEtichetta": "Search for a dish or an ingredient",
+    "cercaSegnaposto": "Search: mozzarella, prawns…",
+    "filtriEtichetta": "Filter the dishes",
+    "filtroVegetariano": "Vegetarian",
+    "filtroPesce": "Fish",
+    "sezioneMenu": "Menu section",
+    "categorie": "Categories",
+    "prezzo": "Price:",
+    "segnoVegetariano": "vegetarian",
+    "segnoPesce": "fish",
+    "segnoPiccante": "spicy",
+    "vuotoTitolo": "No dishes found.",
+    "vuotoTesto": "Try another word, or just ask us: {telefono}.",
+    "vuotoAzzera": "Show the whole menu",
+    "note": "Notes",
+    "allergeniTitolo": "Allergens",
+    "prezziTitolo": "Prices",
+    "coperto": "Cover charge: €{prezzo}.",
+    "aggiornato": "Menu updated on {data}.",
+    "nonTrovataTitolo": "There’s nothing here.",
+    "nonTrovataTesto": "The page you were looking for doesn’t exist or has been moved.",
+    "tornaInizio": "Back to the home page",
+    "vaiMenu": "Go to the menu",
+    "statoAperto": "Open.",
+    "statoApertiFino": "Open now · until {ora}",
+    "statoPranzo": "Open for lunch until {ora}.",
+    "statoPranzoPoi": "Open for lunch until {ora}, then again from {ora2}.",
+    "statoCena": "Open for dinner until {ora}.",
+    "statoApriamo": "We open at {ora}.",
+    "statoStasera": "See you this evening.",
+    "statoPiuTardi": "See you later.",
+    "statoOggiDalle": "Open today from {ora}",
+    "statoOggiFasce": "Today {fasce}.",
+    "statoRiapriamoCena": "We reopen at {ora} for dinner.",
+    "statoRiapriamo": "We reopen at {ora}.",
+    "statoChiuso": "Closed.",
+    "statoChiusoBreve": "Closed · reopening {quando} at {ora}",
+    "statoRiposo": "Today is our day off.",
+    "statoChiusoOggi": "We’re closed for today.",
+    "statoChiusuraStraordinaria": "Special closure",
+    "statoRiapriamoQuando": "We reopen {quando} at {ora}.",
+    "statoChiamaci": "Call us for information.",
+    "quandoDomani": "tomorrow",
+    "quandoGiorno": "on {giorno}",
+    "oraItalia": "In Italy it’s now {ora} on {giorno}.",
+    "verso": "Cock-a-doodle-doo!",
+    "cantaEtichetta": "Make the rooster crow",
+    "esito": "{conta}: {dettagli}",
+    "esitoTermine": "matching “{q}”",
+    "esitoVegetariano": "vegetarian",
+    "esitoPesce": "with fish",
+    "invito": "This page is also available in English.",
+    "invitoVai": "Read in English",
+    "invitoChiudi": "Close",
+    "giorni": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "giorniBrevi": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "giorniFrase": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ]
+  },
+  "sito": {
+    "descrizione": "Restaurant and pizzeria in Gattico-Veruno, near Lake Maggiore. Mediterranean cooking, fish specialities and pizzas baked in a wood-fired oven. Run by the same family for over forty years.",
+    "storia": {
+      "anni": "over forty years"
+    },
+    "indirizzo": {
+      "regione": "Piedmont",
+      "zona": "Lake Maggiore"
+    },
+    "telefoni": [
+      {
+        "etichetta": "Restaurant"
+      },
+      {
+        "etichetta": "Mobile"
+      }
+    ],
+    "orari": {
+      "nota": "For large groups and special occasions, we recommend calling ahead."
+    },
+    "foto": {
+      "pesce": {
+        "alt": "Spaghetti with clams and lemon on a wooden table",
+        "didascalia": "From the kitchen: seafood pasta."
+      },
+      "sala": {
+        "alt": "A round table laid in a dining room with wooden chairs",
+        "didascalia": "The dining room, before service."
+      },
+      "pizza": {
+        "alt": "A freshly baked margherita pizza with a charred crust",
+        "didascalia": "Straight out of the oven."
+      },
+      "legna": {
+        "alt": "A stack of split firewood",
+        "didascalia": "Wood for the oven."
+      },
+      "lago": {
+        "alt": "The shore of a lake with reeds and calm water",
+        "didascalia": "Towards the lake."
+      },
+      "famiglia": {
+        "alt": "The Gallo Verde family at the restaurant entrance",
+        "didascalia": "The Gallo Verde family."
+      },
+      "archivio1": {
+        "alt": "Archive photograph of the restaurant",
+        "didascalia": "From the family archive."
+      },
+      "archivio2": {
+        "alt": "Archive photograph of the family at work",
+        "didascalia": "From the family archive."
+      }
+    }
+  },
+  "menu": {
+    "notaPrezzi": "Up-to-date prices are available in the restaurant and by phone.",
+    "allergeni": "Some dishes may contain allergens (EU Reg. 1169/2011). If you have allergies or intolerances, please ask our staff: we’ll tell you the ingredients of every dish.",
+    "sezioni": {
+      "cucina": {
+        "titolo": "Kitchen",
+        "sottotitolo": "Mediterranean cooking and fish specialities"
+      },
+      "pizzeria": {
+        "titolo": "Pizzeria",
+        "sottotitolo": "Pizzas baked in a wood-fired oven"
+      }
+    },
+    "categorie": {
+      "antipasti": {
+        "titolo": "Starters"
+      },
+      "primi": {
+        "titolo": "First courses"
+      },
+      "secondi-pesce": {
+        "titolo": "Fish main courses"
+      },
+      "secondi-carne": {
+        "titolo": "Meat main courses"
+      },
+      "dolci": {
+        "titolo": "Desserts"
+      },
+      "pizze-rosse": {
+        "titolo": "Classic"
+      },
+      "pizze-bianche": {
+        "titolo": "White"
+      },
+      "pizze-mare": {
+        "titolo": "Seafood"
+      }
+    },
+    "piatti": {
+      "Insalata di mare": {
+        "nome": "Seafood salad",
+        "descrizione": "Octopus, squid, prawns and mussels, celery, lemon and extra virgin olive oil"
+      },
+      "Cozze alla marinara": {
+        "nome": "Mussels in white wine and garlic",
+        "descrizione": "Mussels, garlic, parsley, white wine and toasted bread"
+      },
+      "Vitello tonnato": {
+        "nome": "Cold veal with tuna sauce",
+        "descrizione": "Veal silverside, tuna sauce and capers"
+      },
+      "Bruschette al pomodoro": {
+        "nome": "Tomato bruschetta",
+        "descrizione": "Rustic bread, tomato, basil, garlic and extra virgin olive oil"
+      },
+      "Spaghetti ai frutti di mare": {
+        "nome": "Seafood spaghetti",
+        "descrizione": "Clams, mussels, prawns and squid, cherry tomatoes and parsley"
+      },
+      "Paccheri al pesce": {
+        "nome": "Paccheri with fish",
+        "descrizione": "Paccheri pasta with a fish sauce and cherry tomatoes"
+      },
+      "Risotto ai funghi porcini": {
+        "nome": "Porcini mushroom risotto",
+        "descrizione": "Carnaroli rice, porcini mushrooms, butter and Parmigiano"
+      },
+      "Tagliatelle al ragù": {
+        "nome": "Tagliatelle with meat ragù",
+        "descrizione": "Egg pasta and meat ragù"
+      },
+      "Penne all’arrabbiata": {
+        "nome": "Penne in spicy tomato sauce",
+        "descrizione": "Tomato, garlic and chilli"
+      },
+      "Frittura di calamari e gamberi": {
+        "nome": "Fried squid and prawns",
+        "descrizione": "With lemon and salad"
+      },
+      "Branzino al forno": {
+        "nome": "Baked sea bass",
+        "descrizione": "With potatoes, olives and cherry tomatoes"
+      },
+      "Grigliata di pesce": {
+        "nome": "Mixed grilled fish",
+        "descrizione": "Grilled fish and shellfish, depending on the market"
+      },
+      "Scaloppine ai funghi": {
+        "nome": "Veal escalopes with mushrooms",
+        "descrizione": "Thin slices of veal, mushrooms and a white wine sauce"
+      },
+      "Tagliata di manzo": {
+        "nome": "Sliced beef steak",
+        "descrizione": "With rocket and Grana shavings"
+      },
+      "Cotoletta alla milanese": {
+        "nome": "Breaded veal cutlet, Milanese style",
+        "descrizione": "With roast potatoes"
+      },
+      "Tiramisù": {
+        "nome": "",
+        "descrizione": "Sponge fingers, coffee, mascarpone and cocoa"
+      },
+      "Panna cotta": {
+        "nome": "",
+        "descrizione": "With caramel or mixed berries"
+      },
+      "Sorbetto al limone": {
+        "nome": "Lemon sorbet",
+        "descrizione": ""
+      },
+      "Marinara": {
+        "nome": "",
+        "descrizione": "Tomato, garlic, oregano, extra virgin olive oil"
+      },
+      "Margherita": {
+        "nome": "",
+        "descrizione": "Tomato, mozzarella, basil"
+      },
+      "Napoli": {
+        "nome": "With anchovies",
+        "descrizione": "Tomato, mozzarella, anchovies, oregano"
+      },
+      "Prosciutto": {
+        "nome": "Ham",
+        "descrizione": "Tomato, mozzarella, cooked ham"
+      },
+      "Funghi": {
+        "nome": "Mushrooms",
+        "descrizione": "Tomato, mozzarella, mushrooms"
+      },
+      "Prosciutto e funghi": {
+        "nome": "Ham and mushrooms",
+        "descrizione": "Tomato, mozzarella, cooked ham, mushrooms"
+      },
+      "Capricciosa": {
+        "nome": "",
+        "descrizione": "Tomato, mozzarella, cooked ham, mushrooms, baby artichokes, olives"
+      },
+      "Quattro stagioni": {
+        "nome": "Four seasons",
+        "descrizione": "Tomato, mozzarella, cooked ham, mushrooms, baby artichokes, olives, in four sections"
+      },
+      "Diavola": {
+        "nome": "",
+        "descrizione": "Tomato, mozzarella, spicy salami"
+      },
+      "Tonno e cipolla": {
+        "nome": "Tuna and onion",
+        "descrizione": "Tomato, mozzarella, tuna, onion"
+      },
+      "Vegetariana": {
+        "nome": "Vegetarian",
+        "descrizione": "Tomato, mozzarella, grilled vegetables"
+      },
+      "Focaccia": {
+        "nome": "",
+        "descrizione": "Extra virgin olive oil, salt, rosemary"
+      },
+      "Quattro formaggi": {
+        "nome": "Four cheeses",
+        "descrizione": "Mozzarella, gorgonzola, fontina, Grana"
+      },
+      "Bianca con crudo e rucola": {
+        "nome": "White pizza with cured ham and rocket",
+        "descrizione": "Mozzarella, cured ham, rocket, Grana shavings"
+      },
+      "Frutti di mare": {
+        "nome": "Seafood",
+        "descrizione": "Tomato, seafood, garlic, parsley"
+      },
+      "Gamberi e zucchine": {
+        "nome": "Prawns and courgettes",
+        "descrizione": "Mozzarella, prawns, courgettes"
+      }
+    }
+  }
+}

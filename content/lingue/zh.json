@@ -1,0 +1,418 @@
+{
+  "_lingua": {
+    "nome": "中文",
+    "locale": "zh-Hans",
+    "og": "zh_CN",
+    "minuscoleElenco": false
+  },
+  "testi": {
+    "metaTitoloInizio": "{nome} · Gattico-Veruno，马焦雷湖",
+    "metaTitoloMenu": "菜单 · {nome}",
+    "metaDescrizioneMenu": "位于Gattico-Veruno的{nome}菜单：地中海美食、海鲜特色菜和柴火窑烤披萨。",
+    "metaTitolo404": "页面未找到 · {nome}",
+    "metaDescrizione404": "您要查找的页面不存在。",
+    "cucine": [
+      "意大利菜",
+      "地中海菜",
+      "海鲜",
+      "披萨"
+    ],
+    "salta": "跳到正文",
+    "marchioEtichetta": "{nome}，首页",
+    "navPrincipale": "主导航",
+    "navInizio": "首页",
+    "navMenu": "菜单",
+    "navPizze": "披萨",
+    "navStoria": "故事",
+    "navOrari": "营业时间",
+    "navDove": "位置",
+    "navPrenota": "预订",
+    "indice": "目录",
+    "chiudi": "关闭",
+    "azioniRapide": "快捷操作",
+    "chiama": "致电",
+    "indicazioni": "导航",
+    "lingua": "语言",
+    "strisciaPranzoCena": "午餐和晚餐",
+    "strisciaChiuso": "{giorni}休息",
+    "strisciaPrenota": "预订",
+    "fotoEsempio": "示例照片",
+    "fotoDaRealizzare": "照片待拍摄",
+    "anteprima": "预览",
+    "anteprimaTesto": "内容和照片有待确认",
+    "inizioLede": "位于Gattico的餐厅和披萨店，靠近马焦雷湖。地中海美食、海鲜和柴火窑烤披萨，家族经营已有{anni}。",
+    "prenotaTavolo": "预订餐位",
+    "sfogliaMenu": "浏览菜单",
+    "cucinaTitolo": "厨房",
+    "cucinaTesto": "开胃菜、第一道菜和主菜，有海鲜也有肉类，最后还有甜点。完整菜单可在此处或店内查看。",
+    "pizzeriaTitolo": "披萨店",
+    "pizzeriaTesto": "{categorie}：共{pizze}可选，适合与亲友围坐同享。",
+    "tuttePizze": "全部披萨",
+    "storiaDal": "始于{anno}年",
+    "storiaDa": "已有{anni}",
+    "storiaTitolo": "一个家庭，一间餐厅，一座窑炉",
+    "storiaTesto": "Gallo Verde是一家家庭经营的餐厅。{anni}来，我们一直在Gattico为本地居民和途经马焦雷湖的客人摆好餐桌。",
+    "storiaCorpo": "这里适合和朋友来吃披萨，享用一顿海鲜晚餐，或是全家共度周日午餐。",
+    "storiaNotaAnteprima": "这里将放上由家人讲述的故事：开业年份、餐厅和厨房里的人，以及老照片。",
+    "sommarioTitolo": "菜单",
+    "sommarioLede": "来自厨房和柴火窑炉。",
+    "apriMenu": "查看完整菜单",
+    "piatti": {
+      "one": "{n} 道菜",
+      "other": "{n} 道菜"
+    },
+    "pizze": {
+      "one": "{n} 款披萨",
+      "other": "{n} 款披萨"
+    },
+    "orariTitolo": "营业时间",
+    "orariPranzoCena": "供应午餐和晚餐。",
+    "orariChiusi": "{giorni}休息。",
+    "orariDidascalia": "每周营业时间",
+    "orariGiorno": "日期",
+    "orariPranzo": "午餐",
+    "orariCena": "晚餐",
+    "chiuso": "休息",
+    "chiusoMinuscolo": "休息",
+    "oggi": "今天",
+    "chiusura": "停业",
+    "chiusuraPeriodo": "{nota}：{dal}至{al}",
+    "orariNotaAnteprima": "营业时间取自现有网站，有待确认：部分网站上的时间与此不同。",
+    "doveTitolo": "位置",
+    "doveZona": "{regione}大区，靠近{zona}。",
+    "paese": "意大利",
+    "indicazioniStradali": "路线导航",
+    "mappeApple": "在Apple地图中打开",
+    "copiaIndirizzo": "复制地址",
+    "copiato": "已复制",
+    "prenotaTitolo": "预订",
+    "prenotaTesto": "如需预订餐位，请致电餐厅。",
+    "whatsappScrivici": "给我们留言",
+    "prenotaSu": "通过{nome}预订",
+    "prenotaMail": "您也可以发邮件给我们：",
+    "piedeSotto": "餐厅和披萨店",
+    "piedeDal": "餐厅和披萨店，始于{anno}年",
+    "piedeIndirizzo": "地址",
+    "piedeTelefono": "电话",
+    "piedeOrari": "营业时间",
+    "piedeCookie": "本网站不使用Cookie，也不使用任何跟踪系统。",
+    "partitaIva": "增值税号",
+    "menuTitolo": "菜单",
+    "menuLede": "地中海美食、海鲜特色菜和柴火窑烤披萨。",
+    "menuEsempio": "示例菜单：菜品仅供参考，正式菜单即将更新。",
+    "cercaEtichetta": "搜索菜品或食材",
+    "cercaSegnaposto": "搜索：马苏里拉奶酪、虾……",
+    "filtriEtichetta": "筛选菜品",
+    "filtroVegetariano": "素食",
+    "filtroPesce": "海鲜",
+    "sezioneMenu": "菜单分区",
+    "categorie": "分类",
+    "prezzo": "价格：",
+    "segnoVegetariano": "素食",
+    "segnoPesce": "海鲜",
+    "segnoPiccante": "辣",
+    "vuotoTitolo": "没有找到菜品。",
+    "vuotoTesto": "请换个词试试，或直接问我们：{telefono}。",
+    "vuotoAzzera": "显示全部菜单",
+    "note": "说明",
+    "allergeniTitolo": "过敏原",
+    "prezziTitolo": "价格",
+    "coperto": "餐位费 {prezzo} 欧元。",
+    "aggiornato": "菜单更新于{data}。",
+    "nonTrovataTitolo": "这里什么也没有。",
+    "nonTrovataTesto": "您要找的页面不存在或已被移动。",
+    "tornaInizio": "返回首页",
+    "vaiMenu": "查看菜单",
+    "statoAperto": "营业中。",
+    "statoApertiFino": "营业中 · 至{ora}",
+    "statoPranzo": "午餐供应至{ora}。",
+    "statoPranzoPoi": "午餐供应至{ora}，{ora2}起再次营业。",
+    "statoCena": "晚餐供应至{ora}。",
+    "statoApriamo": "{ora}开始营业。",
+    "statoStasera": "今晚见。",
+    "statoPiuTardi": "稍后见。",
+    "statoOggiDalle": "今天{ora}起营业",
+    "statoOggiFasce": "今天营业时间：{fasce}。",
+    "statoRiapriamoCena": "晚餐{ora}开始营业。",
+    "statoRiapriamo": "{ora}重新营业。",
+    "statoChiuso": "休息中。",
+    "statoChiusoBreve": "休息中 · {quando} {ora}重新营业",
+    "statoRiposo": "今天是我们的休息日。",
+    "statoChiusoOggi": "今天已结束营业。",
+    "statoChiusuraStraordinaria": "临时停业",
+    "statoRiapriamoQuando": "{quando} {ora}重新营业。",
+    "statoChiamaci": "欢迎来电咨询。",
+    "quandoDomani": "明天",
+    "quandoGiorno": "{giorno}",
+    "oraItalia": "意大利当地时间：{giorno} {ora}。",
+    "verso": "喔喔喔！",
+    "cantaEtichetta": "让公鸡打鸣",
+    "esito": "{dettagli}：{conta}",
+    "esitoTermine": "包含“{q}”",
+    "esitoVegetariano": "素食",
+    "esitoPesce": "海鲜",
+    "invito": "本页面也提供中文版。",
+    "invitoVai": "阅读中文版",
+    "invitoChiudi": "关闭",
+    "giorni": [
+      "星期一",
+      "星期二",
+      "星期三",
+      "星期四",
+      "星期五",
+      "星期六",
+      "星期日"
+    ],
+    "giorniBrevi": [
+      "周一",
+      "周二",
+      "周三",
+      "周四",
+      "周五",
+      "周六",
+      "周日"
+    ],
+    "giorniFrase": [
+      "星期一",
+      "星期二",
+      "星期三",
+      "星期四",
+      "星期五",
+      "星期六",
+      "星期日"
+    ]
+  },
+  "sito": {
+    "descrizione": "Gallo Verde（绿公鸡）餐厅和披萨店位于Gattico-Veruno，靠近马焦雷湖。提供地中海美食、海鲜特色菜和柴火窑烤披萨。家族经营已有四十多年。",
+    "storia": {
+      "anni": "四十多年"
+    },
+    "indirizzo": {
+      "regione": "皮埃蒙特",
+      "zona": "马焦雷湖"
+    },
+    "telefoni": [
+      {
+        "etichetta": "餐厅"
+      },
+      {
+        "etichetta": "手机"
+      }
+    ],
+    "orari": {
+      "nota": "多人聚餐或节日庆祝，建议提前致电。"
+    },
+    "foto": {
+      "pesce": {
+        "alt": "木桌上的蛤蜊意大利面，配柠檬",
+        "didascalia": "来自厨房：海鲜意面。"
+      },
+      "sala": {
+        "alt": "餐厅里摆好餐具的圆桌和木椅",
+        "didascalia": "开餐前的餐厅。"
+      },
+      "pizza": {
+        "alt": "一张刚出炉的玛格丽特披萨，饼边微焦",
+        "didascalia": "刚刚出炉。"
+      },
+      "legna": {
+        "alt": "一堆劈好的木柴",
+        "didascalia": "窑炉用的木柴。"
+      },
+      "lago": {
+        "alt": "湖岸边的芦苇和平静的湖水",
+        "didascalia": "前往湖边。"
+      },
+      "famiglia": {
+        "alt": "Gallo Verde一家人在餐厅门口",
+        "didascalia": "Gallo Verde一家人。"
+      },
+      "archivio1": {
+        "alt": "餐厅的老照片",
+        "didascalia": "来自家庭相册。"
+      },
+      "archivio2": {
+        "alt": "一家人工作时的老照片",
+        "didascalia": "来自家庭相册。"
+      }
+    }
+  },
+  "menu": {
+    "notaPrezzi": "最新价格请在店内查看或致电询问。",
+    "allergeni": "部分菜品可能含有过敏原（欧盟第1169/2011号法规）。如有过敏或食物不耐受，请告知服务人员，我们会为您说明每道菜的食材。",
+    "sezioni": {
+      "cucina": {
+        "titolo": "厨房",
+        "sottotitolo": "地中海美食和海鲜特色菜"
+      },
+      "pizzeria": {
+        "titolo": "披萨",
+        "sottotitolo": "柴火窑烤披萨"
+      }
+    },
+    "categorie": {
+      "antipasti": {
+        "titolo": "开胃菜"
+      },
+      "primi": {
+        "titolo": "第一道菜"
+      },
+      "secondi-pesce": {
+        "titolo": "海鲜主菜"
+      },
+      "secondi-carne": {
+        "titolo": "肉类主菜"
+      },
+      "dolci": {
+        "titolo": "甜点"
+      },
+      "pizze-rosse": {
+        "titolo": "经典披萨"
+      },
+      "pizze-bianche": {
+        "titolo": "白披萨（无番茄酱）"
+      },
+      "pizze-mare": {
+        "titolo": "海鲜披萨"
+      }
+    },
+    "piatti": {
+      "Insalata di mare": {
+        "nome": "海鲜沙拉",
+        "descrizione": "章鱼、鱿鱼、虾和青口贝，配芹菜、柠檬和特级初榨橄榄油"
+      },
+      "Cozze alla marinara": {
+        "nome": "水手式青口贝",
+        "descrizione": "青口贝、大蒜、欧芹、白葡萄酒，配烤面包"
+      },
+      "Vitello tonnato": {
+        "nome": "金枪鱼酱小牛肉",
+        "descrizione": "小牛腿肉、金枪鱼酱和刺山柑"
+      },
+      "Bruschette al pomodoro": {
+        "nome": "番茄烤面包片",
+        "descrizione": "乡村面包、番茄、罗勒、大蒜和特级初榨橄榄油"
+      },
+      "Spaghetti ai frutti di mare": {
+        "nome": "海鲜意大利面",
+        "descrizione": "蛤蜊、青口贝、虾和鱿鱼，配小番茄和欧芹"
+      },
+      "Paccheri al pesce": {
+        "nome": "鱼肉酱大管面",
+        "descrizione": "大管面配鱼肉酱汁和小番茄"
+      },
+      "Risotto ai funghi porcini": {
+        "nome": "牛肝菌意式烩饭",
+        "descrizione": "卡纳罗利米、牛肝菌、黄油和帕玛森奶酪"
+      },
+      "Tagliatelle al ragù": {
+        "nome": "肉酱宽面",
+        "descrizione": "鸡蛋面配肉酱"
+      },
+      "Penne all’arrabbiata": {
+        "nome": "香辣番茄笔管面",
+        "descrizione": "番茄、大蒜和辣椒"
+      },
+      "Frittura di calamari e gamberi": {
+        "nome": "炸鱿鱼和虾",
+        "descrizione": "配柠檬和沙拉"
+      },
+      "Branzino al forno": {
+        "nome": "烤鲈鱼",
+        "descrizione": "配土豆、橄榄和小番茄"
+      },
+      "Grigliata di pesce": {
+        "nome": "烤海鲜拼盘",
+        "descrizione": "炭烤鱼类和甲壳类海鲜，视当日市场供应而定"
+      },
+      "Scaloppine ai funghi": {
+        "nome": "蘑菇小牛肉片",
+        "descrizione": "小牛肉片、蘑菇，以白葡萄酒调制酱汁"
+      },
+      "Tagliata di manzo": {
+        "nome": "切片牛排",
+        "descrizione": "配芝麻菜和格拉纳奶酪片"
+      },
+      "Cotoletta alla milanese": {
+        "nome": "米兰式炸小牛排",
+        "descrizione": "配烤土豆"
+      },
+      "Tiramisù": {
+        "nome": "提拉米苏",
+        "descrizione": "手指饼干、咖啡、马斯卡彭奶酪和可可"
+      },
+      "Panna cotta": {
+        "nome": "意式奶冻",
+        "descrizione": "配焦糖或森林莓果"
+      },
+      "Sorbetto al limone": {
+        "nome": "柠檬雪葩",
+        "descrizione": ""
+      },
+      "Marinara": {
+        "nome": "水手披萨",
+        "descrizione": "番茄、大蒜、牛至、特级初榨橄榄油"
+      },
+      "Margherita": {
+        "nome": "玛格丽特披萨",
+        "descrizione": "番茄、马苏里拉奶酪、罗勒"
+      },
+      "Napoli": {
+        "nome": "那不勒斯披萨",
+        "descrizione": "番茄、马苏里拉奶酪、凤尾鱼、牛至"
+      },
+      "Prosciutto": {
+        "nome": "火腿披萨",
+        "descrizione": "番茄、马苏里拉奶酪、熟火腿"
+      },
+      "Funghi": {
+        "nome": "蘑菇披萨",
+        "descrizione": "番茄、马苏里拉奶酪、蘑菇"
+      },
+      "Prosciutto e funghi": {
+        "nome": "火腿蘑菇披萨",
+        "descrizione": "番茄、马苏里拉奶酪、熟火腿、蘑菇"
+      },
+      "Capricciosa": {
+        "nome": "什锦披萨",
+        "descrizione": "番茄、马苏里拉奶酪、熟火腿、蘑菇、腌洋蓟、橄榄"
+      },
+      "Quattro stagioni": {
+        "nome": "四季披萨",
+        "descrizione": "番茄、马苏里拉奶酪、熟火腿、蘑菇、腌洋蓟、橄榄，分为四个区域摆放"
+      },
+      "Diavola": {
+        "nome": "辣味萨拉米披萨",
+        "descrizione": "番茄、马苏里拉奶酪、辣味萨拉米"
+      },
+      "Tonno e cipolla": {
+        "nome": "金枪鱼洋葱披萨",
+        "descrizione": "番茄、马苏里拉奶酪、金枪鱼、洋葱"
+      },
+      "Vegetariana": {
+        "nome": "素食披萨",
+        "descrizione": "番茄、马苏里拉奶酪、烤蔬菜"
+      },
+      "Focaccia": {
+        "nome": "佛卡夏",
+        "descrizione": "特级初榨橄榄油、盐、迷迭香"
+      },
+      "Quattro formaggi": {
+        "nome": "四种奶酪披萨",
+        "descrizione": "马苏里拉奶酪、戈贡佐拉奶酪、芳提娜奶酪、格拉纳奶酪"
+      },
+      "Bianca con crudo e rucola": {
+        "nome": "生火腿芝麻菜白披萨",
+        "descrizione": "马苏里拉奶酪、生火腿、芝麻菜、格拉纳奶酪片"
+      },
+      "Frutti di mare": {
+        "nome": "海鲜披萨",
+        "descrizione": "番茄、海鲜、大蒜、欧芹"
+      },
+      "Gamberi e zucchine": {
+        "nome": "鲜虾西葫芦披萨",
+        "descrizione": "马苏里拉奶酪、虾、西葫芦"
+      }
+    }
+  }
+}

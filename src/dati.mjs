@@ -4,24 +4,27 @@ export const esc = (s = '') => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
-// Ordine della settimana a partire dal lunedì
+// Ordine della settimana a partire dal lunedì: [chiave nei dati, giorno per schema.org].
+// I nomi dei giorni da mostrare stanno nei file delle lingue (giorni, giorniBrevi).
 export const GIORNI = [
-  ['lunedi', 'Lunedì', 'Lun', 'Monday'],
-  ['martedi', 'Martedì', 'Mar', 'Tuesday'],
-  ['mercoledi', 'Mercoledì', 'Mer', 'Wednesday'],
-  ['giovedi', 'Giovedì', 'Gio', 'Thursday'],
-  ['venerdi', 'Venerdì', 'Ven', 'Friday'],
-  ['sabato', 'Sabato', 'Sab', 'Saturday'],
-  ['domenica', 'Domenica', 'Dom', 'Sunday'],
+  ['lunedi', 'Monday'],
+  ['martedi', 'Tuesday'],
+  ['mercoledi', 'Wednesday'],
+  ['giovedi', 'Thursday'],
+  ['venerdi', 'Friday'],
+  ['sabato', 'Saturday'],
+  ['domenica', 'Sunday'],
 ];
 
-export const fasceTesto = (fasce, sep = ' · ') =>
-  fasce.length ? fasce.map(([a, b]) => `${a}–${b}`).join(sep) : 'Chiuso';
+export const fasceTesto = (fasce, sep = ' · ', chiuso = '') =>
+  fasce.length ? fasce.map(([a, b]) => `${a}–${b}`).join(sep) : chiuso;
 
 // Raggruppa giorni consecutivi con gli stessi orari: [{ etichetta, testo, chiuso }]
-export const orariRaggruppati = (settimana) => {
+export const orariRaggruppati = (settimana, nomi, brevi) => {
   const gruppi = [];
-  for (const [chiave, nome, breve] of GIORNI) {
+  for (const [i, [chiave]] of GIORNI.entries()) {
+    const nome = nomi[i];
+    const breve = brevi[i];
     const fasce = settimana[chiave] || [];
     const testo = fasceTesto(fasce);
     const ultimo = gruppi[gruppi.length - 1];
@@ -35,8 +38,8 @@ export const orariRaggruppati = (settimana) => {
   }));
 };
 
-export const giorniChiusura = (settimana) =>
-  GIORNI.filter(([k]) => !(settimana[k] || []).length).map(([, nome]) => nome);
+export const giorniChiusura = (settimana, nomi) =>
+  GIORNI.map(([k], i) => [k, nomi[i]]).filter(([k]) => !(settimana[k] || []).length).map(([, nome]) => nome);
 
 export const indirizzoRiga = (i) => `${i.via}, ${i.cap ? i.cap + ' ' : ''}${i.comune} (${i.provincia})`;
 
@@ -52,16 +55,16 @@ export const linkMappe = (sito) => {
   };
 };
 
-export const prezzo = (p) => (p == null ? '' : new Intl.NumberFormat('it-IT', {
+export const prezzo = (p, locale = 'it-IT') => (p == null ? '' : new Intl.NumberFormat(locale, {
   minimumFractionDigits: Number.isInteger(p) ? 0 : 2, maximumFractionDigits: 2,
 }).format(p));
 
 export const conteggioPiatti = (cat) => cat.piatti.length;
 
 // Dati strutturati schema.org per i motori di ricerca
-export const jsonLD = (sito) => {
+export const jsonLD = (sito, { url = sito.url, menu, cucine, lingua } = {}) => {
   const spec = [];
-  for (const [k, , , en] of GIORNI) {
+  for (const [k, en] of GIORNI) {
     for (const [a, b] of sito.orari.settimana[k] || []) {
       spec.push({ '@type': 'OpeningHoursSpecification', dayOfWeek: `https://schema.org/${en}`, opens: a, closes: b });
     }
@@ -72,12 +75,13 @@ export const jsonLD = (sito) => {
     '@type': 'Restaurant',
     name: sito.nomeCompleto,
     description: sito.descrizione,
-    url: sito.url,
+    url,
     telephone: sito.telefoni[0]?.tel,
     email: sito.email,
-    servesCuisine: ['Italiana', 'Mediterranea', 'Pesce', 'Pizza'],
+    servesCuisine: cucine,
     acceptsReservations: true,
-    menu: `${sito.url.replace(/\/$/, '')}/menu.html`,
+    menu,
+    inLanguage: lingua,
     address: {
       '@type': 'PostalAddress', streetAddress: i.via, postalCode: i.cap || undefined,
       addressLocality: i.comune, addressRegion: i.provincia, addressCountry: i.nazione,

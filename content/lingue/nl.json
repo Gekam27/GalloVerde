@@ -1,0 +1,418 @@
+{
+  "_lingua": {
+    "nome": "Nederlands",
+    "locale": "nl-NL",
+    "og": "nl_NL",
+    "minuscoleElenco": true
+  },
+  "testi": {
+    "metaTitoloInizio": "{nome} · Gattico-Veruno, Lago Maggiore",
+    "metaTitoloMenu": "Menu · {nome}",
+    "metaDescrizioneMenu": "Het menu van {nome} in Gattico-Veruno: mediterrane keuken, visspecialiteiten en pizza’s uit de houtoven.",
+    "metaTitolo404": "Pagina niet gevonden · {nome}",
+    "metaDescrizione404": "De gezochte pagina bestaat niet.",
+    "cucine": [
+      "Italiaans",
+      "Mediterraan",
+      "Vis",
+      "Pizza"
+    ],
+    "salta": "Naar de inhoud",
+    "marchioEtichetta": "{nome}, startpagina",
+    "navPrincipale": "Hoofdmenu",
+    "navInizio": "Home",
+    "navMenu": "Menu",
+    "navPizze": "Pizza’s",
+    "navStoria": "Ons verhaal",
+    "navOrari": "Openingstijden",
+    "navDove": "Locatie",
+    "navPrenota": "Reserveren",
+    "indice": "Inhoud",
+    "chiudi": "Sluiten",
+    "azioniRapide": "Snelle acties",
+    "chiama": "Bellen",
+    "indicazioni": "Route",
+    "lingua": "Taal",
+    "strisciaPranzoCena": "Lunch en diner",
+    "strisciaChiuso": "{giorni} gesloten",
+    "strisciaPrenota": "Reserveren",
+    "fotoEsempio": "Voorbeeldfoto",
+    "fotoDaRealizzare": "Foto volgt",
+    "anteprima": "Voorbeeld",
+    "anteprimaTesto": "Teksten en foto’s nog te bevestigen",
+    "inizioLede": "Restaurant en pizzeria in Gattico, vlak bij het Lago Maggiore. Mediterrane keuken, vis en pizza’s uit de houtoven, al {anni} een familiebedrijf.",
+    "prenotaTavolo": "Reserveer een tafel",
+    "sfogliaMenu": "Bekijk het menu",
+    "cucinaTitolo": "De keuken",
+    "cucinaTesto": "Voorgerechten, pasta’s en hoofdgerechten, met vis of vlees, en een dessert om af te sluiten. Het volledige menu vindt u hier en in het restaurant.",
+    "pizzeriaTitolo": "De pizzeria",
+    "pizzeriaTesto": "{categorie}: {pizze} om uit te kiezen, om samen aan tafel te eten.",
+    "tuttePizze": "Alle pizza’s",
+    "storiaDal": "Sinds {anno}",
+    "storiaDa": "Al {anni}",
+    "storiaTitolo": "Eén familie, één zaal, één oven",
+    "storiaTesto": "Gallo Verde is een familierestaurant. Al {anni} staat hier in Gattico de tafel gedekt, voor wie hier woont en voor wie langs het Lago Maggiore komt.",
+    "storiaCorpo": "Een plek om te komen voor een pizza met vrienden, een visdiner of een zondagse lunch met de familie.",
+    "storiaNotaAnteprima": "Hier komt het verhaal van de familie zelf: het jaar van opening, wie er in de zaal en in de keuken staat, foto’s uit het archief.",
+    "sommarioTitolo": "Het menu",
+    "sommarioLede": "Uit de keuken en uit de houtoven.",
+    "apriMenu": "Open het volledige menu",
+    "piatti": {
+      "one": "{n} gerecht",
+      "other": "{n} gerechten"
+    },
+    "pizze": {
+      "one": "{n} pizza",
+      "other": "{n} pizza’s"
+    },
+    "orariTitolo": "Openingstijden",
+    "orariPranzoCena": "Lunch en diner.",
+    "orariChiusi": "{giorni} gesloten.",
+    "orariDidascalia": "Openingstijden per week",
+    "orariGiorno": "Dag",
+    "orariPranzo": "Lunch",
+    "orariCena": "Diner",
+    "chiuso": "Gesloten",
+    "chiusoMinuscolo": "gesloten",
+    "oggi": "vandaag",
+    "chiusura": "Sluiting",
+    "chiusuraPeriodo": "{nota}: van {dal} tot en met {al}",
+    "orariNotaAnteprima": "Openingstijden van de huidige website, nog te bevestigen: sommige websites vermelden andere tijden.",
+    "doveTitolo": "Waar u ons vindt",
+    "doveZona": "{regione}, vlak bij het {zona}.",
+    "paese": "Italië",
+    "indicazioniStradali": "Routebeschrijving",
+    "mappeApple": "Openen in Apple Kaarten",
+    "copiaIndirizzo": "Adres kopiëren",
+    "copiato": "Gekopieerd",
+    "prenotaTitolo": "Reserveren",
+    "prenotaTesto": "Bel het restaurant om een tafel te reserveren.",
+    "whatsappScrivici": "Stuur ons een bericht",
+    "prenotaSu": "Reserveren via {nome}",
+    "prenotaMail": "U kunt ons ook een e-mail sturen:",
+    "piedeSotto": "Restaurant en pizzeria",
+    "piedeDal": "Restaurant en pizzeria sinds {anno}",
+    "piedeIndirizzo": "Adres",
+    "piedeTelefono": "Telefoon",
+    "piedeOrari": "Openingstijden",
+    "piedeCookie": "Deze website gebruikt geen cookies of trackingsystemen.",
+    "partitaIva": "Btw-nr.",
+    "menuTitolo": "Het menu",
+    "menuLede": "Mediterrane keuken, visspecialiteiten en pizza’s uit de houtoven.",
+    "menuEsempio": "Voorbeeldmenu: gerechten ter indicatie, in afwachting van het echte menu.",
+    "cercaEtichetta": "Zoek een gerecht of ingrediënt",
+    "cercaSegnaposto": "Zoek: mozzarella, garnalen…",
+    "filtriEtichetta": "Gerechten filteren",
+    "filtroVegetariano": "Vegetarisch",
+    "filtroPesce": "Vis",
+    "sezioneMenu": "Menuonderdeel",
+    "categorie": "Categorieën",
+    "prezzo": "Prijs:",
+    "segnoVegetariano": "vegetarisch",
+    "segnoPesce": "vis",
+    "segnoPiccante": "pittig",
+    "vuotoTitolo": "Geen gerechten gevonden.",
+    "vuotoTesto": "Probeer een ander woord, of vraag het ons: {telefono}.",
+    "vuotoAzzera": "Toon het hele menu",
+    "note": "Opmerkingen",
+    "allergeniTitolo": "Allergenen",
+    "prezziTitolo": "Prijzen",
+    "coperto": "Couvert € {prezzo}.",
+    "aggiornato": "Menu bijgewerkt op {data}.",
+    "nonTrovataTitolo": "Hier is niets te vinden.",
+    "nonTrovataTesto": "De pagina die u zocht bestaat niet of is verplaatst.",
+    "tornaInizio": "Terug naar de startpagina",
+    "vaiMenu": "Naar het menu",
+    "statoAperto": "Open.",
+    "statoApertiFino": "Nu open · tot {ora}",
+    "statoPranzo": "Open voor de lunch tot {ora}.",
+    "statoPranzoPoi": "Open voor de lunch tot {ora}, daarna weer vanaf {ora2}.",
+    "statoCena": "Open voor het diner tot {ora}.",
+    "statoApriamo": "We gaan om {oraBreve} uur open.",
+    "statoStasera": "Tot vanavond.",
+    "statoPiuTardi": "Tot straks.",
+    "statoOggiDalle": "Vandaag open vanaf {ora}",
+    "statoOggiFasce": "Vandaag {fasce}.",
+    "statoRiapriamoCena": "Om {ora} gaan we weer open voor het diner.",
+    "statoRiapriamo": "Om {ora} gaan we weer open.",
+    "statoChiuso": "Gesloten.",
+    "statoChiusoBreve": "Gesloten · {quando} weer open om {ora}",
+    "statoRiposo": "Vandaag is onze rustdag.",
+    "statoChiusoOggi": "Voor vandaag zijn we gesloten.",
+    "statoChiusuraStraordinaria": "Uitzonderlijk gesloten",
+    "statoRiapriamoQuando": "We gaan {quando} om {ora} weer open.",
+    "statoChiamaci": "Bel ons voor informatie.",
+    "quandoDomani": "morgen",
+    "quandoGiorno": "op {giorno}",
+    "oraItalia": "In Italië is het nu {giorno}, {ora} uur.",
+    "verso": "Kukeleku!",
+    "cantaEtichetta": "Laat de haan kraaien",
+    "esito": "{conta} · {dettagli}",
+    "esitoTermine": "met “{q}”",
+    "esitoVegetariano": "vegetarisch",
+    "esitoPesce": "met vis",
+    "invito": "Deze pagina is ook in het Nederlands beschikbaar.",
+    "invitoVai": "Lees in het Nederlands",
+    "invitoChiudi": "Sluiten",
+    "giorni": [
+      "Maandag",
+      "Dinsdag",
+      "Woensdag",
+      "Donderdag",
+      "Vrijdag",
+      "Zaterdag",
+      "Zondag"
+    ],
+    "giorniBrevi": [
+      "Ma",
+      "Di",
+      "Wo",
+      "Do",
+      "Vr",
+      "Za",
+      "Zo"
+    ],
+    "giorniFrase": [
+      "maandag",
+      "dinsdag",
+      "woensdag",
+      "donderdag",
+      "vrijdag",
+      "zaterdag",
+      "zondag"
+    ]
+  },
+  "sito": {
+    "descrizione": "Restaurant en pizzeria in Gattico-Veruno, vlak bij het Lago Maggiore. Mediterrane keuken, visspecialiteiten en pizza’s uit de houtoven. Al meer dan veertig jaar een familiebedrijf.",
+    "storia": {
+      "anni": "meer dan veertig jaar"
+    },
+    "indirizzo": {
+      "regione": "Piëmont",
+      "zona": "Lago Maggiore"
+    },
+    "telefoni": [
+      {
+        "etichetta": "Restaurant"
+      },
+      {
+        "etichetta": "Mobiel"
+      }
+    ],
+    "orari": {
+      "nota": "Voor grote groepen en feesten kunt u het beste even bellen."
+    },
+    "foto": {
+      "pesce": {
+        "alt": "Spaghetti met venusschelpen en citroen, op een houten tafel",
+        "didascalia": "Uit de keuken: pasta met vis."
+      },
+      "sala": {
+        "alt": "Gedekte ronde tafel in een zaal met houten stoelen",
+        "didascalia": "De zaal, voordat de gasten komen."
+      },
+      "pizza": {
+        "alt": "Een pizza margherita net uit de oven, met een licht geblakerde rand",
+        "didascalia": "Net uit de oven."
+      },
+      "legna": {
+        "alt": "Een stapel gekloofd hout",
+        "didascalia": "Het hout voor de oven."
+      },
+      "lago": {
+        "alt": "De oever van een meer met riet en kalm water",
+        "didascalia": "Richting het meer."
+      },
+      "famiglia": {
+        "alt": "De familie van Gallo Verde bij de ingang van het restaurant",
+        "didascalia": "De familie van Gallo Verde."
+      },
+      "archivio1": {
+        "alt": "Archieffoto van het restaurant",
+        "didascalia": "Uit het familiearchief."
+      },
+      "archivio2": {
+        "alt": "Archieffoto van de familie aan het werk",
+        "didascalia": "Uit het familiearchief."
+      }
+    }
+  },
+  "menu": {
+    "notaPrezzi": "De actuele prijzen hoort u in het restaurant of aan de telefoon.",
+    "allergeni": "Sommige gerechten kunnen allergenen bevatten (EU-verordening 1169/2011). Heeft u een allergie of intolerantie, vraag het dan aan het personeel: wij vertellen u welke ingrediënten er in elk gerecht zitten.",
+    "sezioni": {
+      "cucina": {
+        "titolo": "Keuken",
+        "sottotitolo": "Mediterrane keuken en visspecialiteiten"
+      },
+      "pizzeria": {
+        "titolo": "Pizzeria",
+        "sottotitolo": "Pizza’s uit de houtoven"
+      }
+    },
+    "categorie": {
+      "antipasti": {
+        "titolo": "Voorgerechten"
+      },
+      "primi": {
+        "titolo": "Pasta en risotto"
+      },
+      "secondi-pesce": {
+        "titolo": "Hoofdgerechten met vis"
+      },
+      "secondi-carne": {
+        "titolo": "Hoofdgerechten met vlees"
+      },
+      "dolci": {
+        "titolo": "Desserts"
+      },
+      "pizze-rosse": {
+        "titolo": "Klassiekers"
+      },
+      "pizze-bianche": {
+        "titolo": "Witte pizza’s"
+      },
+      "pizze-mare": {
+        "titolo": "Pizza’s met zeevruchten"
+      }
+    },
+    "piatti": {
+      "Insalata di mare": {
+        "nome": "Zeevruchtensalade",
+        "descrizione": "Octopus, calamaris, garnalen en mosselen, selderij, citroen en extra vierge olijfolie"
+      },
+      "Cozze alla marinara": {
+        "nome": "Mosselen met knoflook en witte wijn",
+        "descrizione": "Mosselen, knoflook, peterselie, witte wijn en geroosterd brood"
+      },
+      "Vitello tonnato": {
+        "nome": "Kalfsvlees met tonijnsaus",
+        "descrizione": "Kalfsfricandeau, tonijnsaus en kappertjes"
+      },
+      "Bruschette al pomodoro": {
+        "nome": "Geroosterd brood met tomaat",
+        "descrizione": "Boerenbrood, tomaat, basilicum, knoflook en extra vierge olijfolie"
+      },
+      "Spaghetti ai frutti di mare": {
+        "nome": "Spaghetti met zeevruchten",
+        "descrizione": "Venusschelpen, mosselen, garnalen en calamaris, kerstomaatjes en peterselie"
+      },
+      "Paccheri al pesce": {
+        "nome": "Paccheri met vis",
+        "descrizione": "Paccheri met vissaus en kerstomaatjes"
+      },
+      "Risotto ai funghi porcini": {
+        "nome": "Risotto met eekhoorntjesbrood",
+        "descrizione": "Carnaroli-rijst, eekhoorntjesbrood, boter en Parmezaanse kaas"
+      },
+      "Tagliatelle al ragù": {
+        "nome": "Tagliatelle met vleesragù",
+        "descrizione": "Eierpasta en vleesragù"
+      },
+      "Penne all’arrabbiata": {
+        "nome": "Penne in pittige tomatensaus",
+        "descrizione": "Tomaat, knoflook en chilipeper"
+      },
+      "Frittura di calamari e gamberi": {
+        "nome": "Gefrituurde calamaris en garnalen",
+        "descrizione": "Met citroen en salade"
+      },
+      "Branzino al forno": {
+        "nome": "Zeebaars uit de oven",
+        "descrizione": "Met aardappelen, olijven en kerstomaatjes"
+      },
+      "Grigliata di pesce": {
+        "nome": "Gegrilde vis",
+        "descrizione": "Vis en schaaldieren van de grill, naar het aanbod van de markt"
+      },
+      "Scaloppine ai funghi": {
+        "nome": "Kalfslapjes met champignons",
+        "descrizione": "Dunne plakjes kalfsvlees, champignons en een saus van witte wijn"
+      },
+      "Tagliata di manzo": {
+        "nome": "Gesneden rundersteak",
+        "descrizione": "Met rucola en schilfers Grana"
+      },
+      "Cotoletta alla milanese": {
+        "nome": "Gepaneerde kotelet op Milanese wijze",
+        "descrizione": "Met aardappelen uit de oven"
+      },
+      "Tiramisù": {
+        "nome": "",
+        "descrizione": "Lange vingers, koffie, mascarpone en cacao"
+      },
+      "Panna cotta": {
+        "nome": "",
+        "descrizione": "Met karamel of bosvruchten"
+      },
+      "Sorbetto al limone": {
+        "nome": "Citroensorbet",
+        "descrizione": ""
+      },
+      "Marinara": {
+        "nome": "",
+        "descrizione": "Tomaat, knoflook, oregano, extra vierge olijfolie"
+      },
+      "Margherita": {
+        "nome": "",
+        "descrizione": "Tomaat, mozzarella, basilicum"
+      },
+      "Napoli": {
+        "nome": "",
+        "descrizione": "Tomaat, mozzarella, ansjovis, oregano"
+      },
+      "Prosciutto": {
+        "nome": "Ham",
+        "descrizione": "Tomaat, mozzarella, gekookte ham"
+      },
+      "Funghi": {
+        "nome": "Champignons",
+        "descrizione": "Tomaat, mozzarella, champignons"
+      },
+      "Prosciutto e funghi": {
+        "nome": "Ham en champignons",
+        "descrizione": "Tomaat, mozzarella, gekookte ham, champignons"
+      },
+      "Capricciosa": {
+        "nome": "",
+        "descrizione": "Tomaat, mozzarella, gekookte ham, champignons, artisjokjes, olijven"
+      },
+      "Quattro stagioni": {
+        "nome": "Vier seizoenen",
+        "descrizione": "Tomaat, mozzarella, gekookte ham, champignons, artisjokjes, olijven, in vier kwarten"
+      },
+      "Diavola": {
+        "nome": "",
+        "descrizione": "Tomaat, mozzarella, pittige salami"
+      },
+      "Tonno e cipolla": {
+        "nome": "Tonijn en ui",
+        "descrizione": "Tomaat, mozzarella, tonijn, ui"
+      },
+      "Vegetariana": {
+        "nome": "Vegetarisch",
+        "descrizione": "Tomaat, mozzarella, gegrilde groenten"
+      },
+      "Focaccia": {
+        "nome": "",
+        "descrizione": "Extra vierge olijfolie, zout, rozemarijn"
+      },
+      "Quattro formaggi": {
+        "nome": "Vier kazen",
+        "descrizione": "Mozzarella, gorgonzola, fontina, Grana"
+      },
+      "Bianca con crudo e rucola": {
+        "nome": "Witte pizza met rauwe ham en rucola",
+        "descrizione": "Mozzarella, rauwe ham, rucola, schilfers Grana"
+      },
+      "Frutti di mare": {
+        "nome": "Zeevruchten",
+        "descrizione": "Tomaat, zeevruchten, knoflook, peterselie"
+      },
+      "Gamberi e zucchine": {
+        "nome": "Garnalen en courgette",
+        "descrizione": "Mozzarella, garnalen, courgette"
+      }
+    }
+  }
+}

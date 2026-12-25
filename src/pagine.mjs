@@ -1,46 +1,49 @@
-// Le pagine del sito.
-import { esc, GIORNI, fasceTesto, indirizzoRiga, linkMappe, prezzo, orariRaggruppati, giorniChiusura } from './dati.mjs';
-import { head, testata, piede, coda, gallo, foto, freccia } from './parti.mjs';
+// Le pagine del sito. Ogni funzione riceve ctx con i dati già nella lingua della pagina.
+import { esc, GIORNI, fasceTesto, indirizzoRiga, linkMappe, prezzo, giorniChiusura } from './dati.mjs';
+import { head, testata, piede, coda, gallo, foto, freccia, numero } from './parti.mjs';
 
-const SEGNI = {
-  vegetariano: 'vegetariano',
-  pesce: 'pesce',
-  piccante: 'piccante',
-};
+const SEGNI = { vegetariano: 'segnoVegetariano', pesce: 'segnoPesce', piccante: 'segnoPiccante' };
 
-const elenco = (v) => (v.length > 1 ? `${v.slice(0, -1).join(', ')} e ${v[v.length - 1]}` : v[0] || '');
+const notaAnteprima = (ctx, testo, classe = '') => ctx.sito.anteprima ? `<p class="nota-anteprima ${classe}">${esc(testo)}</p>` : '';
 
-const notaAnteprima = (ctx, testo) => ctx.sito.anteprima ? `<p class="nota-anteprima">${esc(testo)}</p>` : '';
+// Data AAAA-MM-GG scritta nella lingua della pagina
+const data = (ctx, iso) => new Intl.DateTimeFormat(ctx.lingua.locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+  .format(new Date(`${iso}T12:00:00Z`));
 
 /* ------------------------------------------------------------------ */
 /* Inizio                                                              */
 /* ------------------------------------------------------------------ */
 const index = (ctx) => {
-  const { sito, menu } = ctx;
+  const { sito, menu, t, lingua } = ctx;
   const t0 = sito.telefoni[0];
   const mappe = linkMappe(sito);
-  const chiusi = giorniChiusura(sito.orari.settimana);
+  const nomiGiorni = t.voce('giorni');
+  const chiusi = giorniChiusura(sito.orari.settimana, nomiGiorni);
   const cucina = menu.sezioni.find((s) => s.id === 'cucina');
   const pizzeria = menu.sezioni.find((s) => s.id === 'pizzeria');
+  const nomiPizze = pizzeria.categorie.map((c, i) => (i && lingua.minuscoleElenco ? c.titolo.toLocaleLowerCase(lingua.locale) : c.titolo));
+  const totPizze = pizzeria.categorie.reduce((n, c) => n + c.piatti.length, 0);
+  const anni = sito.storia.anni;
+  const estero = lingua.codice !== 'it';
 
   return `${head(ctx, {
-    titolo: `${sito.nomeCompleto} · Gattico-Veruno, Lago Maggiore`,
+    titolo: t('metaTitoloInizio', { nome: sito.nomeCompleto }),
     descrizione: sito.descrizione,
     pagina: 'index',
   })}
 <body class="p-inizio">
-${testata(ctx, 'inizio')}
+${testata(ctx, 'inizio', 'index')}
 <main id="contenuto">
 
   <section class="insegna" aria-labelledby="insegna-titolo">
     <div class="insegna__in">
-      <h1 id="insegna-titolo" class="insegna__nome"><span class="insegna__gallo-parola">Gallo</span> <span class="insegna__verde-parola">Verde</span></h1>
+      <h1 id="insegna-titolo" class="insegna__nome" lang="it"><span class="insegna__gallo-parola">Gallo</span> <span class="insegna__verde-parola">Verde</span></h1>
       <div class="insegna__gallo">${gallo(ctx.galloSVG, { disegna: true })}</div>
       <div class="insegna__testo">
-        <p class="insegna__lede">Ristorante e pizzeria a Gattico, vicino al Lago&nbsp;Maggiore. Cucina mediterranea, pesce e pizze dal forno a&nbsp;legna, in famiglia da ${esc(sito.storia.anni)}.</p>
+        <p class="insegna__lede">${esc(t('inizioLede', { anni }))}</p>
         <p class="insegna__azioni">
-          <a class="bottone" href="tel:${t0.tel}"><span>Prenota un tavolo</span><span class="bottone__num">${esc(t0.numero)}</span></a>
-          <a class="link-freccia link-freccia--chiaro" href="menu.html">Sfoglia il menù ${freccia}</a>
+          <a class="bottone${estero ? ' bottone--lungo' : ''}" href="tel:${t0.tel}"><span>${esc(t('prenotaTavolo'))}</span><span class="bottone__num">${esc(numero(ctx, t0))}</span></a>
+          <a class="link-freccia link-freccia--chiaro" href="menu.html">${esc(t('sfogliaMenu'))} ${freccia}</a>
         </p>
       </div>
     </div>
@@ -50,9 +53,9 @@ ${testata(ctx, 'inizio')}
     <div class="cucina__in griglia">
       ${foto(ctx, 'pesce', { classe: 'cucina__foto', sizes: '(min-width: 900px) 45vw, 100vw' })}
       <div class="cucina__testo">
-        <h2 id="cucina-titolo" class="titolo-insegna">La cucina</h2>
+        <h2 id="cucina-titolo" class="titolo-insegna">${esc(t('cucinaTitolo'))}</h2>
         <p class="lede">${esc(cucina.sottotitolo)}.</p>
-        <p>Antipasti, primi e secondi, di mare e di terra, e i dolci per finire. Il menù completo si può consultare qui e in sala.</p>
+        <p>${esc(t('cucinaTesto'))}</p>
         <ul class="elenco-righe">
           ${cucina.categorie.map((c) => `<li><a href="menu.html#${c.id}"><span>${esc(c.titolo)}</span>${freccia}</a></li>`).join('')}
         </ul>
@@ -64,24 +67,24 @@ ${testata(ctx, 'inizio')}
   <section class="pizzeria" id="pizzeria" aria-labelledby="pizzeria-titolo">
     ${foto(ctx, 'pizza', { classe: 'pizzeria__foto', sizes: '100vw' })}
     <div class="pizzeria__tavola">
-      <h2 id="pizzeria-titolo" class="titolo-insegna">La pizzeria</h2>
+      <h2 id="pizzeria-titolo" class="titolo-insegna">${esc(t('pizzeriaTitolo'))}</h2>
       <p class="lede">${esc(pizzeria.sottotitolo)}.</p>
-      <p>${esc(elenco(pizzeria.categorie.map((c, i) => (i ? c.titolo.toLowerCase() : c.titolo))))}: ${pizzeria.categorie.reduce((n, c) => n + c.piatti.length, 0)} pizze da scegliere, da mangiare al tavolo in compagnia.</p>
-      <a class="link-freccia" href="menu.html#pizzeria">Tutte le pizze ${freccia}</a>
+      <p>${esc(t('pizzeriaTesto', { categorie: t.elenco(nomiPizze), pizze: t.n('pizze', totPizze) }))}</p>
+      <a class="link-freccia" href="menu.html#pizzeria">${esc(t('tuttePizze'))} ${freccia}</a>
     </div>
   </section>
 
   <section class="storia" id="storia" aria-labelledby="storia-titolo">
     <div class="storia__in griglia">
       <div class="storia__margine">
-        <p class="storia__anni">${sito.storia.annoApertura ? `Dal ${esc(sito.storia.annoApertura)}` : 'Da oltre quarant’anni'}</p>
+        <p class="storia__anni">${esc(sito.storia.annoApertura ? t('storiaDal', { anno: sito.storia.annoApertura }) : t('storiaDa', { anni }))}</p>
         ${gallo(ctx.galloSVG, { classe: 'storia__gallo' })}
       </div>
       <div class="storia__testo">
-        <h2 id="storia-titolo" class="titolo-sezione">Una famiglia, una sala, un forno</h2>
-        <p class="storia__grande">Il Gallo Verde è un ristorante a conduzione familiare. Da ${esc(sito.storia.anni)} apparecchia la tavola a Gattico, per chi abita qui e per chi passa dal Lago&nbsp;Maggiore.</p>
-        <p class="storia__corpo">Un posto dove venire per una pizza tra amici, una cena di pesce o un pranzo della domenica in famiglia.</p>
-        ${notaAnteprima(ctx, 'Qui andrà la storia raccontata dalla famiglia: l’anno di apertura, chi c’è in sala e in cucina, le foto d’archivio.')}
+        <h2 id="storia-titolo" class="titolo-sezione">${esc(t('storiaTitolo'))}</h2>
+        <p class="storia__grande">${esc(t('storiaTesto', { anni }))}</p>
+        <p class="storia__corpo">${esc(t('storiaCorpo'))}</p>
+        ${notaAnteprima(ctx, t('storiaNotaAnteprima'))}
       </div>
       <div class="storia__album">
         ${foto(ctx, 'famiglia', { classe: 'storia__foto storia__foto--a', sizes: '(min-width: 900px) 30vw, 90vw' })}
@@ -94,16 +97,16 @@ ${testata(ctx, 'inizio')}
   <section class="sommario" aria-labelledby="sommario-titolo">
     <div class="sommario__in griglia">
       <div class="sommario__testa">
-        <h2 id="sommario-titolo" class="titolo-insegna">Il menù</h2>
-        <p class="lede">Dalla cucina e dal forno a legna.</p>
-        <a class="bottone bottone--calce" href="menu.html"><span>Apri il menù completo</span>${freccia}</a>
+        <h2 id="sommario-titolo" class="titolo-insegna">${esc(t('sommarioTitolo'))}</h2>
+        <p class="lede">${esc(t('sommarioLede'))}</p>
+        <a class="bottone bottone--calce" href="menu.html"><span>${esc(t('apriMenu'))}</span>${freccia}</a>
       </div>
       <div class="sommario__elenco">
         ${menu.sezioni.map((s) => `
         <div class="sommario__sezione">
           <h3>${esc(s.titolo)}</h3>
           <ul>
-            ${s.categorie.map((c) => `<li><a href="menu.html#${c.id}"><span class="sommario__voce">${esc(c.titolo)}</span><span class="sommario__conta">${c.piatti.length} ${s.id === 'pizzeria' ? (c.piatti.length === 1 ? 'pizza' : 'pizze') : (c.piatti.length === 1 ? 'piatto' : 'piatti')}</span>${freccia}</a></li>`).join('')}
+            ${s.categorie.map((c) => `<li><a href="menu.html#${c.id}"><span class="sommario__voce">${esc(c.titolo)}</span><span class="sommario__conta">${esc(t.n(s.id === 'pizzeria' ? 'pizze' : 'piatti', c.piatti.length))}</span>${freccia}</a></li>`).join('')}
           </ul>
         </div>`).join('')}
       </div>
@@ -113,29 +116,29 @@ ${testata(ctx, 'inizio')}
   <section class="orari" id="orari" aria-labelledby="orari-titolo">
     <div class="orari__in griglia">
       <div class="orari__ora">
-        <h2 id="orari-titolo" class="titolo-sezione">Orari</h2>
-        <p class="orari__adesso" data-stato="titolo">Pranzo e cena.</p>
-        <p class="orari__dettaglio" data-stato="dettaglio">${chiusi.length ? `${esc(chiusi.join(', '))} chiuso.` : ''}</p>
+        <h2 id="orari-titolo" class="titolo-sezione">${esc(t('orariTitolo'))}</h2>
+        <p class="orari__adesso" data-stato="titolo">${esc(t('orariPranzoCena'))}</p>
+        <p class="orari__dettaglio" data-stato="dettaglio">${chiusi.length ? esc(t('orariChiusi', { giorni: t.elenco(chiusi) })) : ''}</p>
         <p class="orari__fuso" data-stato="ora" hidden></p>
       </div>
       <div class="orari__tabella">
         <table>
-          <caption class="visivamente-nascosto">Orari di apertura settimanali</caption>
-          <thead><tr><th scope="col">Giorno</th><th scope="col">Pranzo</th><th scope="col">Cena</th></tr></thead>
+          <caption class="visivamente-nascosto">${esc(t('orariDidascalia'))}</caption>
+          <thead><tr><th scope="col">${esc(t('orariGiorno'))}</th><th scope="col">${esc(t('orariPranzo'))}</th><th scope="col">${esc(t('orariCena'))}</th></tr></thead>
           <tbody>
-            ${GIORNI.map(([k, nome]) => {
+            ${GIORNI.map(([k], i) => {
               const f = sito.orari.settimana[k] || [];
               const pranzo = f.filter(([a]) => a < '17:00');
               const cena = f.filter(([a]) => a >= '17:00');
-              return `<tr data-giorno="${k}"${f.length ? '' : ' class="chiuso"'}><th scope="row">${nome}</th>${f.length
+              return `<tr data-giorno="${k}"${f.length ? '' : ' class="chiuso"'}><th scope="row" data-oggi="${esc(t('oggi'))}">${esc(nomiGiorni[i])}</th>${f.length
                 ? `<td>${pranzo.length ? esc(fasceTesto(pranzo)) : '—'}</td><td>${cena.length ? esc(fasceTesto(cena)) : '—'}</td>`
-                : '<td colspan="2">Chiuso</td>'}</tr>`;
+                : `<td colspan="2">${esc(t('chiuso'))}</td>`}</tr>`;
             }).join('')}
           </tbody>
         </table>
-        <ul class="orari__chiusure" data-chiusure>${(sito.orari.chiusure || []).map((c) => `<li>${esc(c.nota || 'Chiusura')}: dal ${esc(c.dal)} al ${esc(c.al)}</li>`).join('')}</ul>
+        <ul class="orari__chiusure" data-chiusure>${(sito.orari.chiusure || []).map((c) => `<li>${esc(t('chiusuraPeriodo', { nota: c.nota || t('chiusura'), dal: data(ctx, c.dal), al: data(ctx, c.al) }))}</li>`).join('')}</ul>
         <p class="orari__nota">${esc(sito.orari.nota)}</p>
-        ${notaAnteprima(ctx, 'Orari dal sito attuale, da confermare: alcuni portali riportano orari diversi.')}
+        ${notaAnteprima(ctx, t('orariNotaAnteprima'))}
       </div>
     </div>
   </section>
@@ -143,71 +146,77 @@ ${testata(ctx, 'inizio')}
   <section class="dove" id="dove" aria-labelledby="dove-titolo">
     <div class="dove__in griglia">
       <div class="dove__indirizzo">
-        <h2 id="dove-titolo" class="titolo-sezione">Dove siamo</h2>
+        <h2 id="dove-titolo" class="titolo-sezione">${esc(t('doveTitolo'))}</h2>
         <address>
           <span class="dove__via">${esc(sito.indirizzo.via)}</span>
-          <span class="dove__comune">${esc(sito.indirizzo.cap || '')} ${esc(sito.indirizzo.comune)} (${esc(sito.indirizzo.provincia)})</span>
+          <span class="dove__comune">${esc(sito.indirizzo.cap || '')} ${esc(sito.indirizzo.comune)} (${esc(sito.indirizzo.provincia)})${estero ? `, ${esc(t('paese'))}` : ''}</span>
         </address>
-        <p class="dove__zona">${esc(sito.indirizzo.regione)}, vicino al ${esc(sito.indirizzo.zona)}.</p>
+        <p class="dove__zona">${esc(t('doveZona', { regione: sito.indirizzo.regione, zona: sito.indirizzo.zona }))}</p>
         <p class="dove__azioni">
-          <a class="bottone bottone--verde" href="${mappe.indicazioni}" rel="noopener"><span>Indicazioni stradali</span>${freccia}</a>
-          <a class="link-sottile" href="${mappe.apple}" rel="noopener">Apri in Mappe di Apple</a>
-          <button class="link-sottile copia" type="button" data-copia="${esc(sito.nomeCompleto + ', ' + indirizzoRiga(sito.indirizzo))}">Copia indirizzo</button>
+          <a class="bottone bottone--verde" href="${mappe.indicazioni}" rel="noopener"><span>${esc(t('indicazioniStradali'))}</span>${freccia}</a>
+          <a class="link-sottile" href="${mappe.apple}" rel="noopener">${esc(t('mappeApple'))}</a>
+          <button class="link-sottile copia" type="button" data-copia="${esc(`${sito.nomeCompleto}, ${indirizzoRiga(sito.indirizzo)}${estero ? `, ${t('paese')}` : ''}`)}" data-copiato="${esc(t('copiato'))}">${esc(t('copiaIndirizzo'))}</button>
         </p>
       </div>
       ${foto(ctx, 'lago', { classe: 'dove__foto', sizes: '(min-width: 900px) 34vw, 100vw' })}
       <div class="prenota" id="prenota" aria-labelledby="prenota-titolo">
-        <h2 id="prenota-titolo" class="titolo-sezione">Prenota</h2>
-        <p>Per prenotare un tavolo chiama il ristorante.</p>
+        <h2 id="prenota-titolo" class="titolo-sezione">${esc(t('prenotaTitolo'))}</h2>
+        <p>${esc(t('prenotaTesto'))}</p>
         <ul class="prenota__numeri">
-          ${sito.telefoni.map((t) => `<li><span class="prenota__etichetta">${esc(t.etichetta)}</span><a href="tel:${t.tel}">${esc(t.numero)}</a></li>`).join('')}
-          ${sito.whatsapp ? `<li><span class="prenota__etichetta">WhatsApp</span><a href="https://wa.me/${esc(sito.whatsapp)}" rel="noopener">Scrivici</a></li>` : ''}
+          ${sito.telefoni.map((tel) => `<li><span class="prenota__etichetta">${esc(tel.etichetta)}</span><a href="tel:${tel.tel}">${esc(numero(ctx, tel))}</a></li>`).join('')}
+          ${sito.whatsapp ? `<li><span class="prenota__etichetta">WhatsApp</span><a href="https://wa.me/${esc(sito.whatsapp)}" rel="noopener">${esc(t('whatsappScrivici'))}</a></li>` : ''}
         </ul>
-        ${sito.prenotazioneOnline ? `<p><a class="link-freccia" href="${esc(sito.prenotazioneOnline.url)}" rel="noopener">Prenota su ${esc(sito.prenotazioneOnline.nome)} ${freccia}</a></p>` : ''}
-        <p class="prenota__mail">Puoi anche scriverci: <a href="mailto:${esc(sito.email)}">${esc(sito.email)}</a></p>
+        ${sito.prenotazioneOnline ? `<p><a class="link-freccia" href="${esc(sito.prenotazioneOnline.url)}" rel="noopener">${esc(t('prenotaSu', { nome: sito.prenotazioneOnline.nome }))} ${freccia}</a></p>` : ''}
+        <p class="prenota__mail">${esc(t('prenotaMail'))} <a href="mailto:${esc(sito.email)}">${esc(sito.email)}</a></p>
       </div>
     </div>
   </section>
 
 </main>
-${piede(ctx)}
-${coda(ctx, 'inizio')}`;
+${piede(ctx, 'index')}
+${coda(ctx, 'inizio', 'index')}`;
 };
 
 /* ------------------------------------------------------------------ */
 /* Menù                                                                */
 /* ------------------------------------------------------------------ */
-const piatto = (p, sezione) => {
+const piatto = (ctx, p) => {
+  const { t, lingua } = ctx;
   const segni = (p.segni || []).filter((s) => SEGNI[s]);
-  const testoRicerca = [p.nome, p.descrizione, ...segni].join(' ').toLowerCase();
+  const etichette = segni.map((s) => t(SEGNI[s]));
+  // Si trova un piatto anche scrivendo in italiano, dalla pagina di un'altra lingua
+  const testoRicerca = [p.nome, p.nomeTrad, p.descrizione, p.descrizioneIt !== p.descrizione ? p.descrizioneIt : '', ...etichette]
+    .filter(Boolean).join(' ').toLocaleLowerCase(lingua.locale);
+  const it = lingua.codice !== 'it' ? ' lang="it"' : '';
   return `<li class="piatto" data-cerca="${esc(testoRicerca)}" data-segni="${segni.join(' ')}">
     <div class="piatto__riga">
-      <h4 class="piatto__nome">${esc(p.nome)}</h4>
-      ${p.prezzo != null ? `<span class="piatto__prezzo"><span class="visivamente-nascosto">Prezzo: </span>${prezzo(p.prezzo)}</span>` : ''}
+      <h4 class="piatto__nome"${it}>${esc(p.nome)}</h4>
+      ${p.prezzo != null ? `<span class="piatto__prezzo"><span class="visivamente-nascosto">${esc(t('prezzo'))} </span>${prezzo(p.prezzo, lingua.locale)}</span>` : ''}
     </div>
+    ${p.nomeTrad ? `<p class="piatto__trad">${esc(p.nomeTrad)}</p>` : ''}
     ${p.descrizione ? `<p class="piatto__desc">${esc(p.descrizione)}</p>` : ''}
-    ${segni.length ? `<p class="piatto__segni">${segni.map((s) => `<span class="segno segno--${s}">${SEGNI[s]}</span>`).join('')}</p>` : ''}
+    ${segni.length ? `<p class="piatto__segni">${segni.map((s, i) => `<span class="segno segno--${s}">${esc(etichette[i])}</span>`).join('')}</p>` : ''}
   </li>`;
 };
 
 const menuPagina = (ctx) => {
-  const { sito, menu } = ctx;
+  const { sito, menu, t, lingua } = ctx;
   const t0 = sito.telefoni[0];
   const tutte = menu.sezioni.flatMap((s) => s.categorie.map((c) => ({ ...c, sezione: s.id })));
   return `${head(ctx, {
-    titolo: `Menù · ${sito.nomeCompleto}`,
-    descrizione: `Il menù del ${sito.nomeCompleto} a Gattico-Veruno: cucina mediterranea, specialità di pesce e pizze cotte nel forno a legna.`,
+    titolo: t('metaTitoloMenu', { nome: sito.nomeCompleto }),
+    descrizione: t('metaDescrizioneMenu', { nome: sito.nomeCompleto }),
     pagina: 'menu',
   })}
 <body class="p-menu">
-${testata(ctx, 'menu')}
+${testata(ctx, 'menu', 'menu')}
 <main id="contenuto">
   <header class="menu-testa">
     <div class="menu-testa__in griglia">
-      <h1 class="menu-testa__titolo">Il menù</h1>
+      <h1 class="menu-testa__titolo">${esc(t('menuTitolo'))}</h1>
       <div class="menu-testa__testo">
-        <p class="lede">Cucina mediterranea, specialità di pesce e pizze cotte nel forno a&nbsp;legna.</p>
-        ${menu.esempio && sito.anteprima ? '<p class="nota-anteprima nota-anteprima--scura">Menù di esempio: piatti indicativi in attesa del menù reale.</p>' : ''}
+        <p class="lede">${esc(t('menuLede'))}</p>
+        ${menu.esempio ? notaAnteprima(ctx, t('menuEsempio'), 'nota-anteprima--scura') : ''}
       </div>
       ${gallo(ctx.galloSVG, { classe: 'menu-testa__gallo' })}
     </div>
@@ -215,23 +224,23 @@ ${testata(ctx, 'menu')}
 
   <div class="menu-strumenti">
     <div class="cerca">
-      <label for="cerca-piatto" class="visivamente-nascosto">Cerca un piatto o un ingrediente</label>
+      <label for="cerca-piatto" class="visivamente-nascosto">${esc(t('cercaEtichetta'))}</label>
       <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      <input id="cerca-piatto" type="search" placeholder="Cerca: mozzarella, gamberi…" autocomplete="off" enterkeyhint="search">
+      <input id="cerca-piatto" type="search" placeholder="${esc(t('cercaSegnaposto'))}" autocomplete="off" enterkeyhint="search">
     </div>
-    <div class="filtri" role="group" aria-label="Filtra i piatti">
-      <button type="button" class="filtro" aria-pressed="false" data-filtro="vegetariano">Vegetariani</button>
-      <button type="button" class="filtro" aria-pressed="false" data-filtro="pesce">Pesce</button>
+    <div class="filtri" role="group" aria-label="${esc(t('filtriEtichetta'))}">
+      <button type="button" class="filtro" aria-pressed="false" data-filtro="vegetariano">${esc(t('filtroVegetariano'))}</button>
+      <button type="button" class="filtro" aria-pressed="false" data-filtro="pesce">${esc(t('filtroPesce'))}</button>
     </div>
   </div>
 
   <div class="menu-barra" data-menu-barra>
     <div class="menu-barra__in">
-      <div class="interruttore" role="group" aria-label="Sezione del menù">
+      <div class="interruttore" role="group" aria-label="${esc(t('sezioneMenu'))}">
         ${menu.sezioni.map((s, i) => `<a href="#${s.id}" class="interruttore__voce" data-sezione-link="${s.id}"${i === 0 ? ' aria-current="true"' : ''}>${esc(s.titolo)}</a>`).join('')}
         <span class="interruttore__cursore" aria-hidden="true"></span>
       </div>
-      <nav class="categorie" aria-label="Categorie">
+      <nav class="categorie" aria-label="${esc(t('categorie'))}">
         <ul>
           ${tutte.map((c) => `<li><a href="#${c.id}" data-categoria-link="${c.id}">${esc(c.titolo)}</a></li>`).join('')}
         </ul>
@@ -252,64 +261,68 @@ ${testata(ctx, 'menu')}
       <section class="categoria griglia" id="${c.id}" aria-labelledby="t-${c.id}" data-categoria="${c.id}">
         <div class="categoria__testa">
           <h3 id="t-${c.id}" class="categoria__titolo">${esc(c.titolo)}</h3>
-          <p class="categoria__conta">${c.piatti.length} ${s.id === 'pizzeria' ? 'pizze' : 'piatti'}</p>
+          <p class="categoria__conta">${esc(t.n(s.id === 'pizzeria' ? 'pizze' : 'piatti', c.piatti.length))}</p>
         </div>
         <ul class="piatti">
-          ${c.piatti.map((p) => piatto(p, s.id)).join('')}
+          ${c.piatti.map((p) => piatto(ctx, p)).join('')}
         </ul>
       </section>`).join('')}
     </section>`).join('')}
 
     <div class="menu-vuoto" data-vuoto hidden>
       ${gallo(ctx.galloSVG, { classe: 'menu-vuoto__gallo' })}
-      <p class="menu-vuoto__titolo">Nessun piatto trovato.</p>
-      <p>Prova con un’altra parola, oppure chiedi a noi: <a href="tel:${t0.tel}">${esc(t0.numero)}</a>.</p>
-      <button type="button" class="link-sottile" data-azzera>Mostra tutto il menù</button>
+      <p class="menu-vuoto__titolo">${esc(t('vuotoTitolo'))}</p>
+      <p>${esc(t('vuotoTesto', { telefono: '\u0000' })).replace('\u0000', `<a href="tel:${t0.tel}">${esc(numero(ctx, t0))}</a>`)}</p>
+      <button type="button" class="link-sottile" data-azzera>${esc(t('vuotoAzzera'))}</button>
     </div>
 
-    <aside class="menu-note griglia" aria-label="Note">
+    <aside class="menu-note griglia" aria-label="${esc(t('note'))}">
       <div>
-        <h2 class="titolo-piccolo">Allergeni</h2>
+        <h2 class="titolo-piccolo">${esc(t('allergeniTitolo'))}</h2>
         <p>${esc(menu.allergeni)}</p>
       </div>
       <div>
-        <h2 class="titolo-piccolo">Prezzi</h2>
-        <p>${menu.coperto != null ? `Coperto ${prezzo(menu.coperto)} €. ` : ''}${esc(menu.notaPrezzi)}${menu.aggiornato ? ` Menù aggiornato al ${esc(menu.aggiornato)}.` : ''}</p>
+        <h2 class="titolo-piccolo">${esc(t('prezziTitolo'))}</h2>
+        <p>${menu.coperto != null ? `${esc(t('coperto', { prezzo: prezzo(menu.coperto, lingua.locale) }))} ` : ''}${esc(menu.notaPrezzi)}${menu.aggiornato ? ` ${esc(t('aggiornato', { data: data(ctx, menu.aggiornato) }))}` : ''}</p>
       </div>
       <div>
-        <h2 class="titolo-piccolo">Prenota</h2>
-        <p><a href="tel:${t0.tel}">${esc(t0.numero)}</a>${sito.telefoni[1] ? ` · <a href="tel:${sito.telefoni[1].tel}">${esc(sito.telefoni[1].numero)}</a>` : ''}</p>
+        <h2 class="titolo-piccolo">${esc(t('prenotaTitolo'))}</h2>
+        <p>${sito.telefoni.map((tel) => `<a href="tel:${tel.tel}">${esc(numero(ctx, tel))}</a>`).join(' · ')}</p>
       </div>
     </aside>
   </div>
 </main>
-${piede(ctx)}
-${coda(ctx, 'menu')}`;
+${piede(ctx, 'menu')}
+${coda(ctx, 'menu', 'menu')}`;
 };
 
 /* ------------------------------------------------------------------ */
-/* 404                                                                 */
+/* 404 (una sola, nella lingua principale)                             */
 /* ------------------------------------------------------------------ */
-const nonTrovata = (ctx) => `${head(ctx, {
-  titolo: `Pagina non trovata · ${ctx.sito.nomeCompleto}`,
-  descrizione: 'La pagina cercata non esiste.',
-  pagina: '404',
-})}
+const nonTrovata = (ctx) => {
+  const { t, sito } = ctx;
+  return `${head(ctx, {
+    titolo: t('metaTitolo404', { nome: sito.nomeCompleto }),
+    descrizione: t('metaDescrizione404'),
+    pagina: '404',
+  })}
 <body class="p-404">
-${testata(ctx, '')}
+${testata(ctx, '', '404')}
 <main id="contenuto" class="nonc">
   <div class="nonc__in">
     ${gallo(ctx.galloSVG, { classe: 'nonc__gallo' })}
-    <h1 class="nonc__titolo">Qui non c’è niente.</h1>
-    <p class="lede">La pagina che cercavi non esiste o è stata spostata.</p>
-    <p class="nonc__azioni"><a class="bottone" href="index.html"><span>Torna all’inizio</span>${freccia}</a> <a class="link-freccia link-freccia--chiaro" href="menu.html">Vai al menù ${freccia}</a></p>
+    <h1 class="nonc__titolo">${esc(t('nonTrovataTitolo'))}</h1>
+    <p class="lede">${esc(t('nonTrovataTesto'))}</p>
+    <p class="nonc__azioni"><a class="bottone" href="index.html"><span>${esc(t('tornaInizio'))}</span>${freccia}</a> <a class="link-freccia link-freccia--chiaro" href="menu.html">${esc(t('vaiMenu'))} ${freccia}</a></p>
   </div>
 </main>
-${piede(ctx)}
-${coda(ctx, '')}`;
+${piede(ctx, '404')}
+${coda(ctx, '', '404')}`;
+};
 
+// Pagine di ogni lingua; la 404 si genera solo nella radice
 export const pagine = {
   'index.html': index,
   'menu.html': menuPagina,
-  '404.html': nonTrovata,
 };
+export const paginaNonTrovata = nonTrovata;

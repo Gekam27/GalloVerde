@@ -106,7 +106,12 @@ table { border-collapse: collapse; }
 .bottone:hover { background: var(--calce); }
 .bottone:active { transform: translateY(1px); }
 .bottone:hover .freccia, .link-freccia:hover .freccia, a:hover > .freccia { transform: translateX(5px); }
-.bottone__num { font-weight: 500; font-variant-numeric: tabular-nums; padding-left: 14px; border-left: 1.5px solid currentColor; }
+.bottone__num { font-weight: 500; font-variant-numeric: tabular-nums; padding-left: 14px; border-left: 1.5px solid currentColor; white-space: nowrap; }
+/* con il prefisso +39 il numero è più lungo: sui telefoni stretti va sotto l’etichetta */
+@media (max-width: 560px) {
+  .bottone--lungo { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .bottone--lungo .bottone__num { padding-left: 0; border-left: 0; font-size: 20px; }
+}
 .bottone--calce { background: var(--calce); color: var(--verde); }
 .bottone--calce:hover { background: var(--tuorlo); color: var(--ferro); }
 .bottone--verde { background: var(--verde); color: var(--calce); }
@@ -360,7 +365,7 @@ html[data-momento="sera"] .p-inizio .indice { background: var(--verde-notte); }
 .orari tr.oggi > * { background: var(--ferro); color: var(--tuorlo); }
 .orari tr.oggi > th { padding-left: 12px; }
 .orari tr.oggi > td:last-child { padding-right: 12px; }
-.orari tr.oggi th::after { content: " · oggi"; font-weight: 500; }
+.orari tr.oggi th::after { content: " · " attr(data-oggi); font-weight: 500; }
 .orari__chiusure:empty { display: none; }
 .orari__chiusure { margin-top: 18px; font: 700 17px var(--f-ui); }
 .orari__nota { margin-top: 18px; font-size: 17px; }
@@ -375,7 +380,7 @@ html[data-momento="sera"] .p-inizio .indice { background: var(--verde-notte); }
 .dove__zona { font-style: italic; color: var(--grigio); margin-bottom: 30px; }
 .dove__azioni { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; }
 .copia { position: relative; }
-.copia[data-fatto]::after { content: "Copiato"; position: absolute; left: 0; top: -22px; font: 700 13px var(--f-ui); color: var(--verde); }
+.copia[data-fatto]::after { content: attr(data-copiato); position: absolute; left: 0; top: -22px; font: 700 13px var(--f-ui); color: var(--verde); }
 .dove__foto { grid-column: 9 / 13; --rapporto: 4 / 5; }
 .prenota {
   grid-column: 1 / -1;
@@ -413,11 +418,54 @@ body:has(.anteprima) .piede { padding-bottom: 28px; }
 .piede__col dd { margin: 0; }
 .piede__fondo {
   max-width: var(--max); margin: clamp(48px, 6vw, 88px) auto 0; padding: 18px var(--margine) 0;
-  display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between;
-  font: 500 14px/1.4 var(--f-ui); opacity: .78;
+  display: grid; gap: 14px;
+  font: 500 14px/1.4 var(--f-ui);
   border-top: 1px solid rgb(242 239 230 / .25);
   background-clip: content-box;
 }
+.piede__legale { display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; opacity: .78; }
+.piede__note { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+/* La firma di chi ha fatto il sito: piccola, nel colore del piè di pagina */
+.piede__autore { font-size: 12.5px; opacity: .8; }
+.piede__autore a { text-decoration-color: rgb(242 239 230 / .45); text-underline-offset: 3px; }
+.piede__autore a:hover { color: var(--tuorlo); text-decoration-color: currentColor; }
+
+/* ---------- scelta della lingua ---------- */
+.lingue ul { display: flex; flex-wrap: wrap; align-items: center; }
+.lingue a { text-decoration: none; }
+.lingue a[aria-current] { pointer-events: none; }
+/* nella striscia gialla: sigle */
+.lingue--striscia { margin-left: auto; }
+.lingue--striscia ul { gap: 2px; }
+.lingue--striscia a {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 30px; min-height: 40px; padding: 0 5px;
+  font: 500 13px/1 var(--f-ui); letter-spacing: .02em;
+}
+.lingue--striscia a:hover { box-shadow: inset 0 -1px 0 currentColor; }
+.lingue--striscia a[aria-current] { font-weight: 800; box-shadow: inset 0 -2px 0 currentColor; }
+/* nel pannello indice: sigle grandi */
+.lingue--indice { margin-top: 28px; position: relative; z-index: 1; }
+.indice__in > .lingue--indice + .indice__piede { margin-top: 24px; }
+.lingue--indice ul { gap: 4px 6px; }
+.indice .lingue--indice { max-width: 62%; }
+.indice .lingue--indice a {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 8px;
+  font: 700 16px/1 var(--f-ui); border: 1.5px solid rgb(242 239 230 / .35);
+}
+.indice .lingue--indice a:hover { color: var(--calce); border-color: var(--calce); }
+.indice .lingue--indice a[aria-current] { background: var(--calce); color: var(--verde); border-color: var(--calce); }
+/* nel piè di pagina: nomi interi */
+.lingue--piede ul { gap: 2px 18px; }
+.lingue--piede a { display: inline-flex; min-height: 32px; align-items: center; font-weight: 600; opacity: .78; }
+.lingue--piede a:hover { opacity: 1; color: var(--tuorlo); }
+.lingue--piede a[aria-current] { opacity: 1; color: var(--tuorlo); }
+
+/* invito a passare alla lingua del browser */
+.invito { background: var(--calce); color: var(--ferro); border-bottom: 1px solid rgb(20 19 16 / .12); font: 600 15px/1.35 var(--f-ui); }
+.invito__in { max-width: var(--max); margin-inline: auto; padding: 6px var(--margine); display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; }
+.invito a { color: var(--verde); text-underline-offset: 3px; white-space: nowrap; }
+.invito__chiudi { min-width: 44px; min-height: 44px; font: 400 26px/1 var(--f-ui); margin-right: -10px; }
+.invito__chiudi:hover { color: var(--mattone); }
 
 /* ---------- barra rapida (telefono) ---------- */
 .barra { display: none; }
@@ -527,6 +575,7 @@ html[data-momento="sera"] .menu-testa { background: var(--verde-notte); }
 .piatto__nome { font: 700 20px/1.25 var(--f-ui); letter-spacing: -.003em; }
 .piatto__prezzo { font: 650 19px var(--f-ui); font-variant-numeric: tabular-nums; flex: none; }
 .piatto__desc { font: 400 17.5px/1.45 var(--f-testo); color: var(--grigio); margin-top: 4px; max-width: 34em; }
+.piatto__trad { font: italic 400 17px/1.3 var(--f-testo); color: var(--verde); margin-top: 2px; }
 .piatto__segni { display: flex; gap: 14px; margin-top: 8px; font: 650 13.5px/1 var(--f-ui); color: var(--grigio); }
 .segno { display: inline-flex; align-items: center; gap: 6px; }
 .segno::before { content: ""; width: 8px; height: 8px; background: currentColor; }
@@ -567,6 +616,7 @@ html[data-momento="sera"] .menu-testa { background: var(--verde-notte); }
    ===================================================================== */
 @media (max-width: 900px) {
   :root { --barra-h: calc(64px + env(safe-area-inset-bottom)); }
+  .lingue--striscia { display: none; }
   body { padding-bottom: 0; }
   .nav { display: none; }
   .apri-indice { display: inline-flex; }
@@ -676,3 +726,25 @@ html[data-momento="sera"] .menu-testa { background: var(--verde-notte); }
   .piatto { break-inside: avoid; }
   .menu-sezione__titolo { color: #000; font-size: 48pt; }
 }
+
+/* =====================================================================
+   Lingue
+   ===================================================================== */
+/* Parole lunghe (tedesco, olandese) nei titoli grandi: a capo con il trattino */
+:lang(de) h1, :lang(de) h2, :lang(de) h3,
+:lang(nl) h1, :lang(nl) h2, :lang(nl) h3 { hyphens: auto; overflow-wrap: break-word; }
+
+/* Cinese: i caratteri vengono dai font di sistema; niente corsivo finto,
+   interlinea più ampia, nessuna spaziatura negativa */
+:lang(zh) {
+  --f-insegna: "Sofia Sans Extra Condensed", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+  --f-testo: "Newsreader", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", serif;
+  --f-ui: "Sofia Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", system-ui, sans-serif;
+  font-synthesis: weight;
+}
+:lang(zh) .titolo-insegna, :lang(zh) .titolo-sezione, :lang(zh) .menu-testa__titolo, :lang(zh) .menu-sezione__titolo,
+:lang(zh) .categoria__titolo, :lang(zh) .orari__adesso, :lang(zh) .nonc__titolo, :lang(zh) .storia__anni,
+:lang(zh) .sommario__voce, :lang(zh) .indice nav a, :lang(zh) .interruttore__voce {
+  line-height: 1.15; letter-spacing: 0;
+}
+:lang(zh) .storia__grande { line-height: 1.5; }

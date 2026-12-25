@@ -1,0 +1,418 @@
+{
+  "_lingua": {
+    "nome": "Français",
+    "locale": "fr-FR",
+    "og": "fr_FR",
+    "minuscoleElenco": true
+  },
+  "testi": {
+    "metaTitoloInizio": "{nome} · Gattico-Veruno, lac Majeur",
+    "metaTitoloMenu": "Menu · {nome}",
+    "metaDescrizioneMenu": "Le menu du {nome} à Gattico-Veruno : cuisine méditerranéenne, spécialités de poisson et pizzas cuites au feu de bois.",
+    "metaTitolo404": "Page introuvable · {nome}",
+    "metaDescrizione404": "La page demandée n’existe pas.",
+    "cucine": [
+      "Italienne",
+      "Méditerranéenne",
+      "Poisson",
+      "Pizza"
+    ],
+    "salta": "Aller au contenu",
+    "marchioEtichetta": "{nome}, page d’accueil",
+    "navPrincipale": "Principale",
+    "navInizio": "Accueil",
+    "navMenu": "Menu",
+    "navPizze": "Pizzas",
+    "navStoria": "Histoire",
+    "navOrari": "Horaires",
+    "navDove": "Nous trouver",
+    "navPrenota": "Réserver",
+    "indice": "Sommaire",
+    "chiudi": "Fermer",
+    "azioniRapide": "Actions rapides",
+    "chiama": "Appeler",
+    "indicazioni": "Itinéraire",
+    "lingua": "Langue",
+    "strisciaPranzoCena": "Midi et soir",
+    "strisciaChiuso": "{giorni} : fermé",
+    "strisciaPrenota": "Réserver",
+    "fotoEsempio": "Photo d’illustration",
+    "fotoDaRealizzare": "Photo à venir",
+    "anteprima": "Aperçu",
+    "anteprimaTesto": "Contenus et photos à confirmer",
+    "inizioLede": "Restaurant et pizzeria à Gattico, près du lac Majeur. Cuisine méditerranéenne, poisson et pizzas au feu de bois, en famille depuis {anni}.",
+    "prenotaTavolo": "Réserver une table",
+    "sfogliaMenu": "Voir le menu",
+    "cucinaTitolo": "La cuisine",
+    "cucinaTesto": "Entrées, pâtes et risottos, plats de la mer et de la terre, et des desserts pour finir. Le menu complet se consulte ici et en salle.",
+    "pizzeriaTitolo": "La pizzeria",
+    "pizzeriaTesto": "{categorie} : {pizze} au choix, à déguster à table en bonne compagnie.",
+    "tuttePizze": "Toutes les pizzas",
+    "storiaDal": "Depuis {anno}",
+    "storiaDa": "Depuis {anni}",
+    "storiaTitolo": "Une famille, une salle, un four",
+    "storiaTesto": "Le Gallo Verde est un restaurant familial. Depuis {anni}, il dresse la table à Gattico, pour les gens d’ici et pour ceux qui passent par le lac Majeur.",
+    "storiaCorpo": "Un endroit où venir pour une pizza entre amis, un repas de poisson ou un déjeuner du dimanche en famille.",
+    "storiaNotaAnteprima": "Ici figurera l’histoire racontée par la famille : l’année d’ouverture, qui est en salle et en cuisine, les photos d’archives.",
+    "sommarioTitolo": "Le menu",
+    "sommarioLede": "De la cuisine et du four à bois.",
+    "apriMenu": "Ouvrir le menu complet",
+    "piatti": {
+      "one": "{n} plat",
+      "other": "{n} plats"
+    },
+    "pizze": {
+      "one": "{n} pizza",
+      "other": "{n} pizzas"
+    },
+    "orariTitolo": "Horaires",
+    "orariPranzoCena": "Midi et soir.",
+    "orariChiusi": "{giorni} : fermé.",
+    "orariDidascalia": "Horaires d’ouverture de la semaine",
+    "orariGiorno": "Jour",
+    "orariPranzo": "Midi",
+    "orariCena": "Soir",
+    "chiuso": "Fermé",
+    "chiusoMinuscolo": "fermé",
+    "oggi": "aujourd’hui",
+    "chiusura": "Fermeture",
+    "chiusuraPeriodo": "{nota} : du {dal} au {al}",
+    "orariNotaAnteprima": "Horaires repris du site actuel, à confirmer : certains sites indiquent des horaires différents.",
+    "doveTitolo": "Nous trouver",
+    "doveZona": "{regione}, près du {zona}.",
+    "paese": "Italie",
+    "indicazioniStradali": "Itinéraire",
+    "mappeApple": "Ouvrir dans Apple Plans",
+    "copiaIndirizzo": "Copier l’adresse",
+    "copiato": "Copié",
+    "prenotaTitolo": "Réserver",
+    "prenotaTesto": "Pour réserver une table, appelez le restaurant.",
+    "whatsappScrivici": "Écrivez-nous",
+    "prenotaSu": "Réserver sur {nome}",
+    "prenotaMail": "Vous pouvez aussi nous écrire :",
+    "piedeSotto": "Restaurant et pizzeria",
+    "piedeDal": "Restaurant et pizzeria depuis {anno}",
+    "piedeIndirizzo": "Adresse",
+    "piedeTelefono": "Téléphone",
+    "piedeOrari": "Horaires",
+    "piedeCookie": "Ce site n’utilise ni cookies ni outils de suivi.",
+    "partitaIva": "N° TVA",
+    "menuTitolo": "Le menu",
+    "menuLede": "Cuisine méditerranéenne, spécialités de poisson et pizzas cuites au feu de bois.",
+    "menuEsempio": "Menu d’exemple : plats indicatifs en attendant le vrai menu.",
+    "cercaEtichetta": "Rechercher un plat ou un ingrédient",
+    "cercaSegnaposto": "Rechercher : mozzarella, crevettes…",
+    "filtriEtichetta": "Filtrer les plats",
+    "filtroVegetariano": "Végétariens",
+    "filtroPesce": "Poisson",
+    "sezioneMenu": "Partie du menu",
+    "categorie": "Catégories",
+    "prezzo": "Prix :",
+    "segnoVegetariano": "végétarien",
+    "segnoPesce": "poisson",
+    "segnoPiccante": "piquant",
+    "vuotoTitolo": "Aucun plat trouvé.",
+    "vuotoTesto": "Essayez un autre mot, ou demandez-nous : {telefono}.",
+    "vuotoAzzera": "Afficher tout le menu",
+    "note": "Remarques",
+    "allergeniTitolo": "Allergènes",
+    "prezziTitolo": "Prix",
+    "coperto": "Couvert : {prezzo} €.",
+    "aggiornato": "Menu mis à jour le {data}.",
+    "nonTrovataTitolo": "Il n’y a rien ici.",
+    "nonTrovataTesto": "La page que vous cherchez n’existe pas ou a été déplacée.",
+    "tornaInizio": "Retour à l’accueil",
+    "vaiMenu": "Voir le menu",
+    "statoAperto": "Ouvert.",
+    "statoApertiFino": "Ouvert maintenant · jusqu’à {ora}",
+    "statoPranzo": "Service du midi jusqu’à {ora}.",
+    "statoPranzoPoi": "Service du midi jusqu’à {ora}, puis de nouveau à partir de {ora2}.",
+    "statoCena": "Service du soir jusqu’à {ora}.",
+    "statoApriamo": "Nous ouvrons à {ora}.",
+    "statoStasera": "À ce soir.",
+    "statoPiuTardi": "À tout à l’heure.",
+    "statoOggiDalle": "Ouvert aujourd’hui à partir de {ora}",
+    "statoOggiFasce": "Aujourd’hui : {fasce}.",
+    "statoRiapriamoCena": "Nous rouvrons à {ora} pour le service du soir.",
+    "statoRiapriamo": "Nous rouvrons à {ora}.",
+    "statoChiuso": "Fermé.",
+    "statoChiusoBreve": "Fermé · réouverture {quando} à {ora}",
+    "statoRiposo": "Aujourd’hui, c’est notre jour de repos.",
+    "statoChiusoOggi": "Nous avons fermé pour aujourd’hui.",
+    "statoChiusuraStraordinaria": "Fermeture exceptionnelle",
+    "statoRiapriamoQuando": "Nous rouvrons {quando} à {ora}.",
+    "statoChiamaci": "Appelez-nous pour tout renseignement.",
+    "quandoDomani": "demain",
+    "quandoGiorno": "{giorno}",
+    "oraItalia": "En Italie, nous sommes {giorno} et il est {ora}.",
+    "verso": "Cocorico !",
+    "cantaEtichetta": "Faire chanter le coq",
+    "esito": "{conta} {dettagli}",
+    "esitoTermine": "pour « {q} »",
+    "esitoVegetariano": "végétariens",
+    "esitoPesce": "de poisson",
+    "invito": "Cette page existe aussi en français.",
+    "invitoVai": "Lire en français",
+    "invitoChiudi": "Fermer",
+    "giorni": [
+      "Lundi",
+      "Mardi",
+      "Mercredi",
+      "Jeudi",
+      "Vendredi",
+      "Samedi",
+      "Dimanche"
+    ],
+    "giorniBrevi": [
+      "Lun",
+      "Mar",
+      "Mer",
+      "Jeu",
+      "Ven",
+      "Sam",
+      "Dim"
+    ],
+    "giorniFrase": [
+      "lundi",
+      "mardi",
+      "mercredi",
+      "jeudi",
+      "vendredi",
+      "samedi",
+      "dimanche"
+    ]
+  },
+  "sito": {
+    "descrizione": "Restaurant et pizzeria à Gattico-Veruno, près du lac Majeur. Cuisine méditerranéenne, spécialités de poisson et pizzas cuites au feu de bois. Une affaire de famille depuis plus de quarante ans.",
+    "storia": {
+      "anni": "plus de quarante ans"
+    },
+    "indirizzo": {
+      "regione": "Piémont",
+      "zona": "lac Majeur"
+    },
+    "telefoni": [
+      {
+        "etichetta": "Restaurant"
+      },
+      {
+        "etichetta": "Mobile"
+      }
+    ],
+    "orari": {
+      "nota": "Pour les grandes tablées et les fêtes de famille, nous vous conseillons de téléphoner."
+    },
+    "foto": {
+      "pesce": {
+        "alt": "Spaghetti aux palourdes avec du citron, sur une table en bois",
+        "didascalia": "De la cuisine : les pâtes aux fruits de mer."
+      },
+      "sala": {
+        "alt": "Table ronde dressée dans une salle aux chaises en bois",
+        "didascalia": "La salle, avant le service."
+      },
+      "pizza": {
+        "alt": "Une pizza margherita tout juste sortie du four, au bord légèrement brûlé",
+        "didascalia": "Tout juste sortie du four."
+      },
+      "legna": {
+        "alt": "Une pile de bois fendu",
+        "didascalia": "Le bois pour le four."
+      },
+      "lago": {
+        "alt": "La rive d’un lac avec des roseaux et une eau calme",
+        "didascalia": "Vers le lac."
+      },
+      "famiglia": {
+        "alt": "La famille du Gallo Verde à l’entrée du restaurant",
+        "didascalia": "La famille du Gallo Verde."
+      },
+      "archivio1": {
+        "alt": "Photo d’archives du restaurant",
+        "didascalia": "Des archives de la famille."
+      },
+      "archivio2": {
+        "alt": "Photo d’archives de la famille au travail",
+        "didascalia": "Des archives de la famille."
+      }
+    }
+  },
+  "menu": {
+    "notaPrezzi": "Les prix à jour sont disponibles en salle et par téléphone.",
+    "allergeni": "Certains plats peuvent contenir des allergènes (règlement UE 1169/2011). En cas d’allergie ou d’intolérance, demandez au personnel : nous vous indiquerons les ingrédients de chaque plat.",
+    "sezioni": {
+      "cucina": {
+        "titolo": "Cuisine",
+        "sottotitolo": "Cuisine méditerranéenne et spécialités de poisson"
+      },
+      "pizzeria": {
+        "titolo": "Pizzeria",
+        "sottotitolo": "Pizzas cuites au feu de bois"
+      }
+    },
+    "categorie": {
+      "antipasti": {
+        "titolo": "Entrées"
+      },
+      "primi": {
+        "titolo": "Pâtes et risottos"
+      },
+      "secondi-pesce": {
+        "titolo": "Plats de poisson"
+      },
+      "secondi-carne": {
+        "titolo": "Plats de viande"
+      },
+      "dolci": {
+        "titolo": "Desserts"
+      },
+      "pizze-rosse": {
+        "titolo": "Les classiques"
+      },
+      "pizze-bianche": {
+        "titolo": "Les blanches"
+      },
+      "pizze-mare": {
+        "titolo": "De la mer"
+      }
+    },
+    "piatti": {
+      "Insalata di mare": {
+        "nome": "Salade de fruits de mer",
+        "descrizione": "Poulpe, calamars, crevettes et moules, céleri, citron et huile d’olive extra vierge"
+      },
+      "Cozze alla marinara": {
+        "nome": "Moules marinières",
+        "descrizione": "Moules, ail, persil, vin blanc et pain grillé"
+      },
+      "Vitello tonnato": {
+        "nome": "Veau froid, sauce au thon",
+        "descrizione": "Rond de gîte de veau, sauce au thon et câpres"
+      },
+      "Bruschette al pomodoro": {
+        "nome": "Pain grillé à la tomate",
+        "descrizione": "Pain de campagne, tomate, basilic, ail et huile d’olive extra vierge"
+      },
+      "Spaghetti ai frutti di mare": {
+        "nome": "Spaghetti aux fruits de mer",
+        "descrizione": "Palourdes, moules, crevettes et calamars, tomates cerises et persil"
+      },
+      "Paccheri al pesce": {
+        "nome": "Pâtes au poisson",
+        "descrizione": "Paccheri (grosses pâtes en tube), sauce au poisson et tomates cerises"
+      },
+      "Risotto ai funghi porcini": {
+        "nome": "Risotto aux cèpes",
+        "descrizione": "Riz Carnaroli, cèpes, beurre et parmesan"
+      },
+      "Tagliatelle al ragù": {
+        "nome": "Tagliatelles au ragù",
+        "descrizione": "Pâtes aux œufs et sauce à la viande (ragù)"
+      },
+      "Penne all’arrabbiata": {
+        "nome": "Penne à la tomate pimentée",
+        "descrizione": "Tomate, ail et piment"
+      },
+      "Frittura di calamari e gamberi": {
+        "nome": "Friture de calamars et de crevettes",
+        "descrizione": "Avec citron et salade"
+      },
+      "Branzino al forno": {
+        "nome": "Bar au four",
+        "descrizione": "Avec pommes de terre, olives et tomates cerises"
+      },
+      "Grigliata di pesce": {
+        "nome": "Assortiment de poissons grillés",
+        "descrizione": "Poissons et crustacés grillés selon l’arrivage"
+      },
+      "Scaloppine ai funghi": {
+        "nome": "Escalopes aux champignons",
+        "descrizione": "Fines tranches de veau, champignons et une sauce au vin blanc"
+      },
+      "Tagliata di manzo": {
+        "nome": "Bœuf grillé tranché",
+        "descrizione": "Avec roquette et copeaux de Grana"
+      },
+      "Cotoletta alla milanese": {
+        "nome": "Côtelette panée à la milanaise",
+        "descrizione": "Avec pommes de terre au four"
+      },
+      "Tiramisù": {
+        "nome": "",
+        "descrizione": "Biscuits à la cuillère, café, mascarpone et cacao"
+      },
+      "Panna cotta": {
+        "nome": "",
+        "descrizione": "Au caramel ou aux fruits rouges"
+      },
+      "Sorbetto al limone": {
+        "nome": "Sorbet au citron",
+        "descrizione": ""
+      },
+      "Marinara": {
+        "nome": "",
+        "descrizione": "Tomate, ail, origan, huile d’olive extra vierge"
+      },
+      "Margherita": {
+        "nome": "",
+        "descrizione": "Tomate, mozzarella, basilic"
+      },
+      "Napoli": {
+        "nome": "Napolitaine",
+        "descrizione": "Tomate, mozzarella, anchois, origan"
+      },
+      "Prosciutto": {
+        "nome": "Jambon",
+        "descrizione": "Tomate, mozzarella, jambon blanc"
+      },
+      "Funghi": {
+        "nome": "Champignons",
+        "descrizione": "Tomate, mozzarella, champignons"
+      },
+      "Prosciutto e funghi": {
+        "nome": "Jambon et champignons",
+        "descrizione": "Tomate, mozzarella, jambon blanc, champignons"
+      },
+      "Capricciosa": {
+        "nome": "",
+        "descrizione": "Tomate, mozzarella, jambon blanc, champignons, petits artichauts, olives"
+      },
+      "Quattro stagioni": {
+        "nome": "Quatre saisons",
+        "descrizione": "Tomate, mozzarella, jambon blanc, champignons, petits artichauts, olives, en quatre quartiers"
+      },
+      "Diavola": {
+        "nome": "",
+        "descrizione": "Tomate, mozzarella, salami piquant"
+      },
+      "Tonno e cipolla": {
+        "nome": "Thon et oignon",
+        "descrizione": "Tomate, mozzarella, thon, oignon"
+      },
+      "Vegetariana": {
+        "nome": "Végétarienne",
+        "descrizione": "Tomate, mozzarella, légumes grillés"
+      },
+      "Focaccia": {
+        "nome": "",
+        "descrizione": "Huile d’olive extra vierge, sel, romarin"
+      },
+      "Quattro formaggi": {
+        "nome": "Quatre fromages",
+        "descrizione": "Mozzarella, gorgonzola, fontina, Grana"
+      },
+      "Bianca con crudo e rucola": {
+        "nome": "Blanche au jambon cru et roquette",
+        "descrizione": "Mozzarella, jambon cru, roquette, copeaux de Grana"
+      },
+      "Frutti di mare": {
+        "nome": "Fruits de mer",
+        "descrizione": "Tomate, fruits de mer, ail, persil"
+      },
+      "Gamberi e zucchine": {
+        "nome": "Crevettes et courgettes",
+        "descrizione": "Mozzarella, crevettes, courgettes"
+      }
+    }
+  }
+}

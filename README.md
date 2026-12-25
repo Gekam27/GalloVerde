@@ -4,15 +4,17 @@ Static website for Ristorante Pizzeria Gallo Verde, Gattico-Veruno (NO).
 The art direction is "Insegna Verde": a field of the gallo's green, a wordmark set at sign scale, and one drawn rooster.
 
 - No framework, no runtime dependencies, no cookies, no third-party requests: fonts are self-hosted.
-- All customer-facing text is in Italian.
-- The pages work without JavaScript. JS adds the live open/closed status, the menu search and filters, the mobile index and the crowing rooster.
+- Italian first, in seven languages: Italian (site root), English, German, French, Dutch, Spanish and Simplified Chinese (in `en/`, `de/`, `fr/`, `nl/`, `es/`, `zh/`).
+- The pages work without JavaScript. JS adds the live open/closed status, the menu search and filters, the mobile index, the crowing rooster and a small invitation to switch to the visitor's browser language (never an automatic redirect).
 
 ## Structure
 
 ```
 content/sito.json     Business facts: address, phones, hours, closures, photos  ← edit here
 content/menu.json     The menu: sections, categories, dishes, prices             ← edit here
-src/                  Page templates (index, menu, 404) and shared parts
+content/lingue/       Interface text and translations, one file per language     ← edit here
+src/                  Page templates (index, menu, 404), shared parts, language system
+scripts/              Photo pipeline, translation helper
 assets/css/sito.css   All styles
 assets/js/sito.js     Status, mobile index, menu search/filters
 assets/img/gallo.svg  The rooster illustration (source of every rooster on the site)
@@ -46,6 +48,25 @@ Everything that changes lives in `content/`. Values set to `null` are simply not
 - **Menu:** edit `content/menu.json`. A `prezzo` of `9.5` renders as `9,50`. `segni` can contain `vegetariano`, `pesce` and `piccante`, which drive the badges and the filters.
 - **Photos:** see below.
 - **Preview mode:** `"anteprima": true` shows a small "Anteprima" label and the notes about content to confirm. Set it to `false` before going live.
+
+## Languages
+
+The list and the order of the language switcher are in `content/sito.json → lingue`. The first language is built in the site root; every other one in a folder named after its code. Each page links its translations with `hreflang`, and the sitemap lists them all.
+
+- `content/lingue/it.json` holds every interface text in Italian (`testi`). It is the reference: the other languages translate the same keys.
+- `content/lingue/<code>.json` holds three parts: `testi` (the interface), `sito` (translated business texts: description, notes, phone labels, photo captions and alt text) and `menu` (section and category titles, dish descriptions, notes). Dish names stay in Italian on every page, with the translation shown underneath (`menu → …piatti → nome`).
+- Anything missing falls back to Italian, and `node build.mjs` says how many texts each language is missing.
+- To see exactly what still needs translating (for example after the real menu arrives):
+
+  ```bash
+  node scripts/testi-da-tradurre.mjs en
+  ```
+
+  It prints a JSON skeleton with only the missing parts, in Italian, ready to be translated and merged into `content/lingue/en.json`. With no code it prints the whole Italian template.
+- To add a language: add its code to `sito.json → lingue`, create `content/lingue/<code>.json` with `_lingua` (`nome`, `locale`, `og`) and fill it using the command above.
+- Text in `{braces}` is filled in by the site (times, days, numbers): keep the braces as they are. Plural forms (`piatti`, `pizze`) follow the language's rules (`one`, `other`, …).
+
+The translations were written carefully but not by native speakers: have them read by someone who speaks each language, especially the Chinese dish names, before launch.
 
 ## Photos
 

@@ -19,11 +19,25 @@
   }
 
   /* ------------------------------------------------------------------
+     Testi nella lingua della pagina (vedi content/lingue/*.json)
+     ------------------------------------------------------------------ */
+  const leggiJSON = (id) => { try { return JSON.parse($(id)?.textContent || 'null'); } catch { return null; } };
+  const T = leggiJSON('#testi-js') || {};
+  const LOCALE = T.locale || document.documentElement.lang || 'it';
+  const f = (chiave, v = {}) => String(T[chiave] ?? '').replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
+  const regolePlurali = new Intl.PluralRules(LOCALE);
+  const plurale = (chiave, n) => {
+    const forme = T[chiave] || {};
+    return String(forme[regolePlurali.select(n)] ?? forme.other ?? forme.one ?? n).replace('{n}', new Intl.NumberFormat(LOCALE).format(n));
+  };
+  const elenco = (voci) => { try { return new Intl.ListFormat(LOCALE, { type: 'conjunction' }).format(voci); } catch { return voci.join(', '); } };
+
+  /* ------------------------------------------------------------------
      Aperto adesso? Calcolato con l'ora italiana, dai dati in pagina.
      ------------------------------------------------------------------ */
   const CHIAVI = ['domenica', 'lunedi', 'martedi', 'mercoledi', 'giovedi', 'venerdi', 'sabato'];
-  const NOMI = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
-  const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+  // giorniFrase parte dal lunedì; qui l'indice 0 è la domenica, come in Date
+  const nomeGiorno = (g) => (T.giorniFrase || [])[(g + 6) % 7] || '';
   const ING = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
 
   const elDati = $('#dati-orari');
@@ -31,6 +45,7 @@
 
   const minuti = (hhmm) => { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; };
   const hhmm = (min) => { const m = ((min % 1440) + 1440) % 1440; return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
+  const oraBreve = (min) => hhmm(min).replace(/^0?(\d+):00$/, '$1'); // 12:00 → 12, 18:30 resta
 
   const adessoInItalia = () => {
     const parti = Object.fromEntries(new Intl.DateTimeFormat('en-US', {
@@ -62,11 +77,12 @@
     });
   };
 
-  const quando = (dataBase, n, giorno, data) => {
-    if (n === 1) return 'domani';
-    if (n < 7) return NOMI[giorno];
-    const [, m, g] = data.split('-').map(Number);
-    return `${NOMI[giorno]} ${g} ${MESI[m - 1]}`;
+  const quando = (n, giorno, data) => {
+    if (n === 1) return f('quandoDomani');
+    if (n < 7) return f('quandoGiorno', { giorno: nomeGiorno(giorno) });
+    const testo = new Intl.DateTimeFormat(LOCALE, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })
+      .format(new Date(`${data}T12:00:00Z`));
+    return f('quandoGiorno', { giorno: testo });
   };
 
   const calcolaStato = () => {
@@ -79,13 +95,14 @@
       || ieri.map(([a, b]) => [a - 1440, b - 1440]).find(([a, b]) => ora.min >= a && ora.min < b);
     if (inCorso) {
       const dopo = oggi.find(([a]) => a > inCorso[1]);
+      const fine = hhmm(inCorso[1]);
       return {
         aperto: true, ora,
-        titolo: 'Aperto.',
-        breve: `Aperti ora · fino alle ${hhmm(inCorso[1])}`,
+        titolo: f('statoAperto'),
+        breve: f('statoApertiFino', { ora: fine }),
         dettaglio: inCorso[0] < minuti('17:00')
-          ? `A pranzo fino alle ${hhmm(inCorso[1])}${dopo ? `, poi di nuovo dalle ${hhmm(dopo[0])}` : ''}.`
-          : `A cena fino alle ${hhmm(inCorso[1])}.`,
+          ? (dopo ? f('statoPranzoPoi', { ora: fine, ora2: hhmm(dopo[0]) }) : f('statoPranzo', { ora: fine }))
+          : f('statoCena', { ora: fine }),
       };
     }
 
@@ -94,13 +111,14 @@
     if (prossimaOggi) {
       const prima = !oggi.some(([, b]) => b <= ora.min);
       const sera = prossimaOggi[0] >= minuti('17:00');
+      const alle = hhmm(prossimaOggi[0]);
       return {
         aperto: false, ora,
-        titolo: prima ? `Apriamo alle ${hhmm(prossimaOggi[0]).replace(':00', '')}.` : (sera ? 'A stasera.' : 'A più tardi.'),
-        breve: `Oggi aperti dalle ${hhmm(prossimaOggi[0])}`,
+        titolo: prima ? f('statoApriamo', { ora: alle, oraBreve: oraBreve(prossimaOggi[0]) }) : f(sera ? 'statoStasera' : 'statoPiuTardi'),
+        breve: f('statoOggiDalle', { ora: alle }),
         dettaglio: prima
-          ? `Oggi ${oggi.map(([a, b]) => `${hhmm(a)}–${hhmm(b)}`).join(' e ')}.`
-          : `Riapriamo alle ${hhmm(prossimaOggi[0])}${sera ? ' per la cena' : ''}.`,
+          ? f('statoOggiFasce', { fasce: elenco(oggi.map(([a, b]) => `${hhmm(a)}–${hhmm(b)}`)) })
+          : f(sera ? 'statoRiapriamoCena' : 'statoRiapriamo', { ora: alle }),
       };
     }
 
@@ -108,20 +126,23 @@
     for (let n = 1; n <= 60; n++) {
       const data = sposta(ora.data, n);
       const giorno = (ora.giorno + n) % 7;
-      const f = fasceDel(data, giorno);
-      if (f.length) {
-        const q = quando(ora.data, n, giorno, data);
+      const fasce = fasceDel(data, giorno);
+      if (fasce.length) {
+        const v = { quando: quando(n, giorno, data), ora: hhmm(fasce[0][0]) };
         const c = chiusura(ora.data);
         const riposo = !(dati.settimana[CHIAVI[ora.giorno]] || []).length;
+        // La nota di una chiusura straordinaria è scritta in italiano in sito.json:
+        // nelle altre lingue si usa la frase generica tradotta
+        const motivo = c ? `${(LOCALE.startsWith('it') && c.nota) || f('statoChiusuraStraordinaria')}.` : f(riposo ? 'statoRiposo' : 'statoChiusoOggi');
         return {
           aperto: false, ora,
-          titolo: 'Chiuso.',
-          breve: `Chiuso · riapriamo ${q} alle ${hhmm(f[0][0])}`,
-          dettaglio: `${c ? `${c.nota || 'Chiusura straordinaria'}. ` : riposo ? 'Oggi è il nostro giorno di riposo. ' : 'Per oggi abbiamo chiuso. '}Riapriamo ${q} alle ${hhmm(f[0][0])}.`,
+          titolo: f('statoChiuso'),
+          breve: f('statoChiusoBreve', v),
+          dettaglio: `${motivo} ${f('statoRiapriamoQuando', v)}`,
         };
       }
     }
-    return { aperto: false, ora, titolo: 'Chiuso.', breve: 'Chiuso', dettaglio: 'Chiamaci per informazioni.' };
+    return { aperto: false, ora, titolo: f('statoChiuso'), breve: f('statoChiuso').replace(/[.。]$/, ''), dettaglio: f('statoChiamaci') };
   };
 
   const aggiornaStato = () => {
@@ -137,7 +158,7 @@
     const fusoLocale = Intl.DateTimeFormat().resolvedOptions().timeZone;
     $$('[data-stato="ora"]').forEach((e) => {
       if (fusoLocale && fusoLocale !== dati.fuso) {
-        e.textContent = `In Italia ora sono le ${hhmm(s.ora.min)} di ${NOMI[s.ora.giorno]}.`;
+        e.textContent = f('oraItalia', { ora: hhmm(s.ora.min), giorno: nomeGiorno(s.ora.giorno) });
         e.hidden = false;
       }
     });
@@ -166,7 +187,7 @@
     const apri = (stato) => {
       indice.hidden = !stato;
       bottoneIndice.setAttribute('aria-expanded', String(stato));
-      etichetta.textContent = stato ? 'Chiudi' : 'Indice';
+      etichetta.textContent = stato ? f('chiudi') : f('indice');
       document.body.classList.toggle('indice-aperto', stato);
       if (stato) indice.querySelector('a')?.focus({ preventScroll: true });
     };
@@ -186,11 +207,11 @@
     const verso = document.createElement('span');
     verso.className = 'verso';
     verso.setAttribute('aria-hidden', 'true');
-    verso.textContent = 'Chicchirichì!';
+    verso.textContent = f('verso');
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'canta';
-    b.setAttribute('aria-label', 'Fai cantare il gallo');
+    b.setAttribute('aria-label', f('cantaEtichetta'));
     posto.append(verso, b);
     b.addEventListener('click', () => {
       posto.classList.remove('sta-cantando');
@@ -212,6 +233,48 @@
       } catch { /* appunti non disponibili: nessun messaggio */ }
     });
   });
+
+  /* ------------------------------------------------------------------
+     Lingua: un invito discreto nella lingua del browser, mai un
+     reindirizzamento. La scelta (o il "no grazie") viene ricordata.
+     ------------------------------------------------------------------ */
+  const CHIAVE_LINGUA = 'gv-lingua';
+  const ricorda = (codice) => { try { localStorage.setItem(CHIAVE_LINGUA, codice); } catch { /* niente memoria: pazienza */ } };
+  const ricordata = () => { try { return localStorage.getItem(CHIAVE_LINGUA); } catch { return null; } };
+  $$('[data-lingua]').forEach((a) => a.addEventListener('click', () => ricorda(a.dataset.lingua)));
+
+  const datiLingue = leggiJSON('#dati-lingue');
+  if (datiLingue && !ricordata()) {
+    const preferite = (navigator.languages?.length ? navigator.languages : [navigator.language]).filter(Boolean).map((l) => l.toLowerCase());
+    let proposta = null;
+    for (const p of preferite) {
+      proposta = datiLingue.lingue.find((l) => l.hreflang.toLowerCase() === p || l.codice === p.split('-')[0]);
+      if (proposta) break;
+    }
+    if (proposta && proposta.codice !== datiLingue.attuale) {
+      const barra = document.createElement('div');
+      barra.className = 'invito';
+      barra.lang = proposta.hreflang;
+      const dentro = document.createElement('div');
+      dentro.className = 'invito__in';
+      const testo = document.createElement('p');
+      const link = document.createElement('a');
+      link.href = proposta.href;
+      link.hreflang = proposta.hreflang;
+      link.textContent = proposta.vai;
+      link.addEventListener('click', () => ricorda(proposta.codice));
+      testo.append(`${proposta.invito} `, link);
+      const chiudi = document.createElement('button');
+      chiudi.type = 'button';
+      chiudi.className = 'invito__chiudi';
+      chiudi.setAttribute('aria-label', proposta.chiudi);
+      chiudi.textContent = '×';
+      chiudi.addEventListener('click', () => { ricorda(datiLingue.attuale); barra.remove(); });
+      dentro.append(testo, chiudi);
+      barra.append(dentro);
+      ($('.salta') || document.body.firstChild)?.after(barra);
+    }
+  }
 
   /* ------------------------------------------------------------------
      Menù: sezione attiva, categorie, ricerca e filtri
@@ -271,11 +334,13 @@
   const esito = $('[data-esito]');
   const vuoto = $('[data-vuoto]');
   const piatti = $$('.piatto');
-  const norm = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'").toLowerCase();
+  const norm = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'").toLocaleLowerCase(LOCALE);
+  // Una parola di ricerca conta da 2 lettere; in cinese basta un carattere (虾 = gamberi)
+  const valida = (t) => t.length > 1 || /\p{Script=Han}/u.test(t);
 
   // Testo originale per poter evidenziare in sicurezza
   piatti.forEach((p) => {
-    p._campi = $$('.piatto__nome, .piatto__desc', p).map((el) => ({ el, testo: el.textContent }));
+    p._campi = $$('.piatto__nome, .piatto__trad, .piatto__desc', p).map((el) => ({ el, testo: el.textContent }));
     p._cerca = norm(p.dataset.cerca);
     p._segni = (p.dataset.segni || '').split(' ').filter(Boolean);
   });
@@ -305,7 +370,7 @@
 
   const applica = () => {
     const q = norm(campo.value.trim());
-    const termini = q.split(/\s+/).filter((t) => t.length > 1);
+    const termini = q.split(/\s+/).filter(valida);
     const attivi = filtri.filter((f) => f.getAttribute('aria-pressed') === 'true').map((f) => f.dataset.filtro);
     let visibili = 0;
 
@@ -324,10 +389,10 @@
     if (!filtrando) esito.textContent = '';
     else if (visibili) {
       const parti = [];
-      if (termini.length) parti.push(`per “${campo.value.trim()}”`);
-      if (attivi.length) parti.push(attivi.map((f) => (f === 'vegetariano' ? 'vegetariani' : 'di pesce')).join(' e '));
-      esito.textContent = `${visibili} ${visibili === 1 ? 'piatto' : 'piatti'} ${parti.join(', ')}`;
-    } else esito.textContent = 'Nessun piatto trovato.';
+      if (termini.length) parti.push(f('esitoTermine', { q: campo.value.trim() }));
+      if (attivi.length) parti.push(elenco(attivi.map((a) => f(a === 'vegetariano' ? 'esitoVegetariano' : 'esitoPesce'))));
+      esito.textContent = f('esito', { conta: plurale('piatti', visibili), dettagli: parti.join(', ') });
+    } else esito.textContent = f('vuotoTitolo');
     controlla();
   };
 

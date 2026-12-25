@@ -5,6 +5,9 @@
   "_anteprima": "Con true il sito mostra una piccola etichetta ’Anteprima’ e segnala i contenuti di esempio. Metti false quando tutti i dati sono confermati.",
 
   "url": "https://www.ristorantegalloverde.it",
+  "lingue": ["it", "en", "de", "fr", "nl", "es", "zh"],
+  "_lingue": "Lingue del sito, nell’ordine del selettore. La prima sta nella radice del sito, le altre in una cartella col loro codice (en/, de/…). I testi stanno in content/lingue/<codice>.json.",
+  "autore": { "testo": "Created by", "nome": "gekam27", "url": "https://github.com/Gekam27" },
   "nome": "Gallo Verde",
   "nomeCompleto": "Ristorante Pizzeria Gallo Verde",
   "descrizione": "Ristorante e pizzeria a Gattico-Veruno, vicino al Lago Maggiore. Cucina mediterranea, specialità di pesce e pizze cotte nel forno a legna. A conduzione familiare da oltre quarant’anni.",

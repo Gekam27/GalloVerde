@@ -464,17 +464,6 @@ body:has(.anteprima) .piede { padding-bottom: 28px; }
 .lingue--striscia a:hover { box-shadow: inset 0 -1px 0 currentColor; }
 .lingue--striscia a[aria-current] { font-weight: 800; box-shadow: inset 0 -2px 0 currentColor; }
 /* nel pannello indice: sigle grandi */
-.lingue--indice { margin-top: 28px; position: relative; z-index: 1; }
-.indice__in > .lingue--indice + .indice__piede { margin-top: 24px; }
-.lingue--indice ul { gap: 4px 6px; }
-.indice .lingue--indice { max-width: 62%; }
-.indice .lingue--indice a {
-  display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 8px;
-  font: 700 16px/1 var(--f-ui); border: 1.5px solid rgb(242 239 230 / .35);
-}
-.indice .lingue--indice a:hover { color: var(--calce); border-color: var(--calce); }
-.indice .lingue--indice a[aria-current] { background: var(--calce); color: var(--verde); border-color: var(--calce); }
-/* nel piè di pagina: nomi interi */
 .lingue--piede ul { gap: 2px 18px; }
 .lingue--piede a { display: inline-flex; min-height: 32px; align-items: center; font-weight: 600; opacity: .78; }
 .lingue--piede a:hover { opacity: 1; color: var(--tuorlo); }
@@ -590,6 +579,9 @@ html[data-momento="sera"] .menu-testa { background: var(--verde-notte); }
 .categoria + .categoria { border-top: 0; }
 .categoria__testa { grid-column: 1 / 4; position: sticky; top: calc(var(--altezza-barra, 80px) + 24px); padding-top: 14px; }
 .categoria__titolo { font: 850 clamp(38px, 3.6vw, 56px)/.9 var(--f-insegna); color: var(--ferro); }
+@media (min-width: 901px) {
+  html:lang(fr) #contorni .categoria__titolo { font-size: min(2.85vw, 42px); }
+}
 .categoria__conta { font: italic 400 17px var(--f-testo); color: var(--grigio); margin-top: 8px; }
 .piatti { grid-column: 4 / 13; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); border-top: 1.5px solid var(--ferro); }
 .piatto { border-bottom: 1px solid var(--linea); padding: 16px 0 18px; }

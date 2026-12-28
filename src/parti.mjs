@@ -136,7 +136,7 @@ const datiLingue = (ctx, pagina) => `<script type="application/json" id="dati-li
   })),
 })}</script>`;
 
-// Scelta della lingua: sigle nella striscia e nell'indice, nomi interi nel piè di pagina
+// Scelta della lingua: sigle nella striscia, nomi interi nella tendina e nel piè di pagina
 // Nella striscia è un semplice elenco (la navigazione delle lingue vera e propria è nel piè di pagina)
 export const lingueNav = (ctx, pagina, { classe, nomi = false, tag = 'nav' } = {}) => `<${tag} class="lingue ${classe}"${tag === 'nav' ? ` aria-label="${esc(ctx.t('lingua'))}"` : ''}>
   <ul>${ctx.lingue.map((l) => `<li><a href="${hrefLingua(ctx, l, pagina === '404' ? 'index' : pagina)}" hreflang="${l.hreflang}" lang="${l.hreflang}" data-lingua="${l.codice}"${l === ctx.lingua ? ' aria-current="true"' : ''}${nomi ? '' : ` title="${esc(l.nome)}"`}>${nomi ? esc(l.nome) : `<span aria-hidden="true">${esc(l.sigla)}</span><span class="visivamente-nascosto">${esc(l.nome)}</span>`}</a></li>`).join('')}</ul>
@@ -180,7 +180,7 @@ ${striscia(ctx, pagina)}
         </svg>
         <svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>
       </summary>
-      ${lingueNav(ctx, pagina, { classe: 'lingue--tendina', nomi: true })}
+      ${lingueNav(ctx, pagina, { classe: 'lingue--tendina', nomi: true, tag: 'div' })}
     </details>
     <nav class="nav" aria-label="${esc(t('navPrincipale'))}">
       <ul>
@@ -191,11 +191,11 @@ ${striscia(ctx, pagina)}
     <button class="apri-indice" type="button" aria-expanded="false" aria-controls="indice"><span>${esc(t('indice'))}</span><i aria-hidden="true"></i></button>
   </div>
 </header>
-${indice(ctx, pagina)}`;
+${indice(ctx)}`;
 };
 
 // Pannello di navigazione per schermi piccoli
-const indice = (ctx, pagina) => {
+const indice = (ctx) => {
   const { sito, t } = ctx;
   return `<div class="indice" id="indice" hidden>
   <div class="indice__in">
@@ -206,7 +206,6 @@ const indice = (ctx, pagina) => {
         <li><a href="index.html#prenota">${esc(t('navPrenota'))}</a></li>
       </ul>
     </nav>
-    ${lingueNav(ctx, pagina, { classe: 'lingue--indice' })}
     <div class="indice__piede">
       ${sito.telefoni.map((tel) => `<a href="tel:${tel.tel}">${esc(numero(ctx, tel))}</a>`).join('')}
       <span>${esc(sito.indirizzo.via)}<br>${esc(sito.indirizzo.comune)} (${esc(sito.indirizzo.provincia)})</span>

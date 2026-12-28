@@ -91,7 +91,7 @@ The privacy page (`privacy.html`, every language) describes the site as it is: n
 
 Public sources disagree on some facts, so every item below is marked in the content files.
 
-- [ ] Opening hours. The current site says 12:00–14:00 and 19:00–23:45, closed Wednesday. Pagine Gialle says 12–15 and 19–02.
+- [ ] Opening hours. The configured hours are 12:00–14:00 and 19:00–00:00, closed Wednesday. Pagine Gialle says 12–15 and 19–02.
 - [ ] Street number and CAP: Via Mazzini 66, 28013 on every page of the current site; some directories list 10.
 - [ ] Family story for the "Storia" section. The year (opened 25 June 1975) comes from the current site.
 - [ ] Reservation channels: phone only, or also WhatsApp or an online service?

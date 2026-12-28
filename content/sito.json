@@ -60,13 +60,13 @@
     "fusoOrario": "Europe/Rome",
     "_nota": "Orari dal sito attuale; Pagine Gialle riporta orari diversi (12-15 e 19-02). Da confermare. Ogni giorno è un elenco di fasce [apertura, chiusura]; un elenco vuoto significa giorno di chiusura.",
     "settimana": {
-      "lunedi":    [["12:00", "14:00"], ["19:00", "23:45"]],
-      "martedi":   [["12:00", "14:00"], ["19:00", "23:45"]],
+      "lunedi":    [["12:00", "14:00"], ["19:00", "00:00"]],
+      "martedi":   [["12:00", "14:00"], ["19:00", "00:00"]],
       "mercoledi": [],
-      "giovedi":   [["12:00", "14:00"], ["19:00", "23:45"]],
-      "venerdi":   [["12:00", "14:00"], ["19:00", "23:45"]],
-      "sabato":    [["12:00", "14:00"], ["19:00", "23:45"]],
-      "domenica":  [["12:00", "14:00"], ["19:00", "23:45"]]
+      "giovedi":   [["12:00", "14:00"], ["19:00", "00:00"]],
+      "venerdi":   [["12:00", "14:00"], ["19:00", "00:00"]],
+      "sabato":    [["12:00", "14:00"], ["19:00", "00:00"]],
+      "domenica":  [["12:00", "14:00"], ["19:00", "00:00"]]
     },
     "chiusure": [],
     "_chiusure": "Chiusure straordinarie o ferie, es. [{ \"dal\": \"2027-01-07\", \"al\": \"2027-01-21\", \"nota\": \"Ferie invernali\" }]",

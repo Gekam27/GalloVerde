@@ -424,6 +424,37 @@ body:has(.anteprima) .piede { padding-bottom: 28px; }
 .lingue a { text-decoration: none; }
 .lingue a[aria-current] { pointer-events: none; }
 /* nella striscia gialla: sigle */
+.cambia-lingua { display: none; position: relative; }
+.cambia-lingua summary {
+  display: flex; align-items: center; justify-content: center; gap: 3px;
+  width: 44px; height: 44px; cursor: pointer; list-style: none;
+}
+.cambia-lingua summary::-webkit-details-marker { display: none; }
+.cambia-lingua[open] summary { color: var(--tuorlo); }
+.cambia-lingua[open] summary svg:last-child { transform: rotate(180deg); }
+.lingue--tendina {
+  position: absolute; top: calc(100% + 4px); right: 0;
+  width: min(212px, 70vw); max-height: calc(100vh - 192px); max-height: calc(100dvh - 192px - env(safe-area-inset-bottom));
+  overflow-y: auto; overscroll-behavior: contain; padding: 6px;
+  background: var(--carta); color: var(--verde-notte); box-shadow: 0 8px 26px rgb(0 0 0 / .2);
+}
+.lingue--tendina ul { display: block; }
+.lingue--tendina a {
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: 44px; padding: 4px 12px; font: 600 17px/1.2 var(--f-ui);
+}
+.lingue--tendina a:hover, .lingue--tendina a:focus-visible { background: var(--calce); }
+.lingue--tendina a[aria-current] { background: var(--verde); color: var(--carta); }
+.lingue--tendina a[aria-current]::after { content: '✓'; }
+@media (max-width: 900px) {
+  .cambia-lingua { display: block; }
+  .marchio { margin-right: auto; }
+}
+@media (max-width: 350px) {
+  .testata__in { padding-inline: 8px; gap: 0; }
+  .marchio__testa { width: 30px; }
+}
+
 .lingue--striscia { margin-left: auto; }
 .lingue--striscia ul { gap: 2px; }
 .lingue--striscia a {

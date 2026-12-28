@@ -172,6 +172,16 @@ ${striscia(ctx, pagina)}
   <div class="testata__in">
     <a class="marchio" href="index.html" aria-label="${esc(t('marchioEtichetta', { nome: ctx.sito.nome }))}">${logo(ctx, 'marchio__testa')}<span class="marchio__nome">Gallo Verde</span></a>
     ${linkSocial(ctx, { classe: 'testata__social' })}
+    <details class="cambia-lingua">
+      <summary>
+        <span class="visivamente-nascosto">${esc(t('lingua'))} · ${esc(ctx.lingua.nome)}</span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/>
+        </svg>
+        <svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>
+      </summary>
+      ${lingueNav(ctx, pagina, { classe: 'lingue--tendina', nomi: true })}
+    </details>
     <nav class="nav" aria-label="${esc(t('navPrincipale'))}">
       <ul>
         ${voci(t).map(([k, href, label]) => `<li><a href="${href}"${k === attiva ? ' aria-current="page"' : ''}>${esc(label)}</a></li>`).join('')}

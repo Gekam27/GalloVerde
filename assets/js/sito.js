@@ -294,39 +294,121 @@
   const categorie = $$('[data-categoria]');
   const sezioni = $$('[data-sezione]');
 
-  const attivaCategoria = (id) => {
-    vociCategoria.forEach((a) => {
-      const si = a.dataset.categoriaLink === id;
-      if (si) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
-      if (si && scorriCategorie) {
-        const l = a.offsetLeft - scorriCategorie.offsetLeft;
-        const dest = l - scorriCategorie.clientWidth / 2 + a.offsetWidth / 2;
-        scorriCategorie.scrollTo({ left: Math.max(0, dest), behavior: riduci.matches ? 'auto' : 'smooth' });
-      }
-    });
-    const cat = categorie.find((c) => c.id === id);
-    const sez = cat?.closest('[data-sezione]')?.dataset.sezione;
-    if (sez) {
-      const i = vociSezione.findIndex((a) => a.dataset.sezioneLink === sez);
+  const imposta = (link, si) => { if (si) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current'); };
+
+  // Porta la voce attiva al centro della barra orizzontale (su telefono non ci stanno tutte)
+  const centra = (voce) => {
+    if (!scorriCategorie || !voce) return;
+    const box = scorriCategorie.getBoundingClientRect();
+    const r = voce.getBoundingClientRect();
+    const dest = scorriCategorie.scrollLeft + r.left - box.left - (box.width - r.width) / 2;
+    scorriCategorie.scrollTo({ left: Math.max(0, dest), behavior: riduci.matches ? 'auto' : 'smooth' });
+  };
+
+  let sezioneAttiva;
+  let categoriaAttiva;
+  const attiva = (sezione, categoria, ricentra) => {
+    // Senza risultati non c'è una sezione da indicare: l'interruttore resta com'era
+    if (sezione && sezione !== sezioneAttiva) {
+      sezioneAttiva = sezione;
+      const i = vociSezione.findIndex((a) => a.dataset.sezioneLink === sezione.id);
       interruttore.dataset.attiva = String(i);
-      vociSezione.forEach((a, j) => { if (j === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      vociSezione.forEach((a, j) => imposta(a, j === i));
+    }
+    if (categoria !== categoriaAttiva || ricentra) {
+      categoriaAttiva = categoria;
+      vociCategoria.forEach((a) => imposta(a, a.dataset.categoriaLink === categoria?.id));
+      centra(vociCategoria.find((a) => a.dataset.categoriaLink === categoria?.id));
     }
   };
 
-  // La categoria attiva è l'ultima la cui intestazione ha superato la barra
-  let inAttesa = false;
-  const controlla = () => {
-    inAttesa = false;
-    const limite = barra.getBoundingClientRect().bottom + 32;
-    let attiva = categorie.find((c) => !c.hidden)?.id;
-    for (const c of categorie) {
-      if (c.hidden) continue;
-      if (c.getBoundingClientRect().top <= limite) attiva = c.id; else break;
-    }
-    if (attiva) attivaCategoria(attiva);
+  const TOLLERANZA = 32; // px sotto la barra entro cui un titolo conta come raggiunto
+  const primaVisibile = (sezione) => categorie.find((c) => !c.hidden && sezione.contains(c));
+  const altezzaSotto = () => Math.max(barra.getBoundingClientRect().bottom, barra.offsetHeight);
+  const scorrimentoMassimo = () => Math.max(0, radice.scrollHeight - innerHeight);
+
+  // La riga che un titolo deve superare per diventare attivo. Se l'ultima categoria è
+  // troppo vicina al fondo per arrivare fin sotto la barra, la riga scende poco a poco
+  // nell'ultimo tratto, così a fine pagina è attiva proprio l'ultima.
+  const riga = (ultima) => {
+    const base = altezzaSotto() + TOLLERANZA;
+    const max = scorrimentoMassimo();
+    if (!ultima || !max) return base;
+    const resto = Math.max(0, max - scrollY);
+    const mancante = ultima.getBoundingClientRect().top - resto - (barra.offsetHeight + TOLLERANZA);
+    if (mancante <= 0) return base;
+    const tratto = Math.min(innerHeight, max);
+    return base + (mancante + 1) * Math.max(0, 1 - resto / tratto);
   };
-  addEventListener('scroll', () => { if (!inAttesa) { inAttesa = true; requestAnimationFrame(controlla); } }, { passive: true });
-  controlla();
+
+  // Destinazione scelta con un link o con l'ancora dell'URL: vale durante lo scorrimento
+  // e, una volta fermi, finché resta sotto la barra (o visibile, se la pagina è finita)
+  let scelta = null;
+  let inViaggio = false;
+  const raggiunta = (el) => {
+    const { top } = el.getBoundingClientRect();
+    const sotto = altezzaSotto();
+    if (Math.abs(top - sotto) <= TOLLERANZA) return true;
+    return scorrimentoMassimo() - scrollY < 2 && top > sotto && top < innerHeight;
+  };
+
+  // Sezione e categoria si calcolano separatamente: tra il titolo della sezione e la sua
+  // prima categoria c'è spazio, e lì la categoria giusta è già la prima di quella sezione
+  const controlla = (ricentra = false) => {
+    if (scelta && (scelta.hidden || !(inViaggio || raggiunta(scelta)))) scelta = null;
+    let sezione;
+    let categoria;
+    if (scelta) {
+      sezione = scelta.closest('[data-sezione]');
+      categoria = scelta === sezione ? primaVisibile(sezione) : scelta;
+    } else {
+      const visibili = categorie.filter((c) => !c.hidden);
+      const limite = riga(visibili.at(-1));
+      const superata = (el) => el.getBoundingClientRect().top <= limite;
+      const sezioniVisibili = sezioni.filter((s) => !s.hidden);
+      sezione = sezioniVisibili.filter(superata).at(-1) || sezioniVisibili[0];
+      if (sezione) categoria = visibili.filter((c) => sezione.contains(c) && superata(c)).at(-1) || primaVisibile(sezione);
+    }
+    attiva(sezione, categoria, ricentra);
+  };
+
+  // Lo scorrimento è finito quando non arrivano più eventi (scrollend manca su Safari meno recenti)
+  let fine;
+  const attendiFine = () => {
+    clearTimeout(fine);
+    fine = setTimeout(() => { inViaggio = false; controlla(); }, 200);
+  };
+  const vaiA = (el) => { scelta = el; inViaggio = true; controlla(); attendiFine(); };
+  const metaDi = (hash) => {
+    let id = hash.slice(1);
+    try { id = decodeURIComponent(id); } catch { /* ancora scritta male: si usa com'è */ }
+    return [...sezioni, ...categorie].find((el) => el.id === id && !el.hidden);
+  };
+
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest?.('a[href*="#"]');
+    if (!a || a.pathname !== location.pathname || a.origin !== location.origin) return;
+    const meta = metaDi(a.hash);
+    if (meta) vaiA(meta);
+  });
+  // Chi riprende il controllo a metà strada torna subito alla posizione reale
+  ['wheel', 'touchmove', 'pointerdown', 'keydown'].forEach((tipo) => {
+    addEventListener(tipo, () => { inViaggio = false; }, { passive: true });
+  });
+
+  let inAttesa = false;
+  addEventListener('scroll', () => {
+    if (inViaggio) attendiFine();
+    if (inAttesa) return;
+    inAttesa = true;
+    requestAnimationFrame(() => { inAttesa = false; controlla(); });
+  }, { passive: true });
+  addEventListener('resize', () => controlla(true));
+
+  controlla(true);
+  const ancora = metaDi(location.hash);
+  if (ancora) vaiA(ancora);
 
   // Ricerca e filtri
   const campo = $('#cerca-piatto');
@@ -393,7 +475,7 @@
       if (attivi.length) parti.push(elenco(attivi.map((a) => f(a === 'vegetariano' ? 'esitoVegetariano' : 'esitoPesce'))));
       esito.textContent = f('esito', { conta: plurale('piatti', visibili), dettagli: parti.join(', ') });
     } else esito.textContent = f('vuotoTitolo');
-    controlla();
+    controlla(true);
   };
 
   let t;

@@ -470,10 +470,11 @@
     vuoto.hidden = visibili > 0;
     if (!filtrando) esito.textContent = '';
     else if (visibili) {
+      const bevande = piatti.some((p) => !p.hidden && p.closest('[data-sezione="bevande"]'));
       const parti = [];
       if (termini.length) parti.push(f('esitoTermine', { q: campo.value.trim() }));
       if (attivi.length) parti.push(elenco(attivi.map((a) => f(a === 'vegetariano' ? 'esitoVegetariano' : 'esitoPesce'))));
-      esito.textContent = f('esito', { conta: plurale('piatti', visibili), dettagli: parti.join(', ') });
+      esito.textContent = f('esito', { conta: plurale(bevande ? 'risultati' : 'piatti', visibili), dettagli: parti.join(', ') });
     } else esito.textContent = f('vuotoTitolo');
     controlla(true);
   };

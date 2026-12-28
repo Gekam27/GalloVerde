@@ -56,8 +56,16 @@ export const linkMappe = (sito) => {
 };
 
 export const prezzo = (p, locale = 'it-IT') => (p == null ? '' : new Intl.NumberFormat(locale, {
-  minimumFractionDigits: Number.isInteger(p) ? 0 : 2, maximumFractionDigits: 2,
+  minimumFractionDigits: 2, maximumFractionDigits: 2,
 }).format(p));
+
+// I formati delle bevande: 0.25 → "0,25 l", 1 → "1 l"
+export const litri = (l, locale = 'it-IT') => new Intl.NumberFormat(locale, {
+  style: 'unit', unit: 'liter', minimumFractionDigits: Number.isInteger(l) ? 0 : 2,
+}).format(l);
+
+// Gli allergeni da mostrare: quelli del menù stampato più quelli evidenti ancora da confermare
+export const allergeni = (p) => [...new Set([...(p.allergeni || []), ...(p.allergeniDaConfermare || [])])].sort((a, b) => a - b);
 
 export const conteggioPiatti = (cat) => cat.piatti.length;
 

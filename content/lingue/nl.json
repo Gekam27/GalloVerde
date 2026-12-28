@@ -52,7 +52,7 @@
     "storiaDa": "Al {anni}",
     "storiaTitolo": "Eén familie, één zaal, één oven",
     "storiaTesto": "Gallo Verde is een familierestaurant. Al {anni} staat hier in Gattico de tafel gedekt, voor wie hier woont en voor wie langs het Lago Maggiore komt.",
-    "storiaCorpo": "Een plek om te komen voor een pizza met vrienden, een visdiner of een zondagse lunch met de familie.",
+    "storiaCorpo": "De verse pasta en de desserts zijn huisgemaakt. Onze pizza’s uit de houtoven kregen de ‘Pizza d’Argento’ (Zilveren Pizza) van de Kamer van Koophandel van Novara.",
     "storiaNotaAnteprima": "Hier komt het verhaal van de familie zelf: het jaar van opening, wie er in de zaal en in de keuken staat, foto’s uit het archief.",
     "piatti": {
       "one": "{n} gerecht",
@@ -76,7 +76,7 @@
     "chiusuraPeriodo": "{nota}: van {dal} tot en met {al}",
     "orariNotaAnteprima": "Openingstijden van de huidige website, nog te bevestigen: sommige websites vermelden andere tijden.",
     "doveTitolo": "Waar u ons vindt",
-    "doveZona": "{regione}, vlak bij het {zona}.",
+    "doveZona": "{regione}, vlak bij het {zona}. Eigen parkeerplaats.",
     "paese": "Italië",
     "indicazioniStradali": "Routebeschrijving",
     "mappeApple": "Openen in Apple Kaarten",
@@ -124,6 +124,7 @@
     "vuotoTesto": "Probeer een ander woord, of vraag het ons: {telefono}.",
     "vuotoAzzera": "Toon het hele menu",
     "note": "Opmerkingen",
+    "surgelatoNota": "* Bereid met diepvriesproducten.",
     "allergeniTitolo": "Allergenen",
     "prezziTitolo": "Prijzen",
     "prezzoEsempio": "voorbeeld",
@@ -194,9 +195,9 @@
     ]
   },
   "sito": {
-    "descrizione": "Restaurant en pizzeria in Gattico-Veruno, vlak bij het Lago Maggiore. Mediterrane keuken, visspecialiteiten en pizza’s uit de houtoven. Al meer dan veertig jaar een familiebedrijf.",
+    "descrizione": "Restaurant en pizzeria in Gattico-Veruno, vlak bij het Lago Maggiore. Mediterrane keuken, visspecialiteiten en pizza’s uit de houtoven. Al meer dan vijftig jaar een familiebedrijf.",
     "storia": {
-      "anni": "meer dan veertig jaar"
+      "anni": "meer dan vijftig jaar"
     },
     "indirizzo": {
       "regione": "Piëmont",
@@ -252,178 +253,107 @@
     "notaPrezzi": "De actuele prijzen hoort u in het restaurant of aan de telefoon.",
     "allergeni": "Sommige gerechten kunnen allergenen bevatten (EU-verordening 1169/2011). Heeft u een allergie of intolerantie, vraag het dan aan het personeel: wij vertellen u welke ingrediënten er in elk gerecht zitten.",
     "sezioni": {
-      "cucina": {
-        "titolo": "Keuken",
-        "sottotitolo": "Mediterrane keuken en visspecialiteiten"
-      },
-      "pizzeria": {
-        "titolo": "Pizzeria",
-        "sottotitolo": "Pizza’s uit de houtoven"
-      }
+      "cucina": {"titolo": "Keuken", "sottotitolo": "Mediterrane keuken en visspecialiteiten"},
+      "pizzeria": {"titolo": "Pizzeria", "sottotitolo": "Pizza’s uit de houtoven", "nota": "Klassiek of volkorendeeg. De vis op de pizza’s kan diepgevroren zijn."}
     },
     "categorie": {
-      "antipasti": {
-        "titolo": "Voorgerechten"
-      },
-      "primi": {
-        "titolo": "Pasta en risotto"
-      },
-      "secondi-pesce": {
-        "titolo": "Hoofdgerechten met vis"
-      },
-      "secondi-carne": {
-        "titolo": "Hoofdgerechten met vlees"
-      },
-      "dolci": {
-        "titolo": "Desserts"
-      },
-      "pizze-rosse": {
-        "titolo": "Klassiekers"
-      },
-      "pizze-bianche": {
-        "titolo": "Witte pizza’s"
-      },
-      "pizze-mare": {
-        "titolo": "Pizza’s met zeevruchten"
-      }
+      "antipasti": { "titolo": "Voorgerechten" },
+      "primi": { "titolo": "Pasta en risotto" },
+      "secondi-pesce": { "titolo": "Hoofdgerechten met vis" },
+      "secondi-carne": { "titolo": "Hoofdgerechten met vlees" },
+      "dolci": { "titolo": "Desserts" },
+      "pizze-rosse": { "titolo": "Klassiekers" },
+      "pizze-bianche": { "titolo": "Witte pizza’s" },
+      "contorni": { "titolo": "Bijgerechten" },
+      "calzoni": { "titolo": "Calzoni" },
+      "pizze-novita": { "titolo": "Nieuw" }
     },
     "piatti": {
-      "Insalata di mare": {
-        "nome": "Zeevruchtensalade",
-        "descrizione": "Octopus, calamaris, garnalen en mosselen, selderij, citroen en extra vierge olijfolie"
-      },
-      "Cozze alla marinara": {
-        "nome": "Mosselen met knoflook en witte wijn",
-        "descrizione": "Mosselen, knoflook, peterselie, witte wijn en geroosterd brood"
-      },
-      "Vitello tonnato": {
-        "nome": "Kalfsvlees met tonijnsaus",
-        "descrizione": "Kalfsfricandeau, tonijnsaus en kappertjes"
-      },
-      "Bruschette al pomodoro": {
-        "nome": "Geroosterd brood met tomaat",
-        "descrizione": "Boerenbrood, tomaat, basilicum, knoflook en extra vierge olijfolie"
-      },
-      "Spaghetti ai frutti di mare": {
-        "nome": "Spaghetti met zeevruchten",
-        "descrizione": "Venusschelpen, mosselen, garnalen en calamaris, kerstomaatjes en peterselie"
-      },
-      "Paccheri al pesce": {
-        "nome": "Paccheri met vis",
-        "descrizione": "Paccheri met vissaus en kerstomaatjes"
-      },
-      "Risotto ai funghi porcini": {
-        "nome": "Risotto met eekhoorntjesbrood",
-        "descrizione": "Carnaroli-rijst, eekhoorntjesbrood, boter en Parmezaanse kaas"
-      },
-      "Tagliatelle al ragù": {
-        "nome": "Tagliatelle met vleesragù",
-        "descrizione": "Eierpasta en vleesragù"
-      },
-      "Penne all’arrabbiata": {
-        "nome": "Penne in pittige tomatensaus",
-        "descrizione": "Tomaat, knoflook en chilipeper"
-      },
-      "Frittura di calamari e gamberi": {
-        "nome": "Gefrituurde calamaris en garnalen",
-        "descrizione": "Met citroen en salade"
-      },
-      "Branzino al forno": {
-        "nome": "Zeebaars uit de oven",
-        "descrizione": "Met aardappelen, olijven en kerstomaatjes"
-      },
-      "Grigliata di pesce": {
-        "nome": "Gegrilde vis",
-        "descrizione": "Vis en schaaldieren van de grill, naar het aanbod van de markt"
-      },
-      "Scaloppine ai funghi": {
-        "nome": "Kalfslapjes met champignons",
-        "descrizione": "Dunne plakjes kalfsvlees, champignons en een saus van witte wijn"
-      },
-      "Tagliata di manzo": {
-        "nome": "Gesneden rundersteak",
-        "descrizione": "Met rucola en schilfers Grana"
-      },
-      "Cotoletta alla milanese": {
-        "nome": "Gepaneerde kotelet op Milanese wijze",
-        "descrizione": "Met aardappelen uit de oven"
-      },
-      "Tiramisù": {
-        "nome": "",
-        "descrizione": "Lange vingers, koffie, mascarpone en cacao"
-      },
-      "Panna cotta": {
-        "nome": "",
-        "descrizione": "Met karamel of bosvruchten"
-      },
-      "Sorbetto al limone": {
-        "nome": "Citroensorbet",
-        "descrizione": ""
-      },
-      "Marinara": {
-        "nome": "",
-        "descrizione": "Tomaat, knoflook, oregano, extra vierge olijfolie"
-      },
-      "Margherita": {
-        "nome": "",
-        "descrizione": "Tomaat, mozzarella, basilicum"
-      },
-      "Napoli": {
-        "nome": "",
-        "descrizione": "Tomaat, mozzarella, ansjovis, oregano"
-      },
-      "Prosciutto": {
-        "nome": "Ham",
-        "descrizione": "Tomaat, mozzarella, gekookte ham"
-      },
-      "Funghi": {
-        "nome": "Champignons",
-        "descrizione": "Tomaat, mozzarella, champignons"
-      },
-      "Prosciutto e funghi": {
-        "nome": "Ham en champignons",
-        "descrizione": "Tomaat, mozzarella, gekookte ham, champignons"
-      },
-      "Capricciosa": {
-        "nome": "",
-        "descrizione": "Tomaat, mozzarella, gekookte ham, champignons, artisjokjes, olijven"
-      },
-      "Quattro stagioni": {
-        "nome": "Vier seizoenen",
-        "descrizione": "Tomaat, mozzarella, gekookte ham, champignons, artisjokjes, olijven, in vier kwarten"
-      },
-      "Diavola": {
-        "nome": "",
-        "descrizione": "Tomaat, mozzarella, pittige salami"
-      },
-      "Tonno e cipolla": {
-        "nome": "Tonijn en ui",
-        "descrizione": "Tomaat, mozzarella, tonijn, ui"
-      },
-      "Vegetariana": {
-        "nome": "Vegetarisch",
-        "descrizione": "Tomaat, mozzarella, gegrilde groenten"
-      },
-      "Focaccia": {
-        "nome": "",
-        "descrizione": "Extra vierge olijfolie, zout, rozemarijn"
-      },
-      "Quattro formaggi": {
-        "nome": "Vier kazen",
-        "descrizione": "Mozzarella, gorgonzola, fontina, Grana"
-      },
-      "Bianca con crudo e rucola": {
-        "nome": "Witte pizza met rauwe ham en rucola",
-        "descrizione": "Mozzarella, rauwe ham, rucola, schilfers Grana"
-      },
-      "Frutti di mare": {
-        "nome": "Zeevruchten",
-        "descrizione": "Tomaat, zeevruchten, knoflook, peterselie"
-      },
-      "Gamberi e zucchine": {
-        "nome": "Garnalen en courgette",
-        "descrizione": "Mozzarella, garnalen, courgette"
-      }
+      "Insalata di mare con verdure croccanti": { "nome": "Zeevruchtensalade met knapperige groenten", "descrizione": "" },
+      "Carpaccio di tonno con salsa yogurt": { "nome": "Tonijncarpaccio met yoghurtsaus", "descrizione": "" },
+      "Cocktail di gamberi in salsa rosa su letto di rucola": { "nome": "Garnalencocktail met cocktailsaus op rucola", "descrizione": "" },
+      "Polpo con patate": { "nome": "Octopus met aardappelen", "descrizione": "" },
+      "Moscardini in guazzetto con crostini di pane": { "nome": "Gestoofde kleine octopus met geroosterd brood", "descrizione": "" },
+      "Tartare di manzo con julienne di verdure": { "nome": "Rundertartaar met groentejulienne", "descrizione": "" },
+      "Tomino al miele con speck croccante e granella di pistacchi": { "nome": "Tomino-kaas met honing, krokante speck en gehakte pistache", "descrizione": "" },
+      "Bresaola con arance, finocchi e pinoli": { "nome": "Bresaola met sinaasappel, venkel en pijnboompitten", "descrizione": "" },
+      "Affettato misto e formaggi con noci e confettura": { "nome": "Vleeswaren en kazen met walnoten en jam", "descrizione": "" },
+      "Spaghetti allo scoglio": { "nome": "Spaghetti met zeevruchten", "descrizione": "" },
+      "Spaghetti alle vongole": { "nome": "Spaghetti met venusschelpen", "descrizione": "" },
+      "Scialatielli con sarde, pinoli e pane tostato": { "nome": "Scialatielli met sardines, pijnboompitten en geroosterd brood", "descrizione": "" },
+      "Pappardelle con carbonara di gamberi": { "nome": "Pappardelle met garnalencarbonara", "descrizione": "" },
+      "Ravioli di cernia e pomodorino Pachino": { "nome": "Ravioli met tandbaars en Pachino-tomaatjes", "descrizione": "" },
+      "Calamarata con pesto di pistacchi, pinoli e pomodorini Pachino": { "nome": "Calamarata-pasta met pistachepesto, pijnboompitten en Pachino-tomaatjes", "descrizione": "" },
+      "Tagliatelle con carciofi e pancetta croccante": { "nome": "Tagliatelle met artisjok en krokante pancetta", "descrizione": "" },
+      "Pappardelle con zucchine, zafferano e pistacchi": { "nome": "Pappardelle met courgette, saffraan en pistache", "descrizione": "" },
+      "Gnocchi viola con crema di zola, noci e radicchio": { "nome": "Paarse gnocchi met gorgonzolaroom, walnoten en radicchio", "descrizione": "" },
+      "Ravioli di magro con melanzane fritte e pecorino": { "nome": "Vleesloze ravioli met gebakken aubergine en pecorino", "descrizione": "" },
+      "Sughi a piacere": { "nome": "Pasta met saus naar keuze", "descrizione": "Pesto, vleesragù, tomaat of pikante arrabbiata" },
+      "Grigliata di pesce": { "nome": "Gemengde gegrilde vis", "descrizione": "" },
+      "Fritto misto imperiale": { "nome": "Gemengde gefrituurde vis ‘Imperiale’", "descrizione": "" },
+      "Calamari fritti": { "nome": "Gefrituurde inktvis", "descrizione": "" },
+      "Orata spaccata alle erbe aromatiche": { "nome": "Opengeklapte dorade met kruiden", "descrizione": "400 g" },
+      "Filetto di salmone in crosta di pistacchi con patate e timo": { "nome": "Zalmfilet met pistachekorst, aardappelen en tijm", "descrizione": "" },
+      "Filetto di branzino con cipolle caramellate": { "nome": "Zeebaarsfilet met gekarameliseerde ui", "descrizione": "" },
+      "Tagliata di manzo con rucola e grana": { "nome": "Gesneden biefstuk met rucola en Grana-kaas", "descrizione": "" },
+      "Tagliata di manzo con zola e noci": { "nome": "Gesneden biefstuk met gorgonzola en walnoten", "descrizione": "" },
+      "Tagliata di manzo ai porcini": { "nome": "Gesneden biefstuk met eekhoorntjesbrood", "descrizione": "" },
+      "Scaloppine alla valdostana": { "nome": "Kalfslapjes op Valle d’Aosta-wijze", "descrizione": "" },
+      "Scaloppine": { "nome": "Kalfslapjes", "descrizione": "Met wijn-, champignon- of citroensaus" },
+      "Insalata mista": { "nome": "Gemengde salade", "descrizione": "" },
+      "Patatine fritte": { "nome": "Friet", "descrizione": "" },
+      "Patate saltate alle erbe aromatiche": { "nome": "Gebakken aardappelen met kruiden", "descrizione": "" },
+      "Verdure pastellate": { "nome": "Groenten in beslag", "descrizione": "" },
+      "Verdure alla griglia": { "nome": "Gegrilde groenten", "descrizione": "" },
+      "Spinaci": { "nome": "Spinazie", "descrizione": "Met boter of citroen" },
+      "Dolci al carrello": { "nome": "Desserts van de dessertwagen", "descrizione": "Huisgemaakt" },
+      "Affogati": { "nome": "Affogato (overgoten ijs)", "descrizione": "Met koffie, chocolade of likeur" },
+      "Fragole con gelato": { "nome": "Aardbeien met ijs", "descrizione": "" },
+      "Fragole": { "nome": "Aardbeien", "descrizione": "" },
+      "Carpaccio d’ananas con cannella": { "nome": "Ananascarpaccio met kaneel", "descrizione": "" },
+      "Margherita": { "nome": "", "descrizione": "Tomaat, mozzarella, oregano" },
+      "Marinara": { "nome": "", "descrizione": "Tomaat, knoflook, oregano" },
+      "Napoli": { "nome": "", "descrizione": "Tomaat, mozzarella, ansjovis, oregano" },
+      "Romana": { "nome": "", "descrizione": "Tomaat, mozzarella, kappertjes, ansjovis, oregano" },
+      "Pugliese": { "nome": "", "descrizione": "Tomaat, mozzarella, ui, oregano" },
+      "Funghi": { "nome": "", "descrizione": "Tomaat, mozzarella, champignons, oregano" },
+      "Carciofi": { "nome": "", "descrizione": "Tomaat, mozzarella, artisjok, oregano" },
+      "Capricciosa": { "nome": "", "descrizione": "Tomaat, mozzarella, champignons, artisjok, ham, oregano" },
+      "Quattro stagioni": { "nome": "", "descrizione": "Tomaat, mozzarella, champignons, artisjok, ham, ansjovis, olijven, oregano" },
+      "Gallo Verde": { "nome": "", "descrizione": "Tomaat, mozzarella, bonen, ham, ansjovis, olijven, oregano" },
+      "Siciliana": { "nome": "", "descrizione": "Tomaat, mozzarella, salami, olijven, oregano" },
+      "Diavola": { "nome": "", "descrizione": "Tomaat, mozzarella, pikante salami, oregano" },
+      "Diavolina": { "nome": "", "descrizione": "Tomaat, mozzarella, ui, kappertjes, olijven, chilipeper, ansjovis, oregano" },
+      "Salame dolce": { "nome": "", "descrizione": "Tomaat, mozzarella, milde salami, oregano" },
+      "Crudo": { "nome": "", "descrizione": "Tomaat, mozzarella, rauwe ham, oregano" },
+      "Speck": { "nome": "", "descrizione": "Tomaat, mozzarella, speck (gerookte ham), oregano" },
+      "Speck e zola": { "nome": "", "descrizione": "Tomaat, mozzarella, speck (gerookte ham), gorgonzola, oregano" },
+      "Valtellina": { "nome": "", "descrizione": "Tomaat, mozzarella, rucola, Grana-kaas, bresaola (gedroogd rundvlees)" },
+      "Affumicata": { "nome": "", "descrizione": "Tomaat, mozzarella, gerookt spek, scamorza, oregano" },
+      "Braccio di Ferro": { "nome": "", "descrizione": "Tomaat, mozzarella, spinazie, Italiaanse worst, oregano" },
+      "Americana": { "nome": "", "descrizione": "Tomaat, mozzarella, friet, oregano" },
+      "Quattro formaggi": { "nome": "", "descrizione": "Tomaat, mozzarella, gorgonzola, fontina, toma-kaas, oregano" },
+      "Zola": { "nome": "", "descrizione": "Tomaat, gorgonzola, oregano" },
+      "Melanzane": { "nome": "", "descrizione": "Tomaat, mozzarella, aubergine, oregano" },
+      "Verdure": { "nome": "", "descrizione": "Tomaat, mozzarella, artisjok, paprika, aubergine, courgette, oregano" },
+      "Tonno e cipolle": { "nome": "", "descrizione": "Tomaat, mozzarella, ui, tonijn, oregano" },
+      "Frutti di mare": { "nome": "", "descrizione": "Tomaat, mozzarella, kleine garnalen, inktvis, mosselen, oregano" },
+      "Ai calamari": { "nome": "", "descrizione": "Tomaat, mozzarella, gefrituurde inktvis, oregano" },
+      "Mare e monti": { "nome": "", "descrizione": "Tomaat, mozzarella, garnalen, champignons, oregano" },
+      "Stefi": { "nome": "", "descrizione": "Courgette met knoflook en peterselie, garnalen, Grana-kaas" },
+      "Focaccia al rosmarino": { "nome": "Focaccia met rozemarijn", "descrizione": "" },
+      "Focaccia all’origano": { "nome": "Focaccia met oregano", "descrizione": "" },
+      "Zola e mele": { "nome": "", "descrizione": "Mozzarella, gorgonzola, appel" },
+      "Zola e pere": { "nome": "", "descrizione": "Mozzarella, gorgonzola, peer" },
+      "Bufala": { "nome": "", "descrizione": "Buffelmozzarella, kerstomaatjes, basilicum" },
+      "Giusy": { "nome": "", "descrizione": "Mozzarella, Pachino-tomaatjes, basilicum" },
+      "Mario": { "nome": "", "descrizione": "Mozzarella, rauwe ham, brie, radicchio" },
+      "Riviera": { "nome": "", "descrizione": "Mozzarella, pesto, Pachino-tomaatjes, garnalen, Grana-kaas" },
+      "Calzone": { "nome": "", "descrizione": "Mozzarella, gekookte ham, oregano" },
+      "Calzone farcito": { "nome": "", "descrizione": "Mozzarella, gekookte ham, artisjok, champignons, oregano" },
+      "Maxi calzone": { "nome": "", "descrizione": "Mozzarella, pikante salami, maïs, gorgonzola, geschaafde Grana, oregano" },
+      "Burrata": { "nome": "", "descrizione": "Mozzarella, tomaat, burrata, rauwe ham, kerstomaatjes" },
+      "Salsiccia e friarielli": { "nome": "", "descrizione": "Mozzarella, Italiaanse worst, friarielli (raapsteeltjes)" }
     }
   }
 }

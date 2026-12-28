@@ -92,11 +92,11 @@ The privacy page (`privacy.html`, every language) describes the site as it is: n
 Public sources disagree on some facts, so every item below is marked in the content files.
 
 - [ ] Opening hours. The current site says 12:00–14:00 and 19:00–23:45, closed Wednesday. Pagine Gialle says 12–15 and 19–02.
-- [ ] Street number: 66, as on the current site, or 10, as some directories list it. Also confirm the CAP (28013).
-- [ ] Year of opening (`storia.annoApertura`) and the family's own story for the "Storia" section.
+- [ ] Street number and CAP: Via Mazzini 66, 28013 on every page of the current site; some directories list 10.
+- [ ] Family story for the "Storia" section. The year (opened 25 June 1975) comes from the current site.
 - [ ] Reservation channels: phone only, or also WhatsApp or an online service?
-- [ ] The real menu, with prices. The current dishes are an example structure: some come from dishes guests mention in reviews, the rest are typical classics.
-- [ ] VAT number (P. IVA) for the footer. It's a legal requirement for Italian business websites.
+- [ ] Menu: the 85 dishes come from the current site (28 December 2026) and have no prices yet. Its allergen PDF is a different, undated printed menu with prices: ask which one is current. The vegetarian/fish/spicy marks were worked out from the ingredients.
+- [ ] Legal name (ragione sociale). The VAT number, 02276630031, comes from the current site.
 - [ ] Social profiles, if any.
 - [ ] Real photography to replace the stock placeholders: dishes, pizza, the dining room, the wood-fired oven, the family, archive photos, the sign.
 - [ ] Map coordinates (optional, for more precise directions).

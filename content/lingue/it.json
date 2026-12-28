@@ -57,7 +57,7 @@
     "storiaDa": "Da {anni}",
     "storiaTitolo": "Una famiglia, una sala, un forno",
     "storiaTesto": "Il Gallo Verde è un ristorante a conduzione familiare. Da {anni} apparecchia la tavola a Gattico, per chi abita qui e per chi passa dal Lago\u00a0Maggiore.",
-    "storiaCorpo": "Un posto dove venire per una pizza tra amici, una cena di pesce o un pranzo della domenica in famiglia.",
+    "storiaCorpo": "La pasta fresca e i dolci sono fatti in casa. Le pizze, cotte nel forno a legna, hanno ricevuto la Pizza d’Argento della Camera di Commercio di Novara.",
     "storiaNotaAnteprima": "Qui andrà la storia raccontata dalla famiglia: l’anno di apertura, chi c’è in sala e in cucina, le foto d’archivio.",
 
     "piatti": { "one": "{n} piatto", "other": "{n} piatti" },
@@ -78,7 +78,7 @@
     "orariNotaAnteprima": "Orari dal sito attuale, da confermare: alcuni portali riportano orari diversi.",
 
     "doveTitolo": "Dove siamo",
-    "doveZona": "{regione}, vicino al {zona}.",
+    "doveZona": "{regione}, vicino al {zona}. Parcheggio privato.",
     "paese": "Italia",
     "indicazioniStradali": "Indicazioni stradali",
     "mappeApple": "Apri in Mappe di Apple",
@@ -129,6 +129,7 @@
     "vuotoTesto": "Prova con un’altra parola, oppure chiedi a noi: {telefono}.",
     "vuotoAzzera": "Mostra tutto il menù",
     "note": "Note",
+    "surgelatoNota": "* Preparato con prodotti surgelati.",
     "allergeniTitolo": "Allergeni",
     "prezziTitolo": "Prezzi",
     "prezzoEsempio": "esempio",

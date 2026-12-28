@@ -52,7 +52,7 @@
     "storiaDa": "Seit {anni}",
     "storiaTitolo": "Eine Familie, ein Gastraum, ein Ofen",
     "storiaTesto": "Das Gallo Verde ist ein Familienbetrieb. Seit {anni} deckt es in Gattico den Tisch, für die Menschen von hier und für alle, die am Lago Maggiore unterwegs sind.",
-    "storiaCorpo": "Ein Ort für eine Pizza unter Freunden, ein Fischessen oder ein Sonntagsessen mit der Familie.",
+    "storiaCorpo": "Frische Pasta und Desserts sind hausgemacht. Die Pizzen aus dem Holzofen wurden von der Handelskammer Novara mit der „Pizza d’Argento“ (Silberne Pizza) ausgezeichnet.",
     "storiaNotaAnteprima": "Hier kommt die Geschichte, erzählt von der Familie: das Eröffnungsjahr, wer im Gastraum und in der Küche steht, Fotos aus dem Archiv.",
     "piatti": {
       "one": "{n} Gericht",
@@ -76,7 +76,7 @@
     "chiusuraPeriodo": "{nota}: vom {dal} bis {al}",
     "orariNotaAnteprima": "Öffnungszeiten von der bisherigen Website, noch zu bestätigen: Einige Portale nennen andere Zeiten.",
     "doveTitolo": "Anfahrt",
-    "doveZona": "{regione}, nahe dem {zona}.",
+    "doveZona": "{regione}, nahe dem {zona}. Eigener Parkplatz.",
     "paese": "Italien",
     "indicazioniStradali": "Route planen",
     "mappeApple": "In Apple Karten öffnen",
@@ -124,6 +124,7 @@
     "vuotoTesto": "Ein anderes Wort versuchen oder bei uns nachfragen: {telefono}.",
     "vuotoAzzera": "Ganze Speisekarte zeigen",
     "note": "Hinweise",
+    "surgelatoNota": "* Mit tiefgekühlten Zutaten zubereitet.",
     "allergeniTitolo": "Allergene",
     "prezziTitolo": "Preise",
     "prezzoEsempio": "Beispiel",
@@ -194,9 +195,9 @@
     ]
   },
   "sito": {
-    "descrizione": "Restaurant und Pizzeria in Gattico-Veruno, nahe dem Lago Maggiore. Mediterrane Küche, Fischspezialitäten und Pizza aus dem Holzofen. Seit über vierzig Jahren in Familienhand.",
+    "descrizione": "Restaurant und Pizzeria in Gattico-Veruno, nahe dem Lago Maggiore. Mediterrane Küche, Fischspezialitäten und Pizza aus dem Holzofen. Seit über fünfzig Jahren in Familienhand.",
     "storia": {
-      "anni": "über vierzig Jahren"
+      "anni": "über fünfzig Jahren"
     },
     "indirizzo": {
       "regione": "Piemont",
@@ -252,178 +253,107 @@
     "notaPrezzi": "Die aktuellen Preise gibt es im Restaurant und am Telefon.",
     "allergeni": "Einige Gerichte können Allergene enthalten (EU-Verordnung 1169/2011). Bei Allergien und Unverträglichkeiten bitte das Personal fragen: Wir nennen gern die Zutaten jedes Gerichts.",
     "sezioni": {
-      "cucina": {
-        "titolo": "Küche",
-        "sottotitolo": "Mediterrane Küche und Fischspezialitäten"
-      },
-      "pizzeria": {
-        "titolo": "Pizzeria",
-        "sottotitolo": "Pizza aus dem Holzofen"
-      }
+      "cucina": {"titolo": "Küche", "sottotitolo": "Mediterrane Küche und Fischspezialitäten"},
+      "pizzeria": {"titolo": "Pizzeria", "sottotitolo": "Pizza aus dem Holzofen", "nota": "Klassischer Teig oder Vollkornteig. Der Fisch auf den Pizzen kann tiefgekühlt sein."}
     },
     "categorie": {
-      "antipasti": {
-        "titolo": "Vorspeisen"
-      },
-      "primi": {
-        "titolo": "Erste Gänge"
-      },
-      "secondi-pesce": {
-        "titolo": "Hauptgerichte mit Fisch"
-      },
-      "secondi-carne": {
-        "titolo": "Hauptgerichte mit Fleisch"
-      },
-      "dolci": {
-        "titolo": "Desserts"
-      },
-      "pizze-rosse": {
-        "titolo": "Klassiker"
-      },
-      "pizze-bianche": {
-        "titolo": "Weiße Pizzen"
-      },
-      "pizze-mare": {
-        "titolo": "Meeresfrüchte"
-      }
+      "antipasti": { "titolo": "Vorspeisen" },
+      "primi": { "titolo": "Erste Gänge" },
+      "secondi-pesce": { "titolo": "Hauptgerichte mit Fisch" },
+      "secondi-carne": { "titolo": "Hauptgerichte mit Fleisch" },
+      "dolci": { "titolo": "Desserts" },
+      "pizze-rosse": { "titolo": "Klassiker" },
+      "pizze-bianche": { "titolo": "Weiße Pizzen" },
+      "contorni": { "titolo": "Beilagen" },
+      "calzoni": { "titolo": "Calzoni" },
+      "pizze-novita": { "titolo": "Neu" }
     },
     "piatti": {
-      "Insalata di mare": {
-        "nome": "Meeresfrüchtesalat",
-        "descrizione": "Oktopus, Tintenfisch, Garnelen und Miesmuscheln, Sellerie, Zitrone und natives Olivenöl extra"
-      },
-      "Cozze alla marinara": {
-        "nome": "Miesmuscheln nach Seemannsart",
-        "descrizione": "Miesmuscheln, Knoblauch, Petersilie, Weißwein und geröstetes Brot"
-      },
-      "Vitello tonnato": {
-        "nome": "Kalbfleisch mit Thunfischsauce",
-        "descrizione": "Kalbfleisch aus der Keule, Thunfischsauce und Kapern"
-      },
-      "Bruschette al pomodoro": {
-        "nome": "Geröstetes Brot mit Tomaten",
-        "descrizione": "Bauernbrot, Tomaten, Basilikum, Knoblauch und natives Olivenöl extra"
-      },
-      "Spaghetti ai frutti di mare": {
-        "nome": "Spaghetti mit Meeresfrüchten",
-        "descrizione": "Venusmuscheln, Miesmuscheln, Garnelen und Tintenfisch, Kirschtomaten und Petersilie"
-      },
-      "Paccheri al pesce": {
-        "nome": "Große Röhrennudeln mit Fisch",
-        "descrizione": "Paccheri mit Fischsauce und Kirschtomaten"
-      },
-      "Risotto ai funghi porcini": {
-        "nome": "Steinpilzrisotto",
-        "descrizione": "Carnaroli-Reis, Steinpilze, Butter und Parmigiano"
-      },
-      "Tagliatelle al ragù": {
-        "nome": "Bandnudeln mit Fleischsauce",
-        "descrizione": "Eiernudeln und Fleischragù"
-      },
-      "Penne all’arrabbiata": {
-        "nome": "Scharfe Penne mit Tomaten",
-        "descrizione": "Tomaten, Knoblauch und Chili"
-      },
-      "Frittura di calamari e gamberi": {
-        "nome": "Frittierte Tintenfische und Garnelen",
-        "descrizione": "Mit Zitrone und Salat"
-      },
-      "Branzino al forno": {
-        "nome": "Wolfsbarsch aus dem Ofen",
-        "descrizione": "Mit Kartoffeln, Oliven und Kirschtomaten"
-      },
-      "Grigliata di pesce": {
-        "nome": "Gegrillter Fischteller",
-        "descrizione": "Fisch und Krustentiere vom Grill, je nach Marktangebot"
-      },
-      "Scaloppine ai funghi": {
-        "nome": "Kalbsschnitzel mit Pilzen",
-        "descrizione": "Dünne Kalbsschnitzel, Pilze und eine Weißweinsauce"
-      },
-      "Tagliata di manzo": {
-        "nome": "Aufgeschnittenes Rindersteak",
-        "descrizione": "Mit Rucola und gehobeltem Grana"
-      },
-      "Cotoletta alla milanese": {
-        "nome": "Paniertes Kotelett nach Mailänder Art",
-        "descrizione": "Mit Ofenkartoffeln"
-      },
-      "Tiramisù": {
-        "nome": "",
-        "descrizione": "Löffelbiskuits, Kaffee, Mascarpone und Kakao"
-      },
-      "Panna cotta": {
-        "nome": "",
-        "descrizione": "Mit Karamell oder Waldbeeren"
-      },
-      "Sorbetto al limone": {
-        "nome": "Zitronensorbet",
-        "descrizione": ""
-      },
-      "Marinara": {
-        "nome": "",
-        "descrizione": "Tomaten, Knoblauch, Oregano, natives Olivenöl extra"
-      },
-      "Margherita": {
-        "nome": "",
-        "descrizione": "Tomaten, Mozzarella, Basilikum"
-      },
-      "Napoli": {
-        "nome": "Mit Sardellen",
-        "descrizione": "Tomaten, Mozzarella, Sardellen, Oregano"
-      },
-      "Prosciutto": {
-        "nome": "Mit Kochschinken",
-        "descrizione": "Tomaten, Mozzarella, Kochschinken"
-      },
-      "Funghi": {
-        "nome": "Mit Pilzen",
-        "descrizione": "Tomaten, Mozzarella, Pilze"
-      },
-      "Prosciutto e funghi": {
-        "nome": "Mit Schinken und Pilzen",
-        "descrizione": "Tomaten, Mozzarella, Kochschinken, Pilze"
-      },
-      "Capricciosa": {
-        "nome": "",
-        "descrizione": "Tomaten, Mozzarella, Kochschinken, Pilze, Artischocken, Oliven"
-      },
-      "Quattro stagioni": {
-        "nome": "Vier Jahreszeiten",
-        "descrizione": "Tomaten, Mozzarella, Kochschinken, Pilze, Artischocken, Oliven, auf vier Viertel verteilt"
-      },
-      "Diavola": {
-        "nome": "",
-        "descrizione": "Tomaten, Mozzarella, scharfe Salami"
-      },
-      "Tonno e cipolla": {
-        "nome": "Thunfisch und Zwiebeln",
-        "descrizione": "Tomaten, Mozzarella, Thunfisch, Zwiebeln"
-      },
-      "Vegetariana": {
-        "nome": "Vegetarisch",
-        "descrizione": "Tomaten, Mozzarella, gegrilltes Gemüse"
-      },
-      "Focaccia": {
-        "nome": "",
-        "descrizione": "Natives Olivenöl extra, Salz, Rosmarin"
-      },
-      "Quattro formaggi": {
-        "nome": "Vier Käsesorten",
-        "descrizione": "Mozzarella, Gorgonzola, Fontina, Grana"
-      },
-      "Bianca con crudo e rucola": {
-        "nome": "Ohne Tomaten, mit Rohschinken und Rucola",
-        "descrizione": "Mozzarella, Rohschinken, Rucola, gehobelter Grana"
-      },
-      "Frutti di mare": {
-        "nome": "Meeresfrüchte",
-        "descrizione": "Tomaten, Meeresfrüchte, Knoblauch, Petersilie"
-      },
-      "Gamberi e zucchine": {
-        "nome": "Garnelen und Zucchini",
-        "descrizione": "Mozzarella, Garnelen, Zucchini"
-      }
+      "Insalata di mare con verdure croccanti": { "nome": "Meeresfrüchtesalat mit knackigem Gemüse", "descrizione": "" },
+      "Carpaccio di tonno con salsa yogurt": { "nome": "Thunfischcarpaccio mit Joghurtsauce", "descrizione": "" },
+      "Cocktail di gamberi in salsa rosa su letto di rucola": { "nome": "Garnelencocktail in Cocktailsauce auf Rucola", "descrizione": "" },
+      "Polpo con patate": { "nome": "Oktopus mit Kartoffeln", "descrizione": "" },
+      "Moscardini in guazzetto con crostini di pane": { "nome": "Moschuskraken im Sud mit geröstetem Brot", "descrizione": "" },
+      "Tartare di manzo con julienne di verdure": { "nome": "Rindertatar mit Gemüsejulienne", "descrizione": "" },
+      "Tomino al miele con speck croccante e granella di pistacchi": { "nome": "Tomino-Käse mit Honig, knusprigem Speck und gehackten Pistazien", "descrizione": "" },
+      "Bresaola con arance, finocchi e pinoli": { "nome": "Bresaola mit Orangen, Fenchel und Pinienkernen", "descrizione": "" },
+      "Affettato misto e formaggi con noci e confettura": { "nome": "Gemischter Aufschnitt und Käse mit Walnüssen und Konfitüre", "descrizione": "" },
+      "Spaghetti allo scoglio": { "nome": "Spaghetti mit Meeresfrüchten", "descrizione": "" },
+      "Spaghetti alle vongole": { "nome": "Spaghetti mit Venusmuscheln", "descrizione": "" },
+      "Scialatielli con sarde, pinoli e pane tostato": { "nome": "Scialatielli mit Sardinen, Pinienkernen und geröstetem Brot", "descrizione": "" },
+      "Pappardelle con carbonara di gamberi": { "nome": "Pappardelle mit Garnelen-Carbonara", "descrizione": "" },
+      "Ravioli di cernia e pomodorino Pachino": { "nome": "Ravioli mit Zackenbarsch und Pachino-Kirschtomaten", "descrizione": "" },
+      "Calamarata con pesto di pistacchi, pinoli e pomodorini Pachino": { "nome": "Calamarata-Nudeln mit Pistazienpesto, Pinienkernen und Pachino-Kirschtomaten", "descrizione": "" },
+      "Tagliatelle con carciofi e pancetta croccante": { "nome": "Tagliatelle mit Artischocken und knusprigem Bauchspeck", "descrizione": "" },
+      "Pappardelle con zucchine, zafferano e pistacchi": { "nome": "Pappardelle mit Zucchini, Safran und Pistazien", "descrizione": "" },
+      "Gnocchi viola con crema di zola, noci e radicchio": { "nome": "Violette Gnocchi mit Gorgonzolacreme, Walnüssen und Radicchio", "descrizione": "" },
+      "Ravioli di magro con melanzane fritte e pecorino": { "nome": "Fleischlose Ravioli mit frittierten Auberginen und Pecorino", "descrizione": "" },
+      "Sughi a piacere": { "nome": "Nudeln mit Sauce nach Wahl", "descrizione": "Pesto, Fleischragù, Tomate oder scharfe Arrabbiata" },
+      "Grigliata di pesce": { "nome": "Gemischter Grillfisch", "descrizione": "" },
+      "Fritto misto imperiale": { "nome": "Frittierte Fische und Meeresfrüchte „Imperiale“", "descrizione": "" },
+      "Calamari fritti": { "nome": "Frittierter Tintenfisch", "descrizione": "" },
+      "Orata spaccata alle erbe aromatiche": { "nome": "Aufgeklappte Dorade mit Kräutern", "descrizione": "400 g" },
+      "Filetto di salmone in crosta di pistacchi con patate e timo": { "nome": "Lachsfilet in Pistazienkruste mit Kartoffeln und Thymian", "descrizione": "" },
+      "Filetto di branzino con cipolle caramellate": { "nome": "Wolfsbarschfilet mit karamellisierten Zwiebeln", "descrizione": "" },
+      "Tagliata di manzo con rucola e grana": { "nome": "Aufgeschnittenes Rindersteak mit Rucola und Grana", "descrizione": "" },
+      "Tagliata di manzo con zola e noci": { "nome": "Aufgeschnittenes Rindersteak mit Gorgonzola und Walnüssen", "descrizione": "" },
+      "Tagliata di manzo ai porcini": { "nome": "Aufgeschnittenes Rindersteak mit Steinpilzen", "descrizione": "" },
+      "Scaloppine alla valdostana": { "nome": "Schnitzelchen nach Aostataler Art", "descrizione": "" },
+      "Scaloppine": { "nome": "Schnitzelchen in Sauce", "descrizione": "Mit Wein-, Pilz- oder Zitronensauce" },
+      "Insalata mista": { "nome": "Gemischter Salat", "descrizione": "" },
+      "Patatine fritte": { "nome": "Pommes frites", "descrizione": "" },
+      "Patate saltate alle erbe aromatiche": { "nome": "Bratkartoffeln mit Kräutern", "descrizione": "" },
+      "Verdure pastellate": { "nome": "Gemüse im Backteig", "descrizione": "" },
+      "Verdure alla griglia": { "nome": "Gegrilltes Gemüse", "descrizione": "" },
+      "Spinaci": { "nome": "Spinat", "descrizione": "Mit Butter oder Zitrone" },
+      "Dolci al carrello": { "nome": "Desserts vom Wagen", "descrizione": "Hausgemacht" },
+      "Affogati": { "nome": "Affogato (übergossenes Eis)", "descrizione": "Mit Kaffee, Schokolade oder Likör" },
+      "Fragole con gelato": { "nome": "Erdbeeren mit Eis", "descrizione": "" },
+      "Fragole": { "nome": "Erdbeeren", "descrizione": "" },
+      "Carpaccio d’ananas con cannella": { "nome": "Ananascarpaccio mit Zimt", "descrizione": "" },
+      "Margherita": { "nome": "", "descrizione": "Tomaten, Mozzarella, Oregano" },
+      "Marinara": { "nome": "", "descrizione": "Tomaten, Knoblauch, Oregano" },
+      "Napoli": { "nome": "", "descrizione": "Tomaten, Mozzarella, Sardellen, Oregano" },
+      "Romana": { "nome": "", "descrizione": "Tomaten, Mozzarella, Kapern, Sardellen, Oregano" },
+      "Pugliese": { "nome": "", "descrizione": "Tomaten, Mozzarella, Zwiebeln, Oregano" },
+      "Funghi": { "nome": "", "descrizione": "Tomaten, Mozzarella, Pilze, Oregano" },
+      "Carciofi": { "nome": "", "descrizione": "Tomaten, Mozzarella, Artischocken, Oregano" },
+      "Capricciosa": { "nome": "", "descrizione": "Tomaten, Mozzarella, Pilze, Artischocken, Schinken, Oregano" },
+      "Quattro stagioni": { "nome": "", "descrizione": "Tomaten, Mozzarella, Pilze, Artischocken, Schinken, Sardellen, Oliven, Oregano" },
+      "Gallo Verde": { "nome": "", "descrizione": "Tomaten, Mozzarella, Bohnen, Schinken, Sardellen, Oliven, Oregano" },
+      "Siciliana": { "nome": "", "descrizione": "Tomaten, Mozzarella, Salami, Oliven, Oregano" },
+      "Diavola": { "nome": "", "descrizione": "Tomaten, Mozzarella, scharfe Salami, Oregano" },
+      "Diavolina": { "nome": "", "descrizione": "Tomaten, Mozzarella, Zwiebeln, Kapern, Oliven, Peperoncino, Sardellen, Oregano" },
+      "Salame dolce": { "nome": "", "descrizione": "Tomaten, Mozzarella, milde Salami, Oregano" },
+      "Crudo": { "nome": "", "descrizione": "Tomaten, Mozzarella, Rohschinken, Oregano" },
+      "Speck": { "nome": "", "descrizione": "Tomaten, Mozzarella, Speck, Oregano" },
+      "Speck e zola": { "nome": "", "descrizione": "Tomaten, Mozzarella, Speck, Gorgonzola, Oregano" },
+      "Valtellina": { "nome": "", "descrizione": "Tomaten, Mozzarella, Rucola, Grana, Bresaola (luftgetrocknetes Rindfleisch)" },
+      "Affumicata": { "nome": "", "descrizione": "Tomaten, Mozzarella, geräucherter Bauchspeck, Scamorza, Oregano" },
+      "Braccio di Ferro": { "nome": "", "descrizione": "Tomaten, Mozzarella, Spinat, Salsiccia (italienische Bratwurst), Oregano" },
+      "Americana": { "nome": "", "descrizione": "Tomaten, Mozzarella, Pommes frites, Oregano" },
+      "Quattro formaggi": { "nome": "", "descrizione": "Tomaten, Mozzarella, Gorgonzola, Fontina, Toma-Käse, Oregano" },
+      "Zola": { "nome": "", "descrizione": "Tomaten, Gorgonzola, Oregano" },
+      "Melanzane": { "nome": "", "descrizione": "Tomaten, Mozzarella, Auberginen, Oregano" },
+      "Verdure": { "nome": "", "descrizione": "Tomaten, Mozzarella, Artischocken, Paprika, Auberginen, Zucchini, Oregano" },
+      "Tonno e cipolle": { "nome": "", "descrizione": "Tomaten, Mozzarella, Zwiebeln, Thunfisch, Oregano" },
+      "Frutti di mare": { "nome": "", "descrizione": "Tomaten, Mozzarella, Garnelen, Tintenfisch, Miesmuscheln, Oregano" },
+      "Ai calamari": { "nome": "", "descrizione": "Tomaten, Mozzarella, frittierter Tintenfisch, Oregano" },
+      "Mare e monti": { "nome": "", "descrizione": "Tomaten, Mozzarella, Garnelen, Pilze, Oregano" },
+      "Stefi": { "nome": "", "descrizione": "Zucchini mit Knoblauch und Petersilie, Garnelen, Grana" },
+      "Focaccia al rosmarino": { "nome": "Focaccia mit Rosmarin", "descrizione": "" },
+      "Focaccia all’origano": { "nome": "Focaccia mit Oregano", "descrizione": "" },
+      "Zola e mele": { "nome": "", "descrizione": "Mozzarella, Gorgonzola, Äpfel" },
+      "Zola e pere": { "nome": "", "descrizione": "Mozzarella, Gorgonzola, Birnen" },
+      "Bufala": { "nome": "", "descrizione": "Büffelmozzarella, Kirschtomaten, Basilikum" },
+      "Giusy": { "nome": "", "descrizione": "Mozzarella, Pachino-Kirschtomaten, Basilikum" },
+      "Mario": { "nome": "", "descrizione": "Mozzarella, Rohschinken, Brie, Radicchio" },
+      "Riviera": { "nome": "", "descrizione": "Mozzarella, Pesto, Pachino-Kirschtomaten, Garnelen, Grana" },
+      "Calzone": { "nome": "", "descrizione": "Mozzarella, Kochschinken, Oregano" },
+      "Calzone farcito": { "nome": "", "descrizione": "Mozzarella, Kochschinken, Artischocken, Pilze, Oregano" },
+      "Maxi calzone": { "nome": "", "descrizione": "Mozzarella, scharfe Salami, Mais, Gorgonzola, gehobelter Grana, Oregano" },
+      "Burrata": { "nome": "", "descrizione": "Mozzarella, Tomaten, Burrata, Rohschinken, Kirschtomaten" },
+      "Salsiccia e friarielli": { "nome": "", "descrizione": "Mozzarella, Salsiccia (italienische Bratwurst), Friarielli (Stängelkohl)" }
     }
   }
 }

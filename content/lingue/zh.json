@@ -52,7 +52,7 @@
     "storiaDa": "已有{anni}",
     "storiaTitolo": "一个家庭，一间餐厅，一座窑炉",
     "storiaTesto": "Gallo Verde是一家家庭经营的餐厅。{anni}来，我们一直在Gattico为本地居民和途经马焦雷湖的客人摆好餐桌。",
-    "storiaCorpo": "这里适合和朋友来吃披萨，享用一顿海鲜晚餐，或是全家共度周日午餐。",
+    "storiaCorpo": "新鲜意面和甜点均为自制。我们的柴火窑烤披萨曾获诺瓦拉商会颁发的“银披萨奖”（Pizza d’Argento）。",
     "storiaNotaAnteprima": "这里将放上由家人讲述的故事：开业年份、餐厅和厨房里的人，以及老照片。",
     "piatti": {
       "one": "{n} 道菜",
@@ -76,7 +76,7 @@
     "chiusuraPeriodo": "{nota}：{dal}至{al}",
     "orariNotaAnteprima": "营业时间取自现有网站，有待确认：部分网站上的时间与此不同。",
     "doveTitolo": "位置",
-    "doveZona": "{regione}大区，靠近{zona}。",
+    "doveZona": "{regione}大区，靠近{zona}。设有私人停车场。",
     "paese": "意大利",
     "indicazioniStradali": "路线导航",
     "mappeApple": "在Apple地图中打开",
@@ -124,6 +124,7 @@
     "vuotoTesto": "请换个词试试，或直接问我们：{telefono}。",
     "vuotoAzzera": "显示全部菜单",
     "note": "说明",
+    "surgelatoNota": "* 使用冷冻食材制作。",
     "allergeniTitolo": "过敏原",
     "prezziTitolo": "价格",
     "prezzoEsempio": "示例",
@@ -194,9 +195,9 @@
     ]
   },
   "sito": {
-    "descrizione": "Gallo Verde（绿公鸡）餐厅和披萨店位于Gattico-Veruno，靠近马焦雷湖。提供地中海美食、海鲜特色菜和柴火窑烤披萨。家族经营已有四十多年。",
+    "descrizione": "Gallo Verde（绿公鸡）餐厅和披萨店位于Gattico-Veruno，靠近马焦雷湖。提供地中海美食、海鲜特色菜和柴火窑烤披萨。家族经营已有五十多年。",
     "storia": {
-      "anni": "四十多年"
+      "anni": "五十多年"
     },
     "indirizzo": {
       "regione": "皮埃蒙特",
@@ -252,178 +253,107 @@
     "notaPrezzi": "最新价格请在店内查看或致电询问。",
     "allergeni": "部分菜品可能含有过敏原（欧盟第1169/2011号法规）。如有过敏或食物不耐受，请告知服务人员，我们会为您说明每道菜的食材。",
     "sezioni": {
-      "cucina": {
-        "titolo": "厨房",
-        "sottotitolo": "地中海美食和海鲜特色菜"
-      },
-      "pizzeria": {
-        "titolo": "披萨",
-        "sottotitolo": "柴火窑烤披萨"
-      }
+      "cucina": {"titolo": "厨房", "sottotitolo": "地中海美食和海鲜特色菜"},
+      "pizzeria": {"titolo": "披萨", "sottotitolo": "柴火窑烤披萨", "nota": "可选传统面团或全麦面团。披萨上的海鲜可能为冷冻品。"}
     },
     "categorie": {
-      "antipasti": {
-        "titolo": "开胃菜"
-      },
-      "primi": {
-        "titolo": "第一道菜"
-      },
-      "secondi-pesce": {
-        "titolo": "海鲜主菜"
-      },
-      "secondi-carne": {
-        "titolo": "肉类主菜"
-      },
-      "dolci": {
-        "titolo": "甜点"
-      },
-      "pizze-rosse": {
-        "titolo": "经典披萨"
-      },
-      "pizze-bianche": {
-        "titolo": "白披萨（无番茄酱）"
-      },
-      "pizze-mare": {
-        "titolo": "海鲜披萨"
-      }
+      "antipasti": { "titolo": "开胃菜" },
+      "primi": { "titolo": "第一道菜" },
+      "secondi-pesce": { "titolo": "海鲜主菜" },
+      "secondi-carne": { "titolo": "肉类主菜" },
+      "dolci": { "titolo": "甜点" },
+      "pizze-rosse": { "titolo": "经典披萨" },
+      "pizze-bianche": { "titolo": "白披萨（无番茄酱）" },
+      "contorni": { "titolo": "配菜" },
+      "calzoni": { "titolo": "卡尔佐内披萨饺" },
+      "pizze-novita": { "titolo": "新品" }
     },
     "piatti": {
-      "Insalata di mare": {
-        "nome": "海鲜沙拉",
-        "descrizione": "章鱼、鱿鱼、虾和青口贝，配芹菜、柠檬和特级初榨橄榄油"
-      },
-      "Cozze alla marinara": {
-        "nome": "水手式青口贝",
-        "descrizione": "青口贝、大蒜、欧芹、白葡萄酒，配烤面包"
-      },
-      "Vitello tonnato": {
-        "nome": "金枪鱼酱小牛肉",
-        "descrizione": "小牛腿肉、金枪鱼酱和刺山柑"
-      },
-      "Bruschette al pomodoro": {
-        "nome": "番茄烤面包片",
-        "descrizione": "乡村面包、番茄、罗勒、大蒜和特级初榨橄榄油"
-      },
-      "Spaghetti ai frutti di mare": {
-        "nome": "海鲜意大利面",
-        "descrizione": "蛤蜊、青口贝、虾和鱿鱼，配小番茄和欧芹"
-      },
-      "Paccheri al pesce": {
-        "nome": "鱼肉酱大管面",
-        "descrizione": "大管面配鱼肉酱汁和小番茄"
-      },
-      "Risotto ai funghi porcini": {
-        "nome": "牛肝菌意式烩饭",
-        "descrizione": "卡纳罗利米、牛肝菌、黄油和帕玛森奶酪"
-      },
-      "Tagliatelle al ragù": {
-        "nome": "肉酱宽面",
-        "descrizione": "鸡蛋面配肉酱"
-      },
-      "Penne all’arrabbiata": {
-        "nome": "香辣番茄笔管面",
-        "descrizione": "番茄、大蒜和辣椒"
-      },
-      "Frittura di calamari e gamberi": {
-        "nome": "炸鱿鱼和虾",
-        "descrizione": "配柠檬和沙拉"
-      },
-      "Branzino al forno": {
-        "nome": "烤鲈鱼",
-        "descrizione": "配土豆、橄榄和小番茄"
-      },
-      "Grigliata di pesce": {
-        "nome": "烤海鲜拼盘",
-        "descrizione": "炭烤鱼类和甲壳类海鲜，视当日市场供应而定"
-      },
-      "Scaloppine ai funghi": {
-        "nome": "蘑菇小牛肉片",
-        "descrizione": "小牛肉片、蘑菇，以白葡萄酒调制酱汁"
-      },
-      "Tagliata di manzo": {
-        "nome": "切片牛排",
-        "descrizione": "配芝麻菜和格拉纳奶酪片"
-      },
-      "Cotoletta alla milanese": {
-        "nome": "米兰式炸小牛排",
-        "descrizione": "配烤土豆"
-      },
-      "Tiramisù": {
-        "nome": "提拉米苏",
-        "descrizione": "手指饼干、咖啡、马斯卡彭奶酪和可可"
-      },
-      "Panna cotta": {
-        "nome": "意式奶冻",
-        "descrizione": "配焦糖或森林莓果"
-      },
-      "Sorbetto al limone": {
-        "nome": "柠檬雪葩",
-        "descrizione": ""
-      },
-      "Marinara": {
-        "nome": "水手披萨",
-        "descrizione": "番茄、大蒜、牛至、特级初榨橄榄油"
-      },
-      "Margherita": {
-        "nome": "玛格丽特披萨",
-        "descrizione": "番茄、马苏里拉奶酪、罗勒"
-      },
-      "Napoli": {
-        "nome": "那不勒斯披萨",
-        "descrizione": "番茄、马苏里拉奶酪、凤尾鱼、牛至"
-      },
-      "Prosciutto": {
-        "nome": "火腿披萨",
-        "descrizione": "番茄、马苏里拉奶酪、熟火腿"
-      },
-      "Funghi": {
-        "nome": "蘑菇披萨",
-        "descrizione": "番茄、马苏里拉奶酪、蘑菇"
-      },
-      "Prosciutto e funghi": {
-        "nome": "火腿蘑菇披萨",
-        "descrizione": "番茄、马苏里拉奶酪、熟火腿、蘑菇"
-      },
-      "Capricciosa": {
-        "nome": "什锦披萨",
-        "descrizione": "番茄、马苏里拉奶酪、熟火腿、蘑菇、腌洋蓟、橄榄"
-      },
-      "Quattro stagioni": {
-        "nome": "四季披萨",
-        "descrizione": "番茄、马苏里拉奶酪、熟火腿、蘑菇、腌洋蓟、橄榄，分为四个区域摆放"
-      },
-      "Diavola": {
-        "nome": "辣味萨拉米披萨",
-        "descrizione": "番茄、马苏里拉奶酪、辣味萨拉米"
-      },
-      "Tonno e cipolla": {
-        "nome": "金枪鱼洋葱披萨",
-        "descrizione": "番茄、马苏里拉奶酪、金枪鱼、洋葱"
-      },
-      "Vegetariana": {
-        "nome": "素食披萨",
-        "descrizione": "番茄、马苏里拉奶酪、烤蔬菜"
-      },
-      "Focaccia": {
-        "nome": "佛卡夏",
-        "descrizione": "特级初榨橄榄油、盐、迷迭香"
-      },
-      "Quattro formaggi": {
-        "nome": "四种奶酪披萨",
-        "descrizione": "马苏里拉奶酪、戈贡佐拉奶酪、芳提娜奶酪、格拉纳奶酪"
-      },
-      "Bianca con crudo e rucola": {
-        "nome": "生火腿芝麻菜白披萨",
-        "descrizione": "马苏里拉奶酪、生火腿、芝麻菜、格拉纳奶酪片"
-      },
-      "Frutti di mare": {
-        "nome": "海鲜披萨",
-        "descrizione": "番茄、海鲜、大蒜、欧芹"
-      },
-      "Gamberi e zucchine": {
-        "nome": "鲜虾西葫芦披萨",
-        "descrizione": "马苏里拉奶酪、虾、西葫芦"
-      }
+      "Insalata di mare con verdure croccanti": { "nome": "海鲜沙拉配脆爽蔬菜", "descrizione": "" },
+      "Carpaccio di tonno con salsa yogurt": { "nome": "生金枪鱼薄片配酸奶酱", "descrizione": "" },
+      "Cocktail di gamberi in salsa rosa su letto di rucola": { "nome": "粉红酱鲜虾配芝麻菜", "descrizione": "" },
+      "Polpo con patate": { "nome": "章鱼配土豆", "descrizione": "" },
+      "Moscardini in guazzetto con crostini di pane": { "nome": "炖小章鱼配烤面包", "descrizione": "" },
+      "Tartare di manzo con julienne di verdure": { "nome": "鞑靼牛肉配蔬菜丝", "descrizione": "" },
+      "Tomino al miele con speck croccante e granella di pistacchi": { "nome": "蜂蜜托米诺奶酪配香脆烟熏火腿和开心果碎", "descrizione": "" },
+      "Bresaola con arance, finocchi e pinoli": { "nome": "风干牛肉配橙子、茴香和松子", "descrizione": "" },
+      "Affettato misto e formaggi con noci e confettura": { "nome": "冷切肉和奶酪拼盘配核桃与果酱", "descrizione": "" },
+      "Spaghetti allo scoglio": { "nome": "海鲜意大利面", "descrizione": "" },
+      "Spaghetti alle vongole": { "nome": "蛤蜊意大利面", "descrizione": "" },
+      "Scialatielli con sarde, pinoli e pane tostato": { "nome": "手工宽面配沙丁鱼、松子和烤面包屑", "descrizione": "" },
+      "Pappardelle con carbonara di gamberi": { "nome": "鲜虾卡博纳拉宽面", "descrizione": "" },
+      "Ravioli di cernia e pomodorino Pachino": { "nome": "石斑鱼意式饺子配帕基诺樱桃番茄", "descrizione": "" },
+      "Calamarata con pesto di pistacchi, pinoli e pomodorini Pachino": { "nome": "粗环面配开心果青酱、松子和帕基诺樱桃番茄", "descrizione": "" },
+      "Tagliatelle con carciofi e pancetta croccante": { "nome": "洋蓟香脆培根鸡蛋面", "descrizione": "" },
+      "Pappardelle con zucchine, zafferano e pistacchi": { "nome": "西葫芦藏红花开心果宽面", "descrizione": "" },
+      "Gnocchi viola con crema di zola, noci e radicchio": { "nome": "紫薯团子配蓝纹奶酪酱、核桃和红菊苣", "descrizione": "" },
+      "Ravioli di magro con melanzane fritte e pecorino": { "nome": "素馅意式饺子配炸茄子和羊奶酪", "descrizione": "" },
+      "Sughi a piacere": { "nome": "自选酱汁意大利面", "descrizione": "青酱、肉酱、番茄酱或香辣番茄酱" },
+      "Grigliata di pesce": { "nome": "什锦烤鱼", "descrizione": "" },
+      "Fritto misto imperiale": { "nome": "“帝王”什锦炸海鲜", "descrizione": "" },
+      "Calamari fritti": { "nome": "炸鱿鱼", "descrizione": "" },
+      "Orata spaccata alle erbe aromatiche": { "nome": "香草烤海鲷", "descrizione": "400克" },
+      "Filetto di salmone in crosta di pistacchi con patate e timo": { "nome": "开心果脆壳三文鱼排配土豆和百里香", "descrizione": "" },
+      "Filetto di branzino con cipolle caramellate": { "nome": "海鲈鱼排配焦糖洋葱", "descrizione": "" },
+      "Tagliata di manzo con rucola e grana": { "nome": "牛排切片配芝麻菜和格拉纳奶酪", "descrizione": "" },
+      "Tagliata di manzo con zola e noci": { "nome": "牛排切片配蓝纹奶酪和核桃", "descrizione": "" },
+      "Tagliata di manzo ai porcini": { "nome": "牛肝菌牛排切片", "descrizione": "" },
+      "Scaloppine alla valdostana": { "nome": "瓦莱达奥斯塔风味煎肉片", "descrizione": "" },
+      "Scaloppine": { "nome": "煎肉片", "descrizione": "白葡萄酒、蘑菇或柠檬酱汁" },
+      "Insalata mista": { "nome": "什锦沙拉", "descrizione": "" },
+      "Patatine fritte": { "nome": "炸薯条", "descrizione": "" },
+      "Patate saltate alle erbe aromatiche": { "nome": "香草煎土豆", "descrizione": "" },
+      "Verdure pastellate": { "nome": "面糊炸蔬菜", "descrizione": "" },
+      "Verdure alla griglia": { "nome": "烤蔬菜", "descrizione": "" },
+      "Spinaci": { "nome": "菠菜", "descrizione": "黄油或柠檬" },
+      "Dolci al carrello": { "nome": "甜点车精选", "descrizione": "自制" },
+      "Affogati": { "nome": "阿芙佳朵冰淇淋", "descrizione": "咖啡、巧克力或利口酒" },
+      "Fragole con gelato": { "nome": "草莓配冰淇淋", "descrizione": "" },
+      "Fragole": { "nome": "草莓", "descrizione": "" },
+      "Carpaccio d’ananas con cannella": { "nome": "肉桂菠萝薄片", "descrizione": "" },
+      "Margherita": { "nome": "", "descrizione": "番茄、马苏里拉奶酪、牛至" },
+      "Marinara": { "nome": "", "descrizione": "番茄、大蒜、牛至" },
+      "Napoli": { "nome": "", "descrizione": "番茄、马苏里拉奶酪、鳀鱼、牛至" },
+      "Romana": { "nome": "", "descrizione": "番茄、马苏里拉奶酪、刺山柑、鳀鱼、牛至" },
+      "Pugliese": { "nome": "", "descrizione": "番茄、马苏里拉奶酪、洋葱、牛至" },
+      "Funghi": { "nome": "", "descrizione": "番茄、马苏里拉奶酪、蘑菇、牛至" },
+      "Carciofi": { "nome": "", "descrizione": "番茄、马苏里拉奶酪、洋蓟、牛至" },
+      "Capricciosa": { "nome": "", "descrizione": "番茄、马苏里拉奶酪、蘑菇、洋蓟、火腿、牛至" },
+      "Quattro stagioni": { "nome": "", "descrizione": "番茄、马苏里拉奶酪、蘑菇、洋蓟、火腿、鳀鱼、橄榄、牛至" },
+      "Gallo Verde": { "nome": "", "descrizione": "番茄、马苏里拉奶酪、豆子、火腿、鳀鱼、橄榄、牛至" },
+      "Siciliana": { "nome": "", "descrizione": "番茄、马苏里拉奶酪、萨拉米香肠、橄榄、牛至" },
+      "Diavola": { "nome": "", "descrizione": "番茄、马苏里拉奶酪、辣味萨拉米香肠、牛至" },
+      "Diavolina": { "nome": "", "descrizione": "番茄、马苏里拉奶酪、洋葱、刺山柑、橄榄、辣椒、鳀鱼、牛至" },
+      "Salame dolce": { "nome": "", "descrizione": "番茄、马苏里拉奶酪、原味萨拉米香肠、牛至" },
+      "Crudo": { "nome": "", "descrizione": "番茄、马苏里拉奶酪、生火腿、牛至" },
+      "Speck": { "nome": "", "descrizione": "番茄、马苏里拉奶酪、烟熏火腿、牛至" },
+      "Speck e zola": { "nome": "", "descrizione": "番茄、马苏里拉奶酪、烟熏火腿、戈贡佐拉蓝纹奶酪、牛至" },
+      "Valtellina": { "nome": "", "descrizione": "番茄、马苏里拉奶酪、芝麻菜、格拉纳奶酪、风干牛肉" },
+      "Affumicata": { "nome": "", "descrizione": "番茄、马苏里拉奶酪、烟熏培根、斯卡莫扎奶酪、牛至" },
+      "Braccio di Ferro": { "nome": "", "descrizione": "番茄、马苏里拉奶酪、菠菜、意式香肠、牛至" },
+      "Americana": { "nome": "", "descrizione": "番茄、马苏里拉奶酪、炸薯条、牛至" },
+      "Quattro formaggi": { "nome": "", "descrizione": "番茄、马苏里拉奶酪、戈贡佐拉蓝纹奶酪、芳提娜奶酪、托马奶酪、牛至" },
+      "Zola": { "nome": "", "descrizione": "番茄、戈贡佐拉蓝纹奶酪、牛至" },
+      "Melanzane": { "nome": "", "descrizione": "番茄、马苏里拉奶酪、茄子、牛至" },
+      "Verdure": { "nome": "", "descrizione": "番茄、马苏里拉奶酪、洋蓟、甜椒、茄子、西葫芦、牛至" },
+      "Tonno e cipolle": { "nome": "", "descrizione": "番茄、马苏里拉奶酪、洋葱、金枪鱼、牛至" },
+      "Frutti di mare": { "nome": "", "descrizione": "番茄、马苏里拉奶酪、小虾、鱿鱼、青口贝、牛至" },
+      "Ai calamari": { "nome": "", "descrizione": "番茄、马苏里拉奶酪、炸鱿鱼、牛至" },
+      "Mare e monti": { "nome": "", "descrizione": "番茄、马苏里拉奶酪、虾、蘑菇、牛至" },
+      "Stefi": { "nome": "", "descrizione": "蒜香欧芹炒西葫芦、虾、格拉纳奶酪" },
+      "Focaccia al rosmarino": { "nome": "迷迭香佛卡夏", "descrizione": "" },
+      "Focaccia all’origano": { "nome": "牛至佛卡夏", "descrizione": "" },
+      "Zola e mele": { "nome": "", "descrizione": "马苏里拉奶酪、戈贡佐拉蓝纹奶酪、苹果" },
+      "Zola e pere": { "nome": "", "descrizione": "马苏里拉奶酪、戈贡佐拉蓝纹奶酪、梨" },
+      "Bufala": { "nome": "", "descrizione": "水牛马苏里拉奶酪、樱桃番茄、罗勒" },
+      "Giusy": { "nome": "", "descrizione": "马苏里拉奶酪、帕基诺樱桃番茄、罗勒" },
+      "Mario": { "nome": "", "descrizione": "马苏里拉奶酪、生火腿、布里奶酪、红菊苣" },
+      "Riviera": { "nome": "", "descrizione": "马苏里拉奶酪、罗勒青酱、帕基诺樱桃番茄、虾、格拉纳奶酪" },
+      "Calzone": { "nome": "", "descrizione": "马苏里拉奶酪、熟火腿、牛至" },
+      "Calzone farcito": { "nome": "", "descrizione": "马苏里拉奶酪、熟火腿、洋蓟、蘑菇、牛至" },
+      "Maxi calzone": { "nome": "", "descrizione": "马苏里拉奶酪、辣味萨拉米香肠、玉米、戈贡佐拉蓝纹奶酪、格拉纳奶酪片、牛至" },
+      "Burrata": { "nome": "", "descrizione": "马苏里拉奶酪、番茄、布拉塔奶酪、生火腿、樱桃番茄" },
+      "Salsiccia e friarielli": { "nome": "", "descrizione": "马苏里拉奶酪、意式香肠、意大利芥蓝" }
     }
   }
 }

@@ -10,11 +10,11 @@
   "autore": { "testo": "Created by", "nome": "gekam27", "url": "https://github.com/Gekam27" },
   "nome": "Gallo Verde",
   "nomeCompleto": "Ristorante Pizzeria Gallo Verde",
-  "descrizione": "Ristorante e pizzeria a Gattico-Veruno, vicino al Lago Maggiore. Cucina mediterranea, specialità di pesce e pizze cotte nel forno a legna. A conduzione familiare da oltre quarant’anni.",
+  "descrizione": "Ristorante e pizzeria a Gattico-Veruno, vicino al Lago Maggiore. Cucina mediterranea, specialità di pesce e pizze cotte nel forno a legna. A conduzione familiare da oltre cinquant’anni.",
   "storia": {
-    "anni": "oltre quarant’anni",
-    "annoApertura": null,
-    "_annoApertura": "Inserire l’anno di apertura (es. 1983): comparirà nella sezione Storia e nel piè di pagina."
+    "anni": "oltre cinquant’anni",
+    "annoApertura": 1975,
+    "_annoApertura": "Dal sito attuale: aperto il 25 giugno 1975. Compare nella sezione Storia e nel piè di pagina."
   },
 
   "indirizzo": {
@@ -40,18 +40,19 @@
   "prenotazioneOnline": null,
   "_prenotazioneOnline": "Facoltativo: { \"nome\": \"TheFork\", \"url\": \"https://...\" }",
   "social": {
-    "facebook": null,
+    "facebook": "https://www.facebook.com/ristorantegalloverde",
     "instagram": null
   },
   "ragioneSociale": null,
   "_ragioneSociale": "Il nome legale dell’attività, com’è sulla visura (es. \"Gallo Verde di … s.n.c.\"). Compare nel piè di pagina e nella pagina Privacy.",
-  "partitaIva": null,
+  "partitaIva": "02276630031",
 
   "confermato": {
     "_leggimi": "Metti true solo dopo che il proprietario ha confermato. Finché manca qualcosa, ’npm run pronto’ lo elenca e il sito non esce dall’anteprima.",
     "indirizzo": false,
     "contatti": false,
     "orari": false,
+    "menu": false,
     "testi": false,
     "traduzioni": false
   },

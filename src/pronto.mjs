@@ -28,6 +28,7 @@ export const controlla = (sito, menu, mancantiPerLingua = []) => {
   conferma('indirizzo', `Indirizzo da confermare: ${sito.indirizzo.via}, ${sito.indirizzo.cap} ${sito.indirizzo.comune}`);
   conferma('contatti', `Telefoni ed email da confermare: ${sito.telefoni.map((t) => t.numero).join(', ')}, ${sito.email}`);
   conferma('orari', 'Orari e giorno di chiusura da confermare');
+  conferma('menu', 'Piatti, prezzi, surgelati e segni (vegetariano, pesce, piccante) da confermare');
   conferma('testi', 'Testi (storia, descrizioni, privacy) da far leggere e approvare al proprietario');
   if (!sito.ragioneSociale) bloccanti.push('Ragione sociale mancante (sito.json → ragioneSociale)');
   if (!sito.partitaIva) bloccanti.push('Partita IVA mancante (sito.json → partitaIva)');
@@ -42,7 +43,7 @@ export const controlla = (sito, menu, mancantiPerLingua = []) => {
 
   const senzaFoto = FOTO_FAMIGLIA.filter((k) => !sito.foto[k]?.src);
   if (senzaFoto.length) consigli.push(`Foto di famiglia mancanti (non verranno mostrate): ${senzaFoto.join(', ')}`);
-  if (!sito.storia.annoApertura) consigli.push('Anno di apertura mancante: il sito dirà solo "da oltre quarant’anni"');
+  if (!sito.storia.annoApertura) consigli.push('Anno di apertura mancante: il sito dirà solo "da oltre cinquant’anni"');
   const piatti = menu.sezioni.flatMap((s) => s.categorie).flatMap((c) => c.piatti);
   const senzaPrezzo = piatti.filter((p) => p.prezzo == null).length;
   if (senzaPrezzo) consigli.push(`${senzaPrezzo} piatti su ${piatti.length} senza prezzo (non verrà mostrato)`);

@@ -52,7 +52,7 @@
     "storiaDa": "For {anni}",
     "storiaTitolo": "One family, one dining room, one oven",
     "storiaTesto": "Gallo Verde is a family-run restaurant. For {anni} it has been laying the table in Gattico, for the people who live here and for those passing through on their way around Lake Maggiore.",
-    "storiaCorpo": "A place to come for a pizza with friends, a fish dinner or a Sunday lunch with the family.",
+    "storiaCorpo": "Fresh pasta and desserts are homemade. Our pizzas, baked in a wood-fired oven, received the Pizza d’Argento (Silver Pizza) award from the Novara Chamber of Commerce.",
     "storiaNotaAnteprima": "This is where the family’s own story will go: the year we opened, who works in the dining room and in the kitchen, photos from the archive.",
     "piatti": {
       "one": "{n} dish",
@@ -76,7 +76,7 @@
     "chiusuraPeriodo": "{nota}: from {dal} to {al}",
     "orariNotaAnteprima": "Hours taken from the current website, still to be confirmed: some websites list different hours.",
     "doveTitolo": "Find us",
-    "doveZona": "{regione}, near {zona}.",
+    "doveZona": "{regione}, near {zona}. Private car park.",
     "paese": "Italy",
     "indicazioniStradali": "Get directions",
     "mappeApple": "Open in Apple Maps",
@@ -124,6 +124,7 @@
     "vuotoTesto": "Try another word, or just ask us: {telefono}.",
     "vuotoAzzera": "Show the whole menu",
     "note": "Notes",
+    "surgelatoNota": "* Prepared with frozen products.",
     "allergeniTitolo": "Allergens",
     "prezziTitolo": "Prices",
     "prezzoEsempio": "sample",
@@ -194,9 +195,9 @@
     ]
   },
   "sito": {
-    "descrizione": "Restaurant and pizzeria in Gattico-Veruno, near Lake Maggiore. Mediterranean cooking, fish specialities and pizzas baked in a wood-fired oven. Run by the same family for over forty years.",
+    "descrizione": "Restaurant and pizzeria in Gattico-Veruno, near Lake Maggiore. Mediterranean cooking, fish specialities and pizzas baked in a wood-fired oven. Run by the same family for over fifty years.",
     "storia": {
-      "anni": "over forty years"
+      "anni": "over fifty years"
     },
     "indirizzo": {
       "regione": "Piedmont",
@@ -252,178 +253,107 @@
     "notaPrezzi": "Up-to-date prices are available in the restaurant and by phone.",
     "allergeni": "Some dishes may contain allergens (EU Reg. 1169/2011). If you have allergies or intolerances, please ask our staff: we’ll tell you the ingredients of every dish.",
     "sezioni": {
-      "cucina": {
-        "titolo": "Kitchen",
-        "sottotitolo": "Mediterranean cooking and fish specialities"
-      },
-      "pizzeria": {
-        "titolo": "Pizzeria",
-        "sottotitolo": "Pizzas baked in a wood-fired oven"
-      }
+      "cucina": {"titolo": "Kitchen", "sottotitolo": "Mediterranean cooking and fish specialities"},
+      "pizzeria": {"titolo": "Pizzeria", "sottotitolo": "Pizzas baked in a wood-fired oven", "nota": "Classic or wholemeal dough. The fish on our pizzas may be frozen."}
     },
     "categorie": {
-      "antipasti": {
-        "titolo": "Starters"
-      },
-      "primi": {
-        "titolo": "First courses"
-      },
-      "secondi-pesce": {
-        "titolo": "Fish main courses"
-      },
-      "secondi-carne": {
-        "titolo": "Meat main courses"
-      },
-      "dolci": {
-        "titolo": "Desserts"
-      },
-      "pizze-rosse": {
-        "titolo": "Classic"
-      },
-      "pizze-bianche": {
-        "titolo": "White"
-      },
-      "pizze-mare": {
-        "titolo": "Seafood"
-      }
+      "antipasti": { "titolo": "Starters" },
+      "primi": { "titolo": "First courses" },
+      "secondi-pesce": { "titolo": "Fish main courses" },
+      "secondi-carne": { "titolo": "Meat main courses" },
+      "dolci": { "titolo": "Desserts" },
+      "pizze-rosse": { "titolo": "Classic" },
+      "pizze-bianche": { "titolo": "White" },
+      "contorni": { "titolo": "Side dishes" },
+      "calzoni": { "titolo": "Calzoni" },
+      "pizze-novita": { "titolo": "New" }
     },
     "piatti": {
-      "Insalata di mare": {
-        "nome": "Seafood salad",
-        "descrizione": "Octopus, squid, prawns and mussels, celery, lemon and extra virgin olive oil"
-      },
-      "Cozze alla marinara": {
-        "nome": "Mussels in white wine and garlic",
-        "descrizione": "Mussels, garlic, parsley, white wine and toasted bread"
-      },
-      "Vitello tonnato": {
-        "nome": "Cold veal with tuna sauce",
-        "descrizione": "Veal silverside, tuna sauce and capers"
-      },
-      "Bruschette al pomodoro": {
-        "nome": "Tomato bruschetta",
-        "descrizione": "Rustic bread, tomato, basil, garlic and extra virgin olive oil"
-      },
-      "Spaghetti ai frutti di mare": {
-        "nome": "Seafood spaghetti",
-        "descrizione": "Clams, mussels, prawns and squid, cherry tomatoes and parsley"
-      },
-      "Paccheri al pesce": {
-        "nome": "Paccheri with fish",
-        "descrizione": "Paccheri pasta with a fish sauce and cherry tomatoes"
-      },
-      "Risotto ai funghi porcini": {
-        "nome": "Porcini mushroom risotto",
-        "descrizione": "Carnaroli rice, porcini mushrooms, butter and Parmigiano"
-      },
-      "Tagliatelle al ragù": {
-        "nome": "Tagliatelle with meat ragù",
-        "descrizione": "Egg pasta and meat ragù"
-      },
-      "Penne all’arrabbiata": {
-        "nome": "Penne in spicy tomato sauce",
-        "descrizione": "Tomato, garlic and chilli"
-      },
-      "Frittura di calamari e gamberi": {
-        "nome": "Fried squid and prawns",
-        "descrizione": "With lemon and salad"
-      },
-      "Branzino al forno": {
-        "nome": "Baked sea bass",
-        "descrizione": "With potatoes, olives and cherry tomatoes"
-      },
-      "Grigliata di pesce": {
-        "nome": "Mixed grilled fish",
-        "descrizione": "Grilled fish and shellfish, depending on the market"
-      },
-      "Scaloppine ai funghi": {
-        "nome": "Veal escalopes with mushrooms",
-        "descrizione": "Thin slices of veal, mushrooms and a white wine sauce"
-      },
-      "Tagliata di manzo": {
-        "nome": "Sliced beef steak",
-        "descrizione": "With rocket and Grana shavings"
-      },
-      "Cotoletta alla milanese": {
-        "nome": "Breaded veal cutlet, Milanese style",
-        "descrizione": "With roast potatoes"
-      },
-      "Tiramisù": {
-        "nome": "",
-        "descrizione": "Sponge fingers, coffee, mascarpone and cocoa"
-      },
-      "Panna cotta": {
-        "nome": "",
-        "descrizione": "With caramel or mixed berries"
-      },
-      "Sorbetto al limone": {
-        "nome": "Lemon sorbet",
-        "descrizione": ""
-      },
-      "Marinara": {
-        "nome": "",
-        "descrizione": "Tomato, garlic, oregano, extra virgin olive oil"
-      },
-      "Margherita": {
-        "nome": "",
-        "descrizione": "Tomato, mozzarella, basil"
-      },
-      "Napoli": {
-        "nome": "With anchovies",
-        "descrizione": "Tomato, mozzarella, anchovies, oregano"
-      },
-      "Prosciutto": {
-        "nome": "Ham",
-        "descrizione": "Tomato, mozzarella, cooked ham"
-      },
-      "Funghi": {
-        "nome": "Mushrooms",
-        "descrizione": "Tomato, mozzarella, mushrooms"
-      },
-      "Prosciutto e funghi": {
-        "nome": "Ham and mushrooms",
-        "descrizione": "Tomato, mozzarella, cooked ham, mushrooms"
-      },
-      "Capricciosa": {
-        "nome": "",
-        "descrizione": "Tomato, mozzarella, cooked ham, mushrooms, baby artichokes, olives"
-      },
-      "Quattro stagioni": {
-        "nome": "Four seasons",
-        "descrizione": "Tomato, mozzarella, cooked ham, mushrooms, baby artichokes, olives, in four sections"
-      },
-      "Diavola": {
-        "nome": "",
-        "descrizione": "Tomato, mozzarella, spicy salami"
-      },
-      "Tonno e cipolla": {
-        "nome": "Tuna and onion",
-        "descrizione": "Tomato, mozzarella, tuna, onion"
-      },
-      "Vegetariana": {
-        "nome": "Vegetarian",
-        "descrizione": "Tomato, mozzarella, grilled vegetables"
-      },
-      "Focaccia": {
-        "nome": "",
-        "descrizione": "Extra virgin olive oil, salt, rosemary"
-      },
-      "Quattro formaggi": {
-        "nome": "Four cheeses",
-        "descrizione": "Mozzarella, gorgonzola, fontina, Grana"
-      },
-      "Bianca con crudo e rucola": {
-        "nome": "White pizza with cured ham and rocket",
-        "descrizione": "Mozzarella, cured ham, rocket, Grana shavings"
-      },
-      "Frutti di mare": {
-        "nome": "Seafood",
-        "descrizione": "Tomato, seafood, garlic, parsley"
-      },
-      "Gamberi e zucchine": {
-        "nome": "Prawns and courgettes",
-        "descrizione": "Mozzarella, prawns, courgettes"
-      }
+      "Insalata di mare con verdure croccanti": { "nome": "Seafood salad with crunchy vegetables", "descrizione": "" },
+      "Carpaccio di tonno con salsa yogurt": { "nome": "Tuna carpaccio with yogurt sauce", "descrizione": "" },
+      "Cocktail di gamberi in salsa rosa su letto di rucola": { "nome": "Prawn cocktail in pink sauce on a bed of rocket", "descrizione": "" },
+      "Polpo con patate": { "nome": "Octopus with potatoes", "descrizione": "" },
+      "Moscardini in guazzetto con crostini di pane": { "nome": "Baby octopus stew with toasted bread", "descrizione": "" },
+      "Tartare di manzo con julienne di verdure": { "nome": "Beef tartare with julienned vegetables", "descrizione": "" },
+      "Tomino al miele con speck croccante e granella di pistacchi": { "nome": "Tomino cheese with honey, crispy speck and chopped pistachios", "descrizione": "" },
+      "Bresaola con arance, finocchi e pinoli": { "nome": "Cured beef with oranges, fennel and pine nuts", "descrizione": "" },
+      "Affettato misto e formaggi con noci e confettura": { "nome": "Mixed cured meats and cheeses with walnuts and jam", "descrizione": "" },
+      "Spaghetti allo scoglio": { "nome": "Spaghetti with seafood", "descrizione": "" },
+      "Spaghetti alle vongole": { "nome": "Spaghetti with clams", "descrizione": "" },
+      "Scialatielli con sarde, pinoli e pane tostato": { "nome": "Scialatielli pasta with sardines, pine nuts and toasted bread", "descrizione": "" },
+      "Pappardelle con carbonara di gamberi": { "nome": "Pappardelle with prawn carbonara", "descrizione": "" },
+      "Ravioli di cernia e pomodorino Pachino": { "nome": "Grouper ravioli with Pachino cherry tomatoes", "descrizione": "" },
+      "Calamarata con pesto di pistacchi, pinoli e pomodorini Pachino": { "nome": "Calamarata pasta with pistachio pesto, pine nuts and Pachino cherry tomatoes", "descrizione": "" },
+      "Tagliatelle con carciofi e pancetta croccante": { "nome": "Tagliatelle with artichokes and crispy bacon", "descrizione": "" },
+      "Pappardelle con zucchine, zafferano e pistacchi": { "nome": "Pappardelle with courgettes, saffron and pistachios", "descrizione": "" },
+      "Gnocchi viola con crema di zola, noci e radicchio": { "nome": "Purple gnocchi with gorgonzola cream, walnuts and radicchio", "descrizione": "" },
+      "Ravioli di magro con melanzane fritte e pecorino": { "nome": "Meat-free ravioli with fried aubergines and pecorino", "descrizione": "" },
+      "Sughi a piacere": { "nome": "Pasta with the sauce of your choice", "descrizione": "Pesto, meat ragù, tomato or spicy arrabbiata" },
+      "Grigliata di pesce": { "nome": "Mixed grilled fish", "descrizione": "" },
+      "Fritto misto imperiale": { "nome": "“Imperiale” mixed fried seafood", "descrizione": "" },
+      "Calamari fritti": { "nome": "Fried squid", "descrizione": "" },
+      "Orata spaccata alle erbe aromatiche": { "nome": "Butterflied sea bream with herbs", "descrizione": "400 g" },
+      "Filetto di salmone in crosta di pistacchi con patate e timo": { "nome": "Pistachio-crusted salmon fillet with potatoes and thyme", "descrizione": "" },
+      "Filetto di branzino con cipolle caramellate": { "nome": "Sea bass fillet with caramelised onions", "descrizione": "" },
+      "Tagliata di manzo con rucola e grana": { "nome": "Sliced beef steak with rocket and Grana cheese", "descrizione": "" },
+      "Tagliata di manzo con zola e noci": { "nome": "Sliced beef steak with gorgonzola and walnuts", "descrizione": "" },
+      "Tagliata di manzo ai porcini": { "nome": "Sliced beef steak with porcini mushrooms", "descrizione": "" },
+      "Scaloppine alla valdostana": { "nome": "Escalopes Aosta Valley style", "descrizione": "" },
+      "Scaloppine": { "nome": "Escalopes", "descrizione": "With wine, mushroom or lemon sauce" },
+      "Insalata mista": { "nome": "Mixed salad", "descrizione": "" },
+      "Patatine fritte": { "nome": "Chips", "descrizione": "" },
+      "Patate saltate alle erbe aromatiche": { "nome": "Sautéed potatoes with herbs", "descrizione": "" },
+      "Verdure pastellate": { "nome": "Vegetables fried in batter", "descrizione": "" },
+      "Verdure alla griglia": { "nome": "Grilled vegetables", "descrizione": "" },
+      "Spinaci": { "nome": "Spinach", "descrizione": "With butter or lemon" },
+      "Dolci al carrello": { "nome": "Desserts from the trolley", "descrizione": "Homemade" },
+      "Affogati": { "nome": "Affogato (ice cream “drowned” in a hot drink or liqueur)", "descrizione": "With coffee, chocolate or liqueur" },
+      "Fragole con gelato": { "nome": "Strawberries with ice cream", "descrizione": "" },
+      "Fragole": { "nome": "Strawberries", "descrizione": "" },
+      "Carpaccio d’ananas con cannella": { "nome": "Pineapple carpaccio with cinnamon", "descrizione": "" },
+      "Margherita": { "nome": "", "descrizione": "Tomato, mozzarella, oregano" },
+      "Marinara": { "nome": "", "descrizione": "Tomato, garlic, oregano" },
+      "Napoli": { "nome": "", "descrizione": "Tomato, mozzarella, anchovies, oregano" },
+      "Romana": { "nome": "", "descrizione": "Tomato, mozzarella, capers, anchovies, oregano" },
+      "Pugliese": { "nome": "", "descrizione": "Tomato, mozzarella, onions, oregano" },
+      "Funghi": { "nome": "", "descrizione": "Tomato, mozzarella, mushrooms, oregano" },
+      "Carciofi": { "nome": "", "descrizione": "Tomato, mozzarella, artichokes, oregano" },
+      "Capricciosa": { "nome": "", "descrizione": "Tomato, mozzarella, mushrooms, artichokes, ham, oregano" },
+      "Quattro stagioni": { "nome": "", "descrizione": "Tomato, mozzarella, mushrooms, artichokes, ham, anchovies, olives, oregano" },
+      "Gallo Verde": { "nome": "", "descrizione": "Tomato, mozzarella, beans, ham, anchovies, olives, oregano" },
+      "Siciliana": { "nome": "", "descrizione": "Tomato, mozzarella, salami, olives, oregano" },
+      "Diavola": { "nome": "", "descrizione": "Tomato, mozzarella, spicy salami, oregano" },
+      "Diavolina": { "nome": "", "descrizione": "Tomato, mozzarella, onions, capers, olives, chilli, anchovies, oregano" },
+      "Salame dolce": { "nome": "", "descrizione": "Tomato, mozzarella, mild salami, oregano" },
+      "Crudo": { "nome": "", "descrizione": "Tomato, mozzarella, cured ham, oregano" },
+      "Speck": { "nome": "", "descrizione": "Tomato, mozzarella, speck (smoked ham), oregano" },
+      "Speck e zola": { "nome": "", "descrizione": "Tomato, mozzarella, speck (smoked ham), gorgonzola, oregano" },
+      "Valtellina": { "nome": "", "descrizione": "Tomato, mozzarella, rocket, Grana cheese, bresaola (cured beef)" },
+      "Affumicata": { "nome": "", "descrizione": "Tomato, mozzarella, smoked bacon, scamorza cheese, oregano" },
+      "Braccio di Ferro": { "nome": "", "descrizione": "Tomato, mozzarella, spinach, sausage, oregano" },
+      "Americana": { "nome": "", "descrizione": "Tomato, mozzarella, chips, oregano" },
+      "Quattro formaggi": { "nome": "", "descrizione": "Tomato, mozzarella, gorgonzola, fontina, toma cheese, oregano" },
+      "Zola": { "nome": "", "descrizione": "Tomato, gorgonzola, oregano" },
+      "Melanzane": { "nome": "", "descrizione": "Tomato, mozzarella, aubergines, oregano" },
+      "Verdure": { "nome": "", "descrizione": "Tomato, mozzarella, artichokes, peppers, aubergines, courgettes, oregano" },
+      "Tonno e cipolle": { "nome": "", "descrizione": "Tomato, mozzarella, onions, tuna, oregano" },
+      "Frutti di mare": { "nome": "", "descrizione": "Tomato, mozzarella, shrimps, squid, mussels, oregano" },
+      "Ai calamari": { "nome": "", "descrizione": "Tomato, mozzarella, fried squid, oregano" },
+      "Mare e monti": { "nome": "", "descrizione": "Tomato, mozzarella, prawns, mushrooms, oregano" },
+      "Stefi": { "nome": "", "descrizione": "Courgettes sautéed with garlic and parsley, prawns, Grana cheese" },
+      "Focaccia al rosmarino": { "nome": "Focaccia with rosemary", "descrizione": "" },
+      "Focaccia all’origano": { "nome": "Focaccia with oregano", "descrizione": "" },
+      "Zola e mele": { "nome": "", "descrizione": "Mozzarella, gorgonzola, apples" },
+      "Zola e pere": { "nome": "", "descrizione": "Mozzarella, gorgonzola, pears" },
+      "Bufala": { "nome": "", "descrizione": "Buffalo mozzarella, cherry tomatoes, basil" },
+      "Giusy": { "nome": "", "descrizione": "Mozzarella, Pachino cherry tomatoes, basil" },
+      "Mario": { "nome": "", "descrizione": "Mozzarella, cured ham, brie, radicchio" },
+      "Riviera": { "nome": "", "descrizione": "Mozzarella, pesto, Pachino cherry tomatoes, prawns, Grana cheese" },
+      "Calzone": { "nome": "", "descrizione": "Mozzarella, cooked ham, oregano" },
+      "Calzone farcito": { "nome": "", "descrizione": "Mozzarella, cooked ham, artichokes, mushrooms, oregano" },
+      "Maxi calzone": { "nome": "", "descrizione": "Mozzarella, spicy salami, sweetcorn, gorgonzola, Grana shavings, oregano" },
+      "Burrata": { "nome": "", "descrizione": "Mozzarella, tomato, burrata, cured ham, cherry tomatoes" },
+      "Salsiccia e friarielli": { "nome": "", "descrizione": "Mozzarella, sausage, friarielli (broccoli greens)" }
     }
   }
 }

@@ -172,7 +172,7 @@ const piatto = (ctx, p, demo) => {
   const it = lingua.codice !== 'it' ? ' lang="it"' : '';
   return `<li class="piatto" data-cerca="${esc(testoRicerca)}" data-segni="${segni.join(' ')}">
     <div class="piatto__riga">
-      <h4 class="piatto__nome"${it}>${esc(p.nome)}</h4>
+      <h4 class="piatto__nome"${it}>${esc(p.nome)}${p.surgelato ? '*' : ''}</h4>
       ${valore != null ? `<span class="piatto__prezzo"><span class="visivamente-nascosto">${esc(t('prezzo'))} </span>${prezzo(valore, lingua.locale)}&nbsp;€${demo ? `<small>${esc(t('prezzoEsempio'))}</small>` : ''}</span>` : ''}
     </div>
     ${p.nomeTrad ? `<p class="piatto__trad">${esc(p.nomeTrad)}</p>` : ''}
@@ -238,6 +238,7 @@ ${testata(ctx, 'menu', 'menu')}
       <header class="menu-sezione__testa griglia">
         <h2 id="t-${s.id}" class="menu-sezione__titolo">${esc(s.titolo)}</h2>
         <p class="menu-sezione__sotto">${esc(s.sottotitolo)}</p>
+        ${s.nota ? `<p class="menu-sezione__nota">${esc(s.nota)}</p>` : ''}
       </header>
       ${s.categorie.map((c) => `
       <section class="categoria griglia" id="${c.id}" aria-labelledby="t-${c.id}" data-categoria="${c.id}">
@@ -262,6 +263,7 @@ ${testata(ctx, 'menu', 'menu')}
       <div>
         <h2 class="titolo-piccolo">${esc(t('allergeniTitolo'))}</h2>
         <p>${esc(menu.allergeni)}</p>
+        ${tutte.some((c) => c.piatti.some((p) => p.surgelato)) ? `<p>${esc(t('surgelatoNota'))}</p>` : ''}
       </div>
       <div>
         <h2 class="titolo-piccolo">${esc(t('prezziTitolo'))}</h2>

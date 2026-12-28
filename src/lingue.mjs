@@ -46,7 +46,7 @@ export const modello = (sito, menu, it) => ({
   menu: {
     notaPrezzi: menu.notaPrezzi,
     allergeni: menu.allergeni,
-    sezioni: Object.fromEntries(menu.sezioni.map((s) => [s.id, { titolo: s.titolo, sottotitolo: s.sottotitolo }])),
+    sezioni: Object.fromEntries(menu.sezioni.map((s) => [s.id, { titolo: s.titolo, sottotitolo: s.sottotitolo, ...(s.nota ? { nota: s.nota } : {}) }])),
     categorie: Object.fromEntries(menu.sezioni.flatMap((s) => s.categorie).map((c) => [c.id, { titolo: c.titolo }])),
     piatti: Object.fromEntries(menu.sezioni.flatMap((s) => s.categorie).flatMap((c) => c.piatti)
       .map((p) => [p.nome, { nome: p.nome, descrizione: p.descrizione }])),
@@ -149,6 +149,7 @@ export const traduciMenu = (menu, tr = {}) => ({
     ...s,
     titolo: tr.sezioni?.[s.id]?.titolo || s.titolo,
     sottotitolo: tr.sezioni?.[s.id]?.sottotitolo || s.sottotitolo,
+    nota: tr.sezioni?.[s.id]?.nota || s.nota,
     categorie: s.categorie.map((c) => ({
       ...c,
       titolo: tr.categorie?.[c.id]?.titolo || c.titolo,

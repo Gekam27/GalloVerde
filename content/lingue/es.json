@@ -52,7 +52,7 @@
     "storiaDa": "Desde hace {anni}",
     "storiaTitolo": "Una familia, un comedor, un horno",
     "storiaTesto": "Gallo Verde es un restaurante familiar. Desde hace {anni} pone la mesa en Gattico, para quienes viven aquí y para quienes pasan por el lago Mayor.",
-    "storiaCorpo": "Un sitio al que venir a por una pizza entre amigos, una cena de pescado o una comida de domingo en familia.",
+    "storiaCorpo": "La pasta fresca y los postres son caseros. Nuestras pizzas, cocidas en horno de leña, recibieron la «Pizza d’Argento» (Pizza de Plata) de la Cámara de Comercio de Novara.",
     "storiaNotaAnteprima": "Aquí irá la historia contada por la familia: el año de apertura, quién está en el comedor y en la cocina, las fotos de archivo.",
     "piatti": {
       "one": "{n} plato",
@@ -76,7 +76,7 @@
     "chiusuraPeriodo": "{nota}: del {dal} al {al}",
     "orariNotaAnteprima": "Horarios tomados de la web actual, por confirmar: algunos portales indican horarios distintos.",
     "doveTitolo": "Dónde estamos",
-    "doveZona": "{regione}, cerca del {zona}.",
+    "doveZona": "{regione}, cerca del {zona}. Aparcamiento privado.",
     "paese": "Italia",
     "indicazioniStradali": "Cómo llegar",
     "mappeApple": "Abrir en Mapas de Apple",
@@ -124,6 +124,7 @@
     "vuotoTesto": "Prueba con otra palabra o pregúntanos: {telefono}.",
     "vuotoAzzera": "Mostrar todo el menú",
     "note": "Notas",
+    "surgelatoNota": "* Elaborado con productos congelados.",
     "allergeniTitolo": "Alérgenos",
     "prezziTitolo": "Precios",
     "prezzoEsempio": "ejemplo",
@@ -194,9 +195,9 @@
     ]
   },
   "sito": {
-    "descrizione": "Restaurante y pizzería en Gattico-Veruno, cerca del lago Mayor. Cocina mediterránea, especialidades de pescado y pizzas cocidas en horno de leña. Negocio familiar desde hace más de cuarenta años.",
+    "descrizione": "Restaurante y pizzería en Gattico-Veruno, cerca del lago Mayor. Cocina mediterránea, especialidades de pescado y pizzas cocidas en horno de leña. Negocio familiar desde hace más de cincuenta años.",
     "storia": {
-      "anni": "más de cuarenta años"
+      "anni": "más de cincuenta años"
     },
     "indirizzo": {
       "regione": "Piamonte",
@@ -252,178 +253,107 @@
     "notaPrezzi": "Los precios actualizados están disponibles en el restaurante y por teléfono.",
     "allergeni": "Algunos platos pueden contener alérgenos (Reglamento UE 1169/2011). Si tienes alergias o intolerancias, pregunta al personal: te indicaremos los ingredientes de cada plato.",
     "sezioni": {
-      "cucina": {
-        "titolo": "Cocina",
-        "sottotitolo": "Cocina mediterránea y especialidades de pescado"
-      },
-      "pizzeria": {
-        "titolo": "Pizzería",
-        "sottotitolo": "Pizzas cocidas en horno de leña"
-      }
+      "cucina": {"titolo": "Cocina", "sottotitolo": "Cocina mediterránea y especialidades de pescado"},
+      "pizzeria": {"titolo": "Pizzería", "sottotitolo": "Pizzas cocidas en horno de leña", "nota": "Masa tradicional o integral. El pescado de las pizzas puede ser congelado."}
     },
     "categorie": {
-      "antipasti": {
-        "titolo": "Entrantes"
-      },
-      "primi": {
-        "titolo": "Primeros"
-      },
-      "secondi-pesce": {
-        "titolo": "Segundos de pescado"
-      },
-      "secondi-carne": {
-        "titolo": "Segundos de carne"
-      },
-      "dolci": {
-        "titolo": "Postres"
-      },
-      "pizze-rosse": {
-        "titolo": "Las clásicas"
-      },
-      "pizze-bianche": {
-        "titolo": "Las blancas"
-      },
-      "pizze-mare": {
-        "titolo": "Las de mar"
-      }
+      "antipasti": { "titolo": "Entrantes" },
+      "primi": { "titolo": "Primeros" },
+      "secondi-pesce": { "titolo": "Segundos de pescado" },
+      "secondi-carne": { "titolo": "Segundos de carne" },
+      "dolci": { "titolo": "Postres" },
+      "pizze-rosse": { "titolo": "Las clásicas" },
+      "pizze-bianche": { "titolo": "Las blancas" },
+      "contorni": { "titolo": "Guarniciones" },
+      "calzoni": { "titolo": "Los calzones" },
+      "pizze-novita": { "titolo": "Las novedades" }
     },
     "piatti": {
-      "Insalata di mare": {
-        "nome": "Ensalada de marisco",
-        "descrizione": "Pulpo, calamares, gambas y mejillones, apio, limón y aceite de oliva virgen extra"
-      },
-      "Cozze alla marinara": {
-        "nome": "Mejillones a la marinera",
-        "descrizione": "Mejillones, ajo, perejil, vino blanco y pan tostado"
-      },
-      "Vitello tonnato": {
-        "nome": "Ternera fría en salsa de atún",
-        "descrizione": "Redondo de ternera, salsa de atún y alcaparras"
-      },
-      "Bruschette al pomodoro": {
-        "nome": "Pan tostado con tomate",
-        "descrizione": "Pan casero, tomate, albahaca, ajo y aceite de oliva virgen extra"
-      },
-      "Spaghetti ai frutti di mare": {
-        "nome": "Espaguetis con marisco",
-        "descrizione": "Almejas, mejillones, gambas y calamares, tomates cherry y perejil"
-      },
-      "Paccheri al pesce": {
-        "nome": "Paccheri con pescado",
-        "descrizione": "Paccheri con salsa de pescado y tomates cherry"
-      },
-      "Risotto ai funghi porcini": {
-        "nome": "Risotto de boletus",
-        "descrizione": "Arroz Carnaroli, boletus, mantequilla y Parmigiano"
-      },
-      "Tagliatelle al ragù": {
-        "nome": "Tagliatelle con ragú de carne",
-        "descrizione": "Pasta al huevo y ragú de carne"
-      },
-      "Penne all’arrabbiata": {
-        "nome": "Penne con tomate picante",
-        "descrizione": "Tomate, ajo y guindilla"
-      },
-      "Frittura di calamari e gamberi": {
-        "nome": "Fritura de calamares y gambas",
-        "descrizione": "Con limón y ensalada"
-      },
-      "Branzino al forno": {
-        "nome": "Lubina al horno",
-        "descrizione": "Con patatas, aceitunas y tomates cherry"
-      },
-      "Grigliata di pesce": {
-        "nome": "Parrillada de pescado",
-        "descrizione": "Pescado y marisco a la parrilla, según el mercado"
-      },
-      "Scaloppine ai funghi": {
-        "nome": "Escalopines con setas",
-        "descrizione": "Filetes finos de ternera, setas y un fondo de vino blanco"
-      },
-      "Tagliata di manzo": {
-        "nome": "Filete de ternera en lonchas",
-        "descrizione": "Con rúcula y lascas de Grana"
-      },
-      "Cotoletta alla milanese": {
-        "nome": "Chuleta empanada a la milanesa",
-        "descrizione": "Con patatas al horno"
-      },
-      "Tiramisù": {
-        "nome": "",
-        "descrizione": "Bizcochos de soletilla, café, mascarpone y cacao"
-      },
-      "Panna cotta": {
-        "nome": "",
-        "descrizione": "Con caramelo o frutos del bosque"
-      },
-      "Sorbetto al limone": {
-        "nome": "Sorbete de limón",
-        "descrizione": ""
-      },
-      "Marinara": {
-        "nome": "",
-        "descrizione": "Tomate, ajo, orégano, aceite de oliva virgen extra"
-      },
-      "Margherita": {
-        "nome": "",
-        "descrizione": "Tomate, mozzarella, albahaca"
-      },
-      "Napoli": {
-        "nome": "Napolitana",
-        "descrizione": "Tomate, mozzarella, anchoas, orégano"
-      },
-      "Prosciutto": {
-        "nome": "Jamón cocido",
-        "descrizione": "Tomate, mozzarella, jamón cocido"
-      },
-      "Funghi": {
-        "nome": "Champiñones",
-        "descrizione": "Tomate, mozzarella, champiñones"
-      },
-      "Prosciutto e funghi": {
-        "nome": "Jamón y champiñones",
-        "descrizione": "Tomate, mozzarella, jamón cocido, champiñones"
-      },
-      "Capricciosa": {
-        "nome": "",
-        "descrizione": "Tomate, mozzarella, jamón cocido, champiñones, alcachofitas, aceitunas"
-      },
-      "Quattro stagioni": {
-        "nome": "Cuatro estaciones",
-        "descrizione": "Tomate, mozzarella, jamón cocido, champiñones, alcachofitas, aceitunas, en cuatro porciones"
-      },
-      "Diavola": {
-        "nome": "",
-        "descrizione": "Tomate, mozzarella, salami picante"
-      },
-      "Tonno e cipolla": {
-        "nome": "Atún y cebolla",
-        "descrizione": "Tomate, mozzarella, atún, cebolla"
-      },
-      "Vegetariana": {
-        "nome": "",
-        "descrizione": "Tomate, mozzarella, verduras a la parrilla"
-      },
-      "Focaccia": {
-        "nome": "",
-        "descrizione": "Aceite de oliva virgen extra, sal, romero"
-      },
-      "Quattro formaggi": {
-        "nome": "Cuatro quesos",
-        "descrizione": "Mozzarella, gorgonzola, fontina, Grana"
-      },
-      "Bianca con crudo e rucola": {
-        "nome": "Blanca con jamón curado y rúcula",
-        "descrizione": "Mozzarella, jamón curado, rúcula, lascas de Grana"
-      },
-      "Frutti di mare": {
-        "nome": "Marisco",
-        "descrizione": "Tomate, marisco, ajo, perejil"
-      },
-      "Gamberi e zucchine": {
-        "nome": "Gambas y calabacín",
-        "descrizione": "Mozzarella, gambas, calabacín"
-      }
+      "Insalata di mare con verdure croccanti": { "nome": "Ensalada de mar con verduras crujientes", "descrizione": "" },
+      "Carpaccio di tonno con salsa yogurt": { "nome": "Carpaccio de atún con salsa de yogur", "descrizione": "" },
+      "Cocktail di gamberi in salsa rosa su letto di rucola": { "nome": "Cóctel de gambas en salsa rosa sobre rúcula", "descrizione": "" },
+      "Polpo con patate": { "nome": "Pulpo con patatas", "descrizione": "" },
+      "Moscardini in guazzetto con crostini di pane": { "nome": "Pulpitos guisados con pan tostado", "descrizione": "" },
+      "Tartare di manzo con julienne di verdure": { "nome": "Tartar de ternera con juliana de verduras", "descrizione": "" },
+      "Tomino al miele con speck croccante e granella di pistacchi": { "nome": "Queso tomino con miel, speck crujiente y pistacho picado", "descrizione": "" },
+      "Bresaola con arance, finocchi e pinoli": { "nome": "Bresaola con naranja, hinojo y piñones", "descrizione": "" },
+      "Affettato misto e formaggi con noci e confettura": { "nome": "Embutidos y quesos con nueces y mermelada", "descrizione": "" },
+      "Spaghetti allo scoglio": { "nome": "Espaguetis con marisco", "descrizione": "" },
+      "Spaghetti alle vongole": { "nome": "Espaguetis con almejas", "descrizione": "" },
+      "Scialatielli con sarde, pinoli e pane tostato": { "nome": "Scialatielli con sardinas, piñones y pan tostado", "descrizione": "" },
+      "Pappardelle con carbonara di gamberi": { "nome": "Pappardelle con carbonara de gambas", "descrizione": "" },
+      "Ravioli di cernia e pomodorino Pachino": { "nome": "Raviolis de mero con tomates cherry de Pachino", "descrizione": "" },
+      "Calamarata con pesto di pistacchi, pinoli e pomodorini Pachino": { "nome": "Pasta calamarata con pesto de pistacho, piñones y tomates cherry de Pachino", "descrizione": "" },
+      "Tagliatelle con carciofi e pancetta croccante": { "nome": "Tagliatelle con alcachofas y panceta crujiente", "descrizione": "" },
+      "Pappardelle con zucchine, zafferano e pistacchi": { "nome": "Pappardelle con calabacín, azafrán y pistachos", "descrizione": "" },
+      "Gnocchi viola con crema di zola, noci e radicchio": { "nome": "Ñoquis violetas con crema de gorgonzola, nueces y achicoria roja", "descrizione": "" },
+      "Ravioli di magro con melanzane fritte e pecorino": { "nome": "Raviolis sin carne con berenjena frita y pecorino", "descrizione": "" },
+      "Sughi a piacere": { "nome": "Pasta con la salsa que prefieras", "descrizione": "Pesto, ragú de carne, tomate o arrabbiata (picante)" },
+      "Grigliata di pesce": { "nome": "Parrillada de pescado", "descrizione": "" },
+      "Fritto misto imperiale": { "nome": "Fritura mixta «Imperiale»", "descrizione": "" },
+      "Calamari fritti": { "nome": "Calamares fritos", "descrizione": "" },
+      "Orata spaccata alle erbe aromatiche": { "nome": "Dorada abierta a las hierbas aromáticas", "descrizione": "400 g" },
+      "Filetto di salmone in crosta di pistacchi con patate e timo": { "nome": "Lomo de salmón en costra de pistacho con patatas y tomillo", "descrizione": "" },
+      "Filetto di branzino con cipolle caramellate": { "nome": "Filete de lubina con cebolla caramelizada", "descrizione": "" },
+      "Tagliata di manzo con rucola e grana": { "nome": "Tagliata de ternera con rúcula y queso grana", "descrizione": "" },
+      "Tagliata di manzo con zola e noci": { "nome": "Tagliata de ternera con gorgonzola y nueces", "descrizione": "" },
+      "Tagliata di manzo ai porcini": { "nome": "Tagliata de ternera con boletus", "descrizione": "" },
+      "Scaloppine alla valdostana": { "nome": "Escalopines a la valdostana", "descrizione": "" },
+      "Scaloppine": { "nome": "Escalopines", "descrizione": "Al vino, con champiñones o al limón" },
+      "Insalata mista": { "nome": "Ensalada mixta", "descrizione": "" },
+      "Patatine fritte": { "nome": "Patatas fritas", "descrizione": "" },
+      "Patate saltate alle erbe aromatiche": { "nome": "Patatas salteadas a las hierbas", "descrizione": "" },
+      "Verdure pastellate": { "nome": "Verduras rebozadas", "descrizione": "" },
+      "Verdure alla griglia": { "nome": "Verduras a la parrilla", "descrizione": "" },
+      "Spinaci": { "nome": "Espinacas", "descrizione": "Con mantequilla o limón" },
+      "Dolci al carrello": { "nome": "Postres del carrito", "descrizione": "Caseros" },
+      "Affogati": { "nome": "Affogato (helado bañado)", "descrizione": "Con café, chocolate o licor" },
+      "Fragole con gelato": { "nome": "Fresas con helado", "descrizione": "" },
+      "Fragole": { "nome": "Fresas", "descrizione": "" },
+      "Carpaccio d’ananas con cannella": { "nome": "Carpaccio de piña con canela", "descrizione": "" },
+      "Margherita": { "nome": "", "descrizione": "Tomate, mozzarella, orégano" },
+      "Marinara": { "nome": "", "descrizione": "Tomate, ajo, orégano" },
+      "Napoli": { "nome": "", "descrizione": "Tomate, mozzarella, anchoas, orégano" },
+      "Romana": { "nome": "", "descrizione": "Tomate, mozzarella, alcaparras, anchoas, orégano" },
+      "Pugliese": { "nome": "", "descrizione": "Tomate, mozzarella, cebolla, orégano" },
+      "Funghi": { "nome": "", "descrizione": "Tomate, mozzarella, champiñones, orégano" },
+      "Carciofi": { "nome": "", "descrizione": "Tomate, mozzarella, alcachofas, orégano" },
+      "Capricciosa": { "nome": "", "descrizione": "Tomate, mozzarella, champiñones, alcachofas, jamón cocido, orégano" },
+      "Quattro stagioni": { "nome": "", "descrizione": "Tomate, mozzarella, champiñones, alcachofas, jamón cocido, anchoas, aceitunas, orégano" },
+      "Gallo Verde": { "nome": "", "descrizione": "Tomate, mozzarella, alubias, jamón cocido, anchoas, aceitunas, orégano" },
+      "Siciliana": { "nome": "", "descrizione": "Tomate, mozzarella, salami, aceitunas, orégano" },
+      "Diavola": { "nome": "", "descrizione": "Tomate, mozzarella, salami picante, orégano" },
+      "Diavolina": { "nome": "", "descrizione": "Tomate, mozzarella, cebolla, alcaparras, aceitunas, guindilla, anchoas, orégano" },
+      "Salame dolce": { "nome": "", "descrizione": "Tomate, mozzarella, salami suave, orégano" },
+      "Crudo": { "nome": "", "descrizione": "Tomate, mozzarella, jamón curado, orégano" },
+      "Speck": { "nome": "", "descrizione": "Tomate, mozzarella, speck (jamón ahumado), orégano" },
+      "Speck e zola": { "nome": "", "descrizione": "Tomate, mozzarella, speck (jamón ahumado), gorgonzola, orégano" },
+      "Valtellina": { "nome": "", "descrizione": "Tomate, mozzarella, rúcula, queso grana, bresaola (cecina de vacuno)" },
+      "Affumicata": { "nome": "", "descrizione": "Tomate, mozzarella, panceta ahumada, scamorza, orégano" },
+      "Braccio di Ferro": { "nome": "", "descrizione": "Tomate, mozzarella, espinacas, salchicha, orégano" },
+      "Americana": { "nome": "", "descrizione": "Tomate, mozzarella, patatas fritas, orégano" },
+      "Quattro formaggi": { "nome": "", "descrizione": "Tomate, mozzarella, gorgonzola, fontina, queso toma, orégano" },
+      "Zola": { "nome": "", "descrizione": "Tomate, gorgonzola, orégano" },
+      "Melanzane": { "nome": "", "descrizione": "Tomate, mozzarella, berenjenas, orégano" },
+      "Verdure": { "nome": "", "descrizione": "Tomate, mozzarella, alcachofas, pimientos, berenjenas, calabacín, orégano" },
+      "Tonno e cipolle": { "nome": "", "descrizione": "Tomate, mozzarella, cebolla, atún, orégano" },
+      "Frutti di mare": { "nome": "", "descrizione": "Tomate, mozzarella, gambitas, calamares, mejillones, orégano" },
+      "Ai calamari": { "nome": "", "descrizione": "Tomate, mozzarella, calamares fritos, orégano" },
+      "Mare e monti": { "nome": "", "descrizione": "Tomate, mozzarella, gambas, champiñones, orégano" },
+      "Stefi": { "nome": "", "descrizione": "Calabacín salteado con ajo y perejil, gambas, queso grana" },
+      "Focaccia al rosmarino": { "nome": "Focaccia con romero", "descrizione": "" },
+      "Focaccia all’origano": { "nome": "Focaccia con orégano", "descrizione": "" },
+      "Zola e mele": { "nome": "", "descrizione": "Mozzarella, gorgonzola, manzana" },
+      "Zola e pere": { "nome": "", "descrizione": "Mozzarella, gorgonzola, pera" },
+      "Bufala": { "nome": "", "descrizione": "Mozzarella de búfala, tomates cherry, albahaca" },
+      "Giusy": { "nome": "", "descrizione": "Mozzarella, tomates cherry de Pachino, albahaca" },
+      "Mario": { "nome": "", "descrizione": "Mozzarella, jamón curado, brie, achicoria roja" },
+      "Riviera": { "nome": "", "descrizione": "Mozzarella, pesto, tomates cherry de Pachino, gambas, queso grana" },
+      "Calzone": { "nome": "", "descrizione": "Mozzarella, jamón cocido, orégano" },
+      "Calzone farcito": { "nome": "", "descrizione": "Mozzarella, jamón cocido, alcachofas, champiñones, orégano" },
+      "Maxi calzone": { "nome": "", "descrizione": "Mozzarella, salami picante, maíz, gorgonzola, lascas de grana, orégano" },
+      "Burrata": { "nome": "", "descrizione": "Mozzarella, tomate, burrata, jamón curado, tomates cherry" },
+      "Salsiccia e friarielli": { "nome": "", "descrizione": "Mozzarella, salchicha, friarielli (grelos)" }
     }
   }
 }

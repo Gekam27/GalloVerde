@@ -90,7 +90,9 @@ ${tradotta ? lingue.filter((l) => l !== lingua).map((l) => `<meta property="og:l
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${sito.url.replace(/\/$/, '')}/assets/img/condivisione.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${radice}assets/img/favicon.png" type="image/png">
+<link rel="icon" href="${radice}assets/img/gallo-verde-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="${radice}assets/img/gallo-verde-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="${radice}assets/img/gallo-verde-192.png">
 <link rel="manifest" href="${radice}site.webmanifest">
 <link rel="preload" href="${radice}assets/fonts/sofia-sans-extra-condensed.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${radice}assets/fonts/sofia-sans.woff2" as="font" type="font/woff2" crossorigin>

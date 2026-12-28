@@ -73,7 +73,7 @@ await writeFile(join(out, 'sitemap.xml'),
 await writeFile(join(out, 'site.webmanifest'), JSON.stringify({
   name: sito.nomeCompleto, short_name: sito.nome, lang: lingue[0].hreflang, start_url: './', display: 'browser',
   background_color: '#0E5C36', theme_color: '#0E5C36',
-  icons: [{ src: 'assets/img/favicon.png', type: 'image/png', sizes: '192x192' }],
+  icons: [{ src: 'assets/img/gallo-verde-192.png', type: 'image/png', sizes: '192x192' }],
 }, null, 2));
 
 console.log(`Gallo Verde: ${generate} pagine in ${lingue.length} lingue (${lingue.map((l) => l.codice).join(', ')}) in dist/`);

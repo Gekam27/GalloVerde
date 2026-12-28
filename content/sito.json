@@ -31,8 +31,7 @@
   "_coordinate": "Facoltativo: { \"lat\": 45.7, \"lng\": 8.5 } per un link alle mappe più preciso. Se null si usa l’indirizzo.",
 
   "telefoni": [
-    { "etichetta": "Ristorante", "numero": "0322 838174", "tel": "+390322838174" },
-    { "etichetta": "Cellulare", "numero": "349 3964837", "tel": "+393493964837" }
+    { "etichetta": "Ristorante", "numero": "349 396 4837", "tel": "+393493964837" }
   ],
   "email": "info@ristorantegalloverde.it",
   "whatsapp": null,

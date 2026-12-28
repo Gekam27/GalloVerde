@@ -17,7 +17,7 @@ Ragione sociale, P. IVA, civico e CAP, telefoni, orari, menù con prezzi, foto, 
 - `content/sito.json`: dati e orari. Ogni gruppo confermato dal proprietario si segna `true` in `confermato`.
 - `content/menu.json`: piatti e prezzi veri, poi `"esempio": false`.
 - `content/foto/`: foto originali, poi `npm run immagini`; in `sito.json` si toglie `"esempio": true` da ogni foto sostituita.
-- Traduzioni dei testi nuovi: `node scripts/testi-da-tradurre.mjs en` (e de, fr, nl, es, zh).
+- Traduzioni dei testi nuovi: `node scripts/testi-da-tradurre.mjs en` (e de, fr, nl, es, zh, ko).
 
 ## 3. Approvazione
 

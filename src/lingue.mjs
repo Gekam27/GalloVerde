@@ -1,6 +1,6 @@
 // Lingue del sito.
 // Ogni lingua ha un file content/lingue/<codice>.json con:
-//   _lingua  nome, locale, og, minuscoleElenco
+//   _lingua  nome, locale, og, minuscoleElenco, sigla (facoltativa: il testo nel selettore)
 //   testi    i testi fissi del sito (stesse chiavi di it.json)
 //   sito     traduzioni dei dati del ristorante (descrizione, didascalie…)
 //   menu     traduzioni del menù (sezioni, categorie, piatti per nome italiano)

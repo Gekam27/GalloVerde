@@ -4,7 +4,7 @@ Static website for Ristorante Pizzeria Gallo Verde, Gattico-Veruno (NO).
 The art direction is "Insegna Verde": a field of the gallo's green, a wordmark set at sign scale, and one drawn rooster.
 
 - No framework, no runtime dependencies, no cookies, no third-party requests: fonts are self-hosted.
-- Italian first, in seven languages: Italian (site root), English, German, French, Dutch, Spanish and Simplified Chinese (in `en/`, `de/`, `fr/`, `nl/`, `es/`, `zh/`).
+- Italian first, in eight languages: Italian (site root), English, German, French, Dutch, Spanish, Simplified Chinese and Korean (in `en/`, `de/`, `fr/`, `nl/`, `es/`, `zh/`, `ko/`).
 - The pages work without JavaScript. JS adds the live open/closed status, the menu search and filters, the mobile index, the crowing rooster and a small invitation to switch to the visitor's browser language (never an automatic redirect).
 
 ## Structure
@@ -66,7 +66,7 @@ The list and the order of the language switcher are in `content/sito.json → li
 - To add a language: add its code to `sito.json → lingue`, create `content/lingue/<code>.json` with `_lingua` (`nome`, `locale`, `og`) and fill it using the command above.
 - Text in `{braces}` is filled in by the site (times, days, numbers): keep the braces as they are. Plural forms (`piatti`, `pizze`) follow the language's rules (`one`, `other`, …).
 
-The translations were written carefully but not by native speakers: have them read by someone who speaks each language, especially the Chinese dish names, before launch.
+The translations were written carefully but not by native speakers: have them read by someone who speaks each language, especially the Chinese and Korean dish names, before launch.
 
 ## Photos
 

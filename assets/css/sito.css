@@ -749,3 +749,18 @@ html[data-momento="sera"] .menu-testa { background: var(--verde-notte); }
   line-height: 1.15; letter-spacing: 0;
 }
 :lang(zh) .storia__grande { line-height: 1.5; }
+
+/* Coreano: font di sistema come per il cinese; a capo solo tra le parole */
+:lang(ko) {
+  --f-insegna: "Sofia Sans Extra Condensed", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR", sans-serif;
+  --f-testo: "Newsreader", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR", serif;
+  --f-ui: "Sofia Sans", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR", system-ui, sans-serif;
+  font-synthesis: weight; word-break: keep-all; overflow-wrap: break-word;
+}
+:lang(ko) .titolo-insegna, :lang(ko) .titolo-sezione, :lang(ko) .menu-testa__titolo, :lang(ko) .menu-sezione__titolo,
+:lang(ko) .categoria__titolo, :lang(ko) .orari__adesso, :lang(ko) .nonc__titolo, :lang(ko) .storia__anni,
+:lang(ko) .indice nav a, :lang(ko) .interruttore__voce {
+  line-height: 1.15; letter-spacing: 0;
+}
+:lang(ko) .storia__grande { line-height: 1.5; }
+:lang(ko) .piatto__trad, :lang(ko) .categoria__conta { font-style: normal; }

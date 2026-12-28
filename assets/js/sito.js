@@ -416,9 +416,11 @@
   const esito = $('[data-esito]');
   const vuoto = $('[data-vuoto]');
   const piatti = $$('.piatto');
-  const norm = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'").toLocaleLowerCase(LOCALE);
-  // Una parola di ricerca conta da 2 lettere; in cinese basta un carattere (虾 = gamberi)
-  const valida = (t) => t.length > 1 || /\p{Script=Han}/u.test(t);
+  const norm = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'").toLocaleLowerCase(LOCALE)
+    // Coreano: ricompone le sillabe, così le posizioni coincidono con il testo, e ignora le lettere ancora in digitazione (감ㅈ → 감자)
+    .normalize('NFC').replace(/[\u3131-\u318e]/g, '');
+  // Una parola di ricerca conta da 2 lettere; in cinese e in coreano basta un carattere (虾 = gamberi, 잣 = pinoli)
+  const valida = (t) => t.length > 1 || /[\p{Script=Han}\p{Script=Hangul}]/u.test(t);
 
   // Testo originale per poter evidenziare in sicurezza
   piatti.forEach((p) => {

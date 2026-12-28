@@ -399,6 +399,12 @@ body:has(.anteprima) .piede { padding-bottom: 28px; }
 .piede__autore a { text-decoration-color: rgb(242 239 230 / .45); text-underline-offset: 3px; }
 .piede__autore a:hover { color: var(--tuorlo); text-decoration-color: currentColor; }
 
+/* ---------- privacy ---------- */
+.legale { max-width: var(--max); margin-inline: auto; padding: clamp(40px, 6vw, 88px) var(--margine) var(--sezione); }
+.legale .lede { max-width: 30em; margin: 20px 0 clamp(32px, 4vw, 56px); }
+.legale h2 { font: 700 20px/1.3 var(--f-ui); margin: 36px 0 8px; }
+.legale p:not(.lede) { max-width: 38em; margin-bottom: 12px; overflow-wrap: break-word; }
+
 /* ---------- scelta della lingua ---------- */
 .lingue ul { display: flex; flex-wrap: wrap; align-items: center; }
 .lingue a { text-decoration: none; }

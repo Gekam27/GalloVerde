@@ -53,6 +53,8 @@ export const foto = (ctx, chiave, { classe = '', sizes = '100vw', priorita = fal
     const esempio = ctx.sito.anteprima && f.esempio ? `<span class="foto__esempio">${esc(t('fotoEsempio'))}</span>` : '';
     return `<figure class="foto ${classe}"><div class="foto__cornice"><img src="${radice}assets/img/foto/${img.predefinita}" srcset="${srcset}" sizes="${sizes}" width="${img.w}" height="${img.h}" alt="${esc(f.alt)}" ${priorita ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" style="--fuoco:${esc(f.fuoco || '50% 50%')}">${esempio}</div>${cap}</figure>`;
   }
+  // A sito pubblicato non si mostrano riquadri vuoti
+  if (!ctx.sito.anteprima) return '';
   // La descrizione dello scatto da fare è una nota per chi cura il sito: solo in italiano
   const scatto = ctx.lingua.codice === 'it' ? esc(f.scatto || '') : '';
   const nota = ctx.sito.anteprima ? `<span class="foto__nota"><b>${esc(t('fotoDaRealizzare'))}</b>${scatto}</span>` : '';
@@ -239,9 +241,9 @@ export const piede = (ctx, pagina) => {
   <div class="piede__fondo">
     ${lingueNav(ctx, pagina, { classe: 'lingue--piede', nomi: true })}
     <div class="piede__legale">
-      <p>© ${anno} ${esc(sito.nomeCompleto)}${sito.partitaIva ? ` · ${esc(t('partitaIva'))} ${esc(sito.partitaIva)}` : ''}</p>
+      <p>© ${anno} ${esc(sito.ragioneSociale || sito.nomeCompleto)}${sito.partitaIva ? ` · ${esc(t('partitaIva'))} ${esc(sito.partitaIva)}` : ''}</p>
       ${social.length ? `<p>${social.map(([k, v]) => `<a href="${esc(v)}" rel="noopener">${k === 'facebook' ? 'Facebook' : 'Instagram'}</a>`).join(' · ')}</p>` : ''}
-      <p class="piede__note"><span>${esc(t('piedeCookie'))}</span>${autore?.nome ? `<span class="piede__autore" lang="en">${esc(autore.testo || 'Created by')} <a href="${esc(autore.url)}" rel="author noopener">${esc(autore.nome)}</a></span>` : ''}</p>
+      <p class="piede__note"><span>${esc(t('piedeCookie'))}</span><a href="privacy.html">${esc(t('privacyTitolo'))}</a>${autore?.nome ? `<span class="piede__autore" lang="en">${esc(autore.testo || 'Created by')} <a href="${esc(autore.url)}" rel="author noopener">${esc(autore.nome)}</a></span>` : ''}</p>
     </div>
   </div>
 </footer>`;

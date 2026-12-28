@@ -8,6 +8,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { pagine, paginaNonTrovata } from './src/pagine.mjs';
 import { urlAssoluto } from './src/parti.mjs';
+import { controlla, stampa } from './src/pronto.mjs';
 import { caricaLingue, creaTraduttore, traduciMenu, unisci, rapportoMancanti } from './src/lingue.mjs';
 
 const root = new URL('.', import.meta.url).pathname;
@@ -26,6 +27,16 @@ const immagini = existsSync(join(root, 'assets/img/foto/manifest.json'))
 
 const { it, lingue } = await caricaLingue(root, sito.lingue?.length ? sito.lingue : ['it']);
 const tutte = Object.fromEntries(lingue.map((l) => [l.codice, creaTraduttore(l, it)]));
+
+// Fuori dall'anteprima non si pubblicano contenuti di esempio o non confermati
+if (!sito.anteprima) {
+  const esito = controlla(sito, menu, rapportoMancanti(lingue, sito, menu, it));
+  if (esito.bloccanti.length) {
+    stampa(esito);
+    console.error('\nBuild fermato: "anteprima" è false ma il sito non è pronto. Completa i punti qui sopra o rimetti "anteprima": true.');
+    process.exit(1);
+  }
+}
 
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
@@ -55,7 +66,7 @@ const base = sito.url.replace(/\/$/, '');
 await writeFile(join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${base}/sitemap.xml\n`);
 await writeFile(join(out, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
-  lingue.flatMap((l) => ['index', 'menu'].map((p) => `  <url>\n    <loc>${urlAssoluto(sito, l, p)}</loc>\n` +
+  lingue.flatMap((l) => ['index', 'menu', 'privacy'].map((p) => `  <url>\n    <loc>${urlAssoluto(sito, l, p)}</loc>\n` +
     [...lingue.map((a) => `    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${urlAssoluto(sito, a, p)}"/>`),
       `    <xhtml:link rel="alternate" hreflang="x-default" href="${urlAssoluto(sito, lingue[0], p)}"/>`].join('\n') +
     `\n  </url>`)).join('\n') +

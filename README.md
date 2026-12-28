@@ -13,7 +13,7 @@ The art direction is "Insegna Verde": a field of the gallo's green, a wordmark s
 content/sito.json     Business facts: address, phones, hours, closures, photos  ← edit here
 content/menu.json     The menu: sections, categories, dishes, prices             ← edit here
 content/lingue/       Interface text and translations, one file per language     ← edit here
-src/                  Page templates (index, menu, 404), shared parts, language system
+src/                  Page templates (index, menu, privacy, 404), shared parts, language system
 scripts/              Photo pipeline, translation helper
 assets/css/sito.css   All styles
 assets/js/sito.js     Status, mobile index, menu search/filters
@@ -84,6 +84,10 @@ To add or replace a photo:
 3. In `content/sito.json`, set the slot's `src` to the file name (`"forno.jpg"`), remove `esempio`, adjust `fuoco` if the crop needs it, then run `node build.mjs`.
 
 ## To confirm before launch
+
+`npm run pronto` lists what is still missing. With `"anteprima": false` the build refuses to run until every blocking item is done, so sample dishes and stock photos can't go live by mistake. The full launch, domain and handover steps (in Italian) are in [`LANCIO.md`](LANCIO.md).
+
+The privacy page (`privacy.html`, every language) describes the site as it is: no cookies, no analytics, no forms, hosted on GitHub Pages. Update its texts (`privacy…` keys in `content/lingue/`) if any of that changes.
 
 Public sources disagree on some facts, so every item below is marked in the content files.
 

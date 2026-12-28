@@ -86,11 +86,11 @@ ${testata(ctx, 'inizio', 'index')}
         <p class="storia__corpo">${esc(t('storiaCorpo'))}</p>
         ${notaAnteprima(ctx, t('storiaNotaAnteprima'))}
       </div>
-      <div class="storia__album">
+      ${['famiglia', 'archivio1', 'archivio2'].some((k) => sito.anteprima || sito.foto[k]?.src) ? `<div class="storia__album">
         ${foto(ctx, 'famiglia', { classe: 'storia__foto storia__foto--a', sizes: '(min-width: 900px) 30vw, 90vw' })}
         ${foto(ctx, 'archivio1', { classe: 'storia__foto storia__foto--b', sizes: '(min-width: 900px) 20vw, 60vw' })}
         ${foto(ctx, 'archivio2', { classe: 'storia__foto storia__foto--c', sizes: '(min-width: 900px) 20vw, 60vw' })}
-      </div>
+      </div>` : ''}
     </div>
   </section>
 
@@ -279,6 +279,40 @@ ${coda(ctx, 'menu', 'menu')}`;
 };
 
 /* ------------------------------------------------------------------ */
+/* Privacy                                                             */
+/* ------------------------------------------------------------------ */
+// Descrive il sito com'è davvero: niente cookie, niente statistiche, niente moduli,
+// hosting su GitHub Pages. Se uno di questi punti cambia, va aggiornata.
+const privacy = (ctx) => {
+  const { sito, t } = ctx;
+  const mail = `<a href="mailto:${esc(sito.email)}">${esc(sito.email)}</a>`;
+  const conMail = (k) => esc(t(k, { email: '\u0000' })).replace('\u0000', mail);
+  return `${head(ctx, {
+    titolo: t('metaTitoloPrivacy', { nome: sito.nomeCompleto }),
+    descrizione: t('privacyLede'),
+    pagina: 'privacy',
+  })}
+<body class="p-privacy">
+${testata(ctx, '', 'privacy')}
+<main id="contenuto" class="legale">
+  <h1 class="titolo-sezione">${esc(t('privacyTitolo'))}</h1>
+  <p class="lede">${esc(t('privacyLede'))}</p>
+  <h2>${esc(t('privacyChiTitolo'))}</h2>
+  <p>${esc(sito.ragioneSociale || sito.nomeCompleto)}<br>${esc(indirizzoRiga(sito.indirizzo))}${sito.partitaIva ? `<br>${esc(t('partitaIva'))} ${esc(sito.partitaIva)}` : ''}<br>${mail}</p>
+  <h2>${esc(t('privacyVisitaTitolo'))}</h2>
+  <p>${esc(t('privacyVisita'))} <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener" hreflang="en">GitHub Privacy Statement</a></p>
+  <p>${esc(t('privacyLingua'))}</p>
+  <p>${esc(t('privacyMappe'))}</p>
+  <h2>${esc(t('privacyContattiTitolo'))}</h2>
+  <p>${esc(t('privacyContatti'))}</p>
+  <h2>${esc(t('privacyDirittiTitolo'))}</h2>
+  <p>${conMail('privacyDiritti')} <a href="https://www.garanteprivacy.it" rel="noopener" hreflang="it">garanteprivacy.it</a></p>
+</main>
+${piede(ctx, 'privacy')}
+${coda(ctx, '', 'privacy')}`;
+};
+
+/* ------------------------------------------------------------------ */
 /* 404 (una sola, nella lingua principale)                             */
 /* ------------------------------------------------------------------ */
 const nonTrovata = (ctx) => {
@@ -306,5 +340,6 @@ ${coda(ctx, '', '404')}`;
 export const pagine = {
   'index.html': index,
   'menu.html': menuPagina,
+  'privacy.html': privacy,
 };
 export const paginaNonTrovata = nonTrovata;

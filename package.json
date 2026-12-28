@@ -6,6 +6,7 @@
   "description": "Sito del Ristorante Pizzeria Gallo Verde",
   "scripts": {
     "build": "node build.mjs",
+    "pronto": "node scripts/pronto.mjs",
     "immagini": "node scripts/immagini.mjs",
     "anteprima": "node build.mjs && python3 -m http.server 8000 --directory dist"
   },

@@ -43,7 +43,18 @@
     "facebook": null,
     "instagram": null
   },
+  "ragioneSociale": null,
+  "_ragioneSociale": "Il nome legale dell’attività, com’è sulla visura (es. \"Gallo Verde di … s.n.c.\"). Compare nel piè di pagina e nella pagina Privacy.",
   "partitaIva": null,
+
+  "confermato": {
+    "_leggimi": "Metti true solo dopo che il proprietario ha confermato. Finché manca qualcosa, ’npm run pronto’ lo elenca e il sito non esce dall’anteprima.",
+    "indirizzo": false,
+    "contatti": false,
+    "orari": false,
+    "testi": false,
+    "traduzioni": false
+  },
 
   "orari": {
     "fusoOrario": "Europe/Rome",

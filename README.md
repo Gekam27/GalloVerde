@@ -45,7 +45,7 @@ Everything that changes lives in `content/`. Values set to `null` are simply not
 - **Hours:** `orari.settimana` takes one list of time slots per day; an empty list means closed. The live "Aperti ora / A stasera / Chiuso" status, the weekly table, the footer and the schema.org data all read from it.
 - **Holidays and closures:** add `{ "dal": "2027-01-07", "al": "2027-01-21", "nota": "Ferie invernali" }` to `orari.chiusure`. The status takes them into account automatically.
 - **Reservations:** set `whatsapp` or `prenotazioneOnline` to show those channels.
-- **Menu:** edit `content/menu.json`. A `prezzo` of `9.5` renders as `9,50`. `segni` can contain `vegetariano`, `pesce` and `piccante`, which drive the badges and the filters.
+- **Menu:** edit `content/menu.json`. A `prezzo` of `9.5` renders as `9,50`; drinks sold by size use `prezzi` with litres. `allergeni` holds the numbers 1–14 of EU Reg. 1169/2011, shown by name in every language. `allergeniDaConfermare` holds allergens the printed menu leaves out but the ingredients point to: the site shows them, and they block the launch until the owner confirms. `segni` can contain `vegetariano`, `pesce` and `piccante`, which drive the badges and the filters. Cover charge, cake charge and pizza extras are `coperto`, `tortaCliente` and `extra`.
 - **Photos:** see below.
 - **Preview mode:** `"anteprima": true` shows a small "Anteprima" label and the notes about content to confirm. Set it to `false` before going live.
 
@@ -95,7 +95,7 @@ Public sources disagree on some facts, so every item below is marked in the cont
 - [ ] Street number and CAP: Via Mazzini 66, 28013 on every page of the current site; some directories list 10.
 - [ ] Family story for the "Storia" section. The year (opened 25 June 1975) comes from the current site.
 - [ ] Reservation channels: phone only, or also WhatsApp or an online service?
-- [ ] Menu: the 85 dishes come from the current site (28 December 2026) and have no prices yet. Its allergen PDF is a different printed menu from July 2018, with prices that are surely out of date: ask which dishes are current. The vegetarian/fish/spicy marks were worked out from the ingredients.
+- [ ] Menu: dishes, prices, allergens and frozen products come from the printed menu supplied on 28 December 2026. Still to confirm: the allergens listed under `allergeniDaConfermare`, and whether tuna carpaccio, prawn cocktail, octopus and mixed grill are frozen (the old site says so, the printed menu does not).
 - [ ] Legal name (ragione sociale). The VAT number, 02276630031, comes from the current site.
 - [x] Social profiles: Instagram and Facebook confirmed by the owner (28 December 2026).
 - [ ] Real photography to replace the stock placeholders: dishes, pizza, the dining room, the wood-fired oven, the family, archive photos, the sign.

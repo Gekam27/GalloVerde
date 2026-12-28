@@ -1,11 +1,13 @@
 {
-  "_leggimi": "Menù del ristorante, preso dal sito attuale (ristorantegalloverde.it) il 28 dicembre 2026: piatti da confermare con il proprietario, prezzi da aggiungere. ’prezzo’ è un numero (es. 9.5) oppure null per non mostrarlo. ’segni’ può contenere: vegetariano, pesce, piccante (dedotti dagli ingredienti, da confermare). ’surgelato’: true mette l’asterisco. ’esempio’: true vale solo per un menù inventato.",
+  "_leggimi": "Menù del ristorante, trascritto dal menù stampato consegnato il 28 dicembre 2026. ’prezzo’ è un numero (es. 9.5) oppure null per non mostrarlo; per i formati si usa ’prezzi’ con i litri. ’allergeni’ sono i numeri stampati sul menù, da 1 a 14 (Reg. UE 1169/2011; i nomi sono in content/lingue). ’allergeniDaConfermare’ sono quelli che il menù stampato non riporta ma che gli ingredienti fanno pensare: il sito li mostra già, per prudenza. Quando il proprietario risponde, spostarli in ’allergeni’ o toglierli. ’segni’ può contenere: vegetariano, pesce, piccante (dedotti dagli ingredienti). ’surgelato’: true mette l’asterisco. ’extra’ sono i prezzi citati nella nota della pizzeria. ’esempio’: true vale solo per un menù inventato.",
 
   "esempio": false,
   "aggiornato": null,
-  "coperto": null,
-  "notaPrezzi": "I prezzi aggiornati sono disponibili in sala e al telefono.",
-  "allergeni": "Alcuni piatti possono contenere allergeni (Reg. UE 1169/2011). Per allergie e intolleranze chiedi al personale: ti indicheremo gli ingredienti di ogni piatto.",
+  "coperto": 3,
+  "tortaCliente": 1.5,
+  "extra": { "farro": 1, "supplemento": 1, "burrata": 2.5, "bufala": 2 },
+  "notaPrezzi": "I prezzi possono cambiare: vale il menù che trovi in sala.",
+  "allergeni": "Sotto ogni piatto sono indicati gli allergeni del Reg. UE 1169/2011. Se hai un’allergia o un’intolleranza, dillo sempre al personale prima di ordinare, anche se il piatto non ne riporta: ti mostreremo ingredienti ed etichette.",
 
   "sezioni": [
     {
@@ -17,78 +19,90 @@
           "id": "antipasti",
           "titolo": "Antipasti",
           "piatti": [
-            { "nome": "Insalata di mare con verdure croccanti", "descrizione": "", "prezzo": null, "segni": ["pesce"], "surgelato": true },
-            { "nome": "Carpaccio di tonno con salsa yogurt", "descrizione": "", "prezzo": null, "segni": ["pesce"], "surgelato": true },
-            { "nome": "Cocktail di gamberi in salsa rosa su letto di rucola", "descrizione": "", "prezzo": null, "segni": ["pesce"], "surgelato": true },
-            { "nome": "Polpo con patate", "descrizione": "", "prezzo": null, "segni": ["pesce"], "surgelato": true },
-            { "nome": "Moscardini in guazzetto con crostini di pane", "descrizione": "", "prezzo": null, "segni": ["pesce"] },
-            { "nome": "Tartare di manzo con julienne di verdure", "descrizione": "", "prezzo": null, "segni": [] },
-            { "nome": "Tomino al miele con speck croccante e granella di pistacchi", "descrizione": "", "prezzo": null, "segni": [] },
-            { "nome": "Bresaola con arance, finocchi e pinoli", "descrizione": "", "prezzo": null, "segni": [] },
-            { "nome": "Affettato misto e formaggi con noci e confettura", "descrizione": "", "prezzo": null, "segni": [] }
+            { "nome": "Insalata di mare con verdure croccanti", "descrizione": "", "prezzo": 16.5, "allergeni": [2, 3, 14], "segni": ["pesce"], "surgelato": true },
+            { "nome": "Carpaccio di tonno con salsa yogurt", "descrizione": "", "prezzo": 15.5, "allergeni": [2, 8], "allergeniDaConfermare": [4, 7], "segni": ["pesce"] },
+            { "nome": "Cocktail di gamberi in salsa rosa su letto di rucola", "descrizione": "", "prezzo": 14, "allergeni": [2, 4, 7, 14], "allergeniDaConfermare": [3], "segni": ["pesce"] },
+            { "nome": "Moscardini in guazzetto con crostini di pane", "descrizione": "", "prezzo": 15, "allergeni": [1, 4, 14], "segni": ["pesce"], "surgelato": true },
+            { "nome": "Polpo con patate", "descrizione": "", "prezzo": 16.5, "allergeni": [2], "allergeniDaConfermare": [14], "segni": ["pesce"] },
+            { "nome": "Tartare di manzo con julienne di verdure e pane carasau", "descrizione": "", "prezzo": 16.5, "allergeni": [1, 9], "segni": [] },
+            { "nome": "Tomino al miele con speck croccante e granella di pistacchi", "descrizione": "", "prezzo": 15.5, "allergeni": [7, 8], "segni": [] },
+            { "nome": "Bresaola con arance, finocchi e pinoli", "descrizione": "", "prezzo": 15, "allergeni": [8], "segni": [] },
+            { "nome": "Affettato misto e formaggi con noci e confettura", "descrizione": "", "prezzo": 17, "allergeni": [7, 8], "segni": [] },
+            { "nome": "Crudo e burratina", "descrizione": "", "prezzo": 16.5, "allergeni": [7], "segni": [] }
           ]
         },
         {
           "id": "primi",
           "titolo": "Primi",
           "piatti": [
-            { "nome": "Spaghetti allo scoglio", "descrizione": "", "prezzo": null, "segni": ["pesce"], "surgelato": true },
-            { "nome": "Spaghetti alle vongole", "descrizione": "", "prezzo": null, "segni": ["pesce"], "surgelato": true },
-            { "nome": "Scialatielli con sarde, pinoli e pane tostato", "descrizione": "", "prezzo": null, "segni": ["pesce"], "surgelato": true },
-            { "nome": "Pappardelle con carbonara di gamberi", "descrizione": "", "prezzo": null, "segni": ["pesce"] },
-            { "nome": "Ravioli di cernia e pomodorino Pachino", "descrizione": "", "prezzo": null, "segni": ["pesce"] },
-            { "nome": "Calamarata con pesto di pistacchi, pinoli e pomodorini Pachino", "descrizione": "", "prezzo": null, "segni": [] },
-            { "nome": "Tagliatelle con carciofi e pancetta croccante", "descrizione": "", "prezzo": null, "segni": [] },
-            { "nome": "Pappardelle con zucchine, zafferano e pistacchi", "descrizione": "", "prezzo": null, "segni": ["vegetariano"] },
-            { "nome": "Gnocchi viola con crema di zola, noci e radicchio", "descrizione": "", "prezzo": null, "segni": ["vegetariano"], "surgelato": true },
-            { "nome": "Ravioli di magro con melanzane fritte e pecorino", "descrizione": "", "prezzo": null, "segni": ["vegetariano"] },
-            { "nome": "Sughi a piacere", "descrizione": "Pesto, ragù, pomodoro o arrabbiata", "prezzo": null, "segni": [] }
+            { "nome": "Spaghetti allo scoglio", "descrizione": "", "prezzo": 18.5, "allergeni": [1, 2, 4, 14], "segni": ["pesce"], "surgelato": true },
+            { "nome": "Spaghetti alle vongole", "descrizione": "", "prezzo": 17.5, "allergeni": [1, 2, 4, 14], "segni": ["pesce"], "surgelato": true },
+            { "nome": "Calamarata con pesto di pistacchi, gamberi e pomodorini Pachino", "descrizione": "", "prezzo": 16, "allergeni": [1, 2, 4, 8, 14], "segni": ["pesce"], "surgelato": true },
+            { "nome": "Scialatielli con sarde, pinoli e pane tostato", "descrizione": "", "prezzo": 16, "allergeni": [1, 2, 8, 14], "allergeniDaConfermare": [4], "segni": ["pesce"], "surgelato": true },
+            { "nome": "Pappardelle con carbonara di gamberi", "descrizione": "", "prezzo": 17, "allergeni": [1, 2, 3, 7, 14], "segni": ["pesce"], "surgelato": true },
+            { "nome": "Ravioli di cernia con calamaretti e pomodorini Pachino", "descrizione": "", "prezzo": 16, "allergeni": [1, 2, 3, 4, 14], "segni": ["pesce"] },
+            { "nome": "Pappardelle con zucchine, zafferano e pistacchi", "descrizione": "", "prezzo": 16.5, "allergeni": [1, 3, 7, 8], "segni": ["vegetariano"] },
+            { "nome": "Gnocchi viola con crema di zola, noci e radicchio", "descrizione": "", "prezzo": 15.5, "allergeni": [1, 3, 7, 8], "segni": ["vegetariano"], "surgelato": true },
+            { "nome": "Tagliatelle con carciofi e pancetta croccante", "descrizione": "", "prezzo": 16, "allergeni": [1, 3], "segni": [] },
+            { "nome": "Ravioli di magro con pomodorini e crema di burrata", "descrizione": "", "prezzo": 15.5, "allergeni": [1, 3, 7], "segni": ["vegetariano"] },
+            { "nome": "Sughi a piacere", "descrizione": "Pesto, ragù, pomodoro o arrabbiata", "prezzo": 12, "allergeni": [1, 3, 7, 9], "segni": [] }
           ]
         },
         {
           "id": "secondi-pesce",
           "titolo": "Secondi di pesce",
           "piatti": [
-            { "nome": "Grigliata di pesce", "descrizione": "", "prezzo": null, "segni": ["pesce"], "surgelato": true },
-            { "nome": "Fritto misto imperiale", "descrizione": "", "prezzo": null, "segni": ["pesce"], "surgelato": true },
-            { "nome": "Calamari fritti", "descrizione": "", "prezzo": null, "segni": ["pesce"], "surgelato": true },
-            { "nome": "Orata spaccata alle erbe aromatiche", "descrizione": "400 g", "prezzo": null, "segni": ["pesce"], "surgelato": true },
-            { "nome": "Filetto di salmone in crosta di pistacchi con patate e timo", "descrizione": "", "prezzo": null, "segni": ["pesce"], "surgelato": true },
-            { "nome": "Filetto di branzino con cipolle caramellate", "descrizione": "", "prezzo": null, "segni": ["pesce"], "surgelato": true }
+            { "nome": "Orata spaccata alle erbe aromatiche", "descrizione": "400 g", "prezzo": 20, "allergeni": [4], "segni": ["pesce"], "surgelato": true },
+            { "nome": "Calamari fritti", "descrizione": "", "prezzo": 16.5, "allergeni": [1, 4, 14], "segni": ["pesce"], "surgelato": true },
+            { "nome": "Fritto misto imperiale", "descrizione": "", "prezzo": 18.5, "allergeni": [1, 2, 4, 14], "segni": ["pesce"], "surgelato": true },
+            { "nome": "Filetto di branzino con cipolle caramellate", "descrizione": "", "prezzo": 19, "allergeni": [1, 4], "segni": ["pesce"], "surgelato": true },
+            { "nome": "Filetto di salmone in crosta di pistacchi con patate e timo", "descrizione": "", "prezzo": 19, "allergeni": [1, 4, 8], "segni": ["pesce"], "surgelato": true },
+            { "nome": "Grigliata di pesce", "descrizione": "", "prezzo": 21, "allergeni": [1, 2, 4, 14], "segni": ["pesce"] }
           ]
         },
         {
           "id": "secondi-carne",
           "titolo": "Secondi di carne",
           "piatti": [
-            { "nome": "Tagliata di manzo con rucola e grana", "descrizione": "", "prezzo": null, "segni": [] },
-            { "nome": "Tagliata di manzo con zola e noci", "descrizione": "", "prezzo": null, "segni": [] },
-            { "nome": "Tagliata di manzo ai porcini", "descrizione": "", "prezzo": null, "segni": [] },
-            { "nome": "Scaloppine alla valdostana", "descrizione": "", "prezzo": null, "segni": [] },
-            { "nome": "Scaloppine", "descrizione": "Al vino, ai funghi o al limone", "prezzo": null, "segni": [] }
+            { "nome": "Tagliata di manzo con rucola e grana", "descrizione": "", "prezzo": 20, "allergeni": [1, 7], "segni": [] },
+            { "nome": "Tagliata di manzo con zola e noci", "descrizione": "", "prezzo": 21, "allergeni": [1, 7, 8], "segni": [] },
+            { "nome": "Tagliata di manzo ai porcini", "descrizione": "", "prezzo": 24, "allergeni": [1, 7], "segni": [] },
+            { "nome": "Scaloppine", "descrizione": "Al vino, ai funghi o al limone", "prezzo": 16, "allergeni": [1, 7], "segni": [] },
+            { "nome": "Scaloppa alla valdostana", "descrizione": "", "prezzo": 17, "allergeni": [1, 7, 8], "segni": [] }
           ]
         },
         {
           "id": "contorni",
           "titolo": "Contorni",
           "piatti": [
-            { "nome": "Insalata mista", "descrizione": "", "prezzo": null, "segni": ["vegetariano"] },
-            { "nome": "Patatine fritte", "descrizione": "", "prezzo": null, "segni": ["vegetariano"], "surgelato": true },
-            { "nome": "Patate saltate alle erbe aromatiche", "descrizione": "", "prezzo": null, "segni": ["vegetariano"] },
-            { "nome": "Verdure pastellate", "descrizione": "", "prezzo": null, "segni": ["vegetariano"] },
-            { "nome": "Verdure alla griglia", "descrizione": "", "prezzo": null, "segni": ["vegetariano"] },
-            { "nome": "Spinaci", "descrizione": "Al burro o al limone", "prezzo": null, "segni": ["vegetariano"] }
+            { "nome": "Patatine fritte", "descrizione": "", "prezzo": 5, "allergeni": [], "segni": ["vegetariano"], "surgelato": true },
+            { "nome": "Patate saltate alle erbe aromatiche", "descrizione": "", "prezzo": 6, "allergeni": [], "segni": ["vegetariano"] },
+            { "nome": "Insalata mista", "descrizione": "", "prezzo": 5, "allergeni": [], "segni": ["vegetariano"] },
+            { "nome": "Verdure pastellate", "descrizione": "", "prezzo": 5, "allergeni": [1, 3], "segni": ["vegetariano"], "surgelato": true },
+            { "nome": "Spinaci", "descrizione": "Al burro o all’olio", "prezzo": 5, "allergeni": [7], "segni": ["vegetariano"], "surgelato": true },
+            { "nome": "Verdure alla griglia", "descrizione": "", "prezzo": 5, "allergeni": [], "segni": ["vegetariano"] }
+          ]
+        },
+        {
+          "id": "bambini",
+          "titolo": "Menù bambini",
+          "piatti": [
+            { "nome": "Gnocchi al pomodoro", "descrizione": "", "prezzo": 7.5, "allergeni": [1, 3, 9], "segni": ["vegetariano"], "surgelato": true },
+            { "nome": "Penne panna e prosciutto", "descrizione": "", "prezzo": 7.5, "allergeni": [1, 7], "segni": [] },
+            { "nome": "Bistecca ai ferri con patatine fritte", "descrizione": "", "prezzo": 9.5, "allergeni": [], "segni": [] },
+            { "nome": "Pollo alla milanese con patatine fritte", "descrizione": "", "prezzo": 9.5, "allergeni": [1, 3], "segni": [], "surgelato": true },
+            { "nome": "Gelato", "descrizione": "", "prezzo": 3.5, "allergeni": [1, 7], "segni": ["vegetariano"] }
           ]
         },
         {
           "id": "dolci",
           "titolo": "Dolci",
           "piatti": [
-            { "nome": "Dolci al carrello", "descrizione": "Fatti in casa", "prezzo": null, "segni": [] },
-            { "nome": "Affogati", "descrizione": "Al caffè, al cioccolato o al liquore", "prezzo": null, "segni": ["vegetariano"] },
-            { "nome": "Fragole con gelato", "descrizione": "", "prezzo": null, "segni": ["vegetariano"] },
-            { "nome": "Fragole", "descrizione": "", "prezzo": null, "segni": ["vegetariano"] },
-            { "nome": "Carpaccio d’ananas con cannella", "descrizione": "", "prezzo": null, "segni": ["vegetariano"] }
+            { "nome": "Dolci al carrello", "descrizione": "Fatti in casa", "prezzo": 6.5, "allergeni": [1, 3, 6, 7, 8], "segni": [] },
+            { "nome": "Affogati", "descrizione": "Al caffè, al cioccolato o al liquore", "prezzo": 7, "allergeni": [1, 3, 6, 7, 8], "segni": ["vegetariano"] },
+            { "nome": "Fragole", "descrizione": "", "prezzo": 5.5, "allergeni": [], "segni": ["vegetariano"] },
+            { "nome": "Fragole con gelato", "descrizione": "", "prezzo": 6, "allergeni": [1, 6, 7], "segni": ["vegetariano"] },
+            { "nome": "Carpaccio d’ananas con cannella", "descrizione": "", "prezzo": 6, "allergeni": [], "segni": ["vegetariano"] }
           ]
         }
       ]
@@ -97,73 +111,111 @@
       "id": "pizzeria",
       "titolo": "Pizzeria",
       "sottotitolo": "Pizze cotte nel forno a legna",
-      "nota": "Impasto tradizionale o integrale. Il pesce sulle pizze può essere congelato.",
+      "nota": "Impasto tradizionale o di farro (+{farro} €). Ogni ingrediente in più +{supplemento} €, burrata +{burrata} €, bufala +{bufala} €. Il pesce sulle pizze può essere congelato.",
       "categorie": [
         {
           "id": "pizze-rosse",
           "titolo": "Le classiche",
           "piatti": [
-            { "nome": "Margherita", "descrizione": "Pomodoro, mozzarella, origano", "prezzo": null, "segni": ["vegetariano"] },
-            { "nome": "Marinara", "descrizione": "Pomodoro, aglio, origano", "prezzo": null, "segni": ["vegetariano"] },
-            { "nome": "Napoli", "descrizione": "Pomodoro, mozzarella, acciughe, origano", "prezzo": null, "segni": ["pesce"] },
-            { "nome": "Romana", "descrizione": "Pomodoro, mozzarella, capperi, acciughe, origano", "prezzo": null, "segni": ["pesce"] },
-            { "nome": "Pugliese", "descrizione": "Pomodoro, mozzarella, cipolle, origano", "prezzo": null, "segni": ["vegetariano"] },
-            { "nome": "Funghi", "descrizione": "Pomodoro, mozzarella, funghi, origano", "prezzo": null, "segni": ["vegetariano"] },
-            { "nome": "Carciofi", "descrizione": "Pomodoro, mozzarella, carciofi, origano", "prezzo": null, "segni": ["vegetariano"] },
-            { "nome": "Capricciosa", "descrizione": "Pomodoro, mozzarella, funghi, carciofi, prosciutto, origano", "prezzo": null, "segni": [] },
-            { "nome": "Quattro stagioni", "descrizione": "Pomodoro, mozzarella, funghi, carciofi, prosciutto, acciughe, olive, origano", "prezzo": null, "segni": ["pesce"] },
-            { "nome": "Gallo Verde", "descrizione": "Pomodoro, mozzarella, fagioli, prosciutto, acciughe, olive, origano", "prezzo": null, "segni": ["pesce"] },
-            { "nome": "Siciliana", "descrizione": "Pomodoro, mozzarella, salame, olive, origano", "prezzo": null, "segni": [] },
-            { "nome": "Diavola", "descrizione": "Pomodoro, mozzarella, salame piccante, origano", "prezzo": null, "segni": ["piccante"] },
-            { "nome": "Diavolina", "descrizione": "Pomodoro, mozzarella, cipolle, capperi, olive, peperoncino, acciughe, origano", "prezzo": null, "segni": ["pesce", "piccante"] },
-            { "nome": "Salame dolce", "descrizione": "Pomodoro, mozzarella, salame dolce, origano", "prezzo": null, "segni": [] },
-            { "nome": "Crudo", "descrizione": "Pomodoro, mozzarella, prosciutto crudo, origano", "prezzo": null, "segni": [] },
-            { "nome": "Speck", "descrizione": "Pomodoro, mozzarella, speck, origano", "prezzo": null, "segni": [] },
-            { "nome": "Speck e zola", "descrizione": "Pomodoro, mozzarella, speck, gorgonzola, origano", "prezzo": null, "segni": [] },
-            { "nome": "Valtellina", "descrizione": "Pomodoro, mozzarella, rucola, grana, bresaola", "prezzo": null, "segni": [] },
-            { "nome": "Affumicata", "descrizione": "Pomodoro, mozzarella, pancetta affumicata, scamorza, origano", "prezzo": null, "segni": [] },
-            { "nome": "Braccio di Ferro", "descrizione": "Pomodoro, mozzarella, spinaci, salsiccia, origano", "prezzo": null, "segni": [] },
-            { "nome": "Americana", "descrizione": "Pomodoro, mozzarella, patatine fritte, origano", "prezzo": null, "segni": ["vegetariano"] },
-            { "nome": "Quattro formaggi", "descrizione": "Pomodoro, mozzarella, gorgonzola, fontina, toma, origano", "prezzo": null, "segni": ["vegetariano"] },
-            { "nome": "Zola", "descrizione": "Pomodoro, gorgonzola, origano", "prezzo": null, "segni": ["vegetariano"] },
-            { "nome": "Melanzane", "descrizione": "Pomodoro, mozzarella, melanzane, origano", "prezzo": null, "segni": ["vegetariano"] },
-            { "nome": "Verdure", "descrizione": "Pomodoro, mozzarella, carciofi, peperoni, melanzane, zucchine, origano", "prezzo": null, "segni": ["vegetariano"] },
-            { "nome": "Tonno e cipolle", "descrizione": "Pomodoro, mozzarella, cipolle, tonno, origano", "prezzo": null, "segni": ["pesce"] },
-            { "nome": "Frutti di mare", "descrizione": "Pomodoro, mozzarella, gamberetti, calamari, cozze, origano", "prezzo": null, "segni": ["pesce"], "surgelato": true },
-            { "nome": "Ai calamari", "descrizione": "Pomodoro, mozzarella, calamari fritti, origano", "prezzo": null, "segni": ["pesce"] },
-            { "nome": "Mare e monti", "descrizione": "Pomodoro, mozzarella, gamberi, funghi, origano", "prezzo": null, "segni": ["pesce"] },
-            { "nome": "Stefi", "descrizione": "Zucchine trifolate, gamberi, grana", "prezzo": null, "segni": ["pesce"] },
-            { "nome": "Focaccia al rosmarino", "descrizione": "", "prezzo": null, "segni": ["vegetariano"] },
-            { "nome": "Focaccia all’origano", "descrizione": "", "prezzo": null, "segni": ["vegetariano"] }
+            { "nome": "Margherita", "descrizione": "Mozzarella, pomodoro, origano", "prezzo": 7, "allergeni": [1, 7], "segni": ["vegetariano"] },
+            { "nome": "Napoli", "descrizione": "Mozzarella, pomodoro, acciughe, origano", "prezzo": 8, "allergeni": [1, 7], "allergeniDaConfermare": [4], "segni": ["pesce"] },
+            { "nome": "Marinara", "descrizione": "Pomodoro, aglio, origano", "prezzo": 5, "allergeni": [1], "segni": ["vegetariano"] },
+            { "nome": "Pugliese", "descrizione": "Mozzarella, pomodoro, cipolle, origano", "prezzo": 8, "allergeni": [1, 7], "segni": ["vegetariano"] },
+            { "nome": "Romana", "descrizione": "Mozzarella, pomodoro, capperi, acciughe, origano", "prezzo": 8.5, "allergeni": [1, 7], "allergeniDaConfermare": [4], "segni": ["pesce"] },
+            { "nome": "Funghi", "descrizione": "Mozzarella, pomodoro, funghi, origano", "prezzo": 8, "allergeni": [1, 7], "segni": ["vegetariano"] },
+            { "nome": "Carciofi", "descrizione": "Mozzarella, pomodoro, carciofi, origano", "prezzo": 8, "allergeni": [1, 7], "segni": ["vegetariano"] },
+            { "nome": "Prosciutto", "descrizione": "Mozzarella, pomodoro, prosciutto", "prezzo": 8, "allergeni": [1, 7], "segni": [] },
+            { "nome": "Capricciosa", "descrizione": "Mozzarella, pomodoro, funghi, carciofi, prosciutto cotto, origano", "prezzo": 8.5, "allergeni": [1, 7], "segni": [] },
+            { "nome": "Quattro stagioni", "descrizione": "Mozzarella, pomodoro, funghi, carciofi, prosciutto cotto, acciughe, olive", "prezzo": 9, "allergeni": [1, 7], "allergeniDaConfermare": [4], "segni": ["pesce"] },
+            { "nome": "Siciliana", "descrizione": "Mozzarella, pomodoro, salame dolce, olive, origano", "prezzo": 8.5, "allergeni": [1, 7], "segni": [] },
+            { "nome": "Diavolina", "descrizione": "Mozzarella, pomodoro, cipolle, capperi, olive, acciughe, peperoncino", "prezzo": 9, "allergeni": [1, 7], "allergeniDaConfermare": [4], "segni": ["pesce", "piccante"] },
+            { "nome": "Diavola", "descrizione": "Mozzarella, pomodoro, salame piccante", "prezzo": 9, "allergeni": [1, 7], "segni": ["piccante"] },
+            { "nome": "Frutti di mare", "descrizione": "Mozzarella, pomodoro, gamberi, calamari, cozze, polpa di granchio", "prezzo": 11.5, "allergeni": [1, 2, 7, 14], "segni": ["pesce"] },
+            { "nome": "Gallo Verde", "descrizione": "Mozzarella, pomodoro, prosciutto cotto, fagioli, acciughe, olive, origano", "prezzo": 9.5, "allergeni": [1, 7], "allergeniDaConfermare": [4], "segni": ["pesce"] },
+            { "nome": "Valtellina", "descrizione": "Mozzarella, pomodoro, bresaola, rucola, grana", "prezzo": 9.5, "allergeni": [1, 7], "segni": [] },
+            { "nome": "Quattro formaggi", "descrizione": "Mozzarella, pomodoro, gorgonzola, toma, fontina", "prezzo": 9.5, "allergeni": [1, 7], "segni": ["vegetariano"] },
+            { "nome": "Zola", "descrizione": "Mozzarella, pomodoro, gorgonzola, origano", "prezzo": 8.5, "allergeni": [1, 7], "segni": ["vegetariano"] },
+            { "nome": "Tonno e cipolle", "descrizione": "Mozzarella, pomodoro, tonno, cipolle, origano", "prezzo": 8.5, "allergeni": [1, 4, 7], "segni": ["pesce"] },
+            { "nome": "Melanzane", "descrizione": "Mozzarella, pomodoro, melanzane, origano", "prezzo": 8.5, "allergeni": [1, 7], "segni": ["vegetariano"] },
+            { "nome": "Verdure", "descrizione": "Mozzarella, pomodoro, carciofi, zucchine, melanzane, peperoni, origano", "prezzo": 9, "allergeni": [1, 7], "segni": ["vegetariano"] },
+            { "nome": "Speck", "descrizione": "Mozzarella, pomodoro, speck, origano", "prezzo": 9, "allergeni": [1, 7], "segni": [] },
+            { "nome": "Speck e zola", "descrizione": "Mozzarella, pomodoro, speck, gorgonzola, origano", "prezzo": 9.5, "allergeni": [1, 7], "segni": [] },
+            { "nome": "Salame dolce", "descrizione": "Mozzarella, pomodoro, salame dolce, origano", "prezzo": 8, "allergeni": [1, 7], "segni": [] },
+            { "nome": "Crudo", "descrizione": "Mozzarella, pomodoro, prosciutto crudo, origano", "prezzo": 9, "allergeni": [1, 7], "segni": [] },
+            { "nome": "Americana", "descrizione": "Mozzarella, pomodoro, würstel, patatine fritte, origano", "prezzo": 8.5, "allergeni": [1, 7], "segni": [] },
+            { "nome": "Braccio di Ferro", "descrizione": "Mozzarella, pomodoro, spinaci, salsiccia, origano", "prezzo": 10, "allergeni": [1, 7], "segni": [] },
+            { "nome": "Affumicata", "descrizione": "Mozzarella, pomodoro, pancetta affumicata, scamorza", "prezzo": 10, "allergeni": [1, 7], "segni": [] },
+            { "nome": "Ai calamari", "descrizione": "Mozzarella, pomodoro, calamari fritti, origano", "prezzo": 11.5, "allergeni": [1, 7, 14], "segni": ["pesce"] },
+            { "nome": "Mare e monti", "descrizione": "Mozzarella, pomodoro, gamberi, funghi, origano", "prezzo": 11.5, "allergeni": [1, 2, 7], "segni": ["pesce"] },
+            { "nome": "Stefy", "descrizione": "Zucchine trifolate, gamberi, grana", "prezzo": 11, "allergeni": [1, 2, 7], "segni": ["pesce"] },
+            { "nome": "Focaccia al rosmarino", "descrizione": "", "prezzo": 4, "allergeni": [1], "segni": ["vegetariano"] },
+            { "nome": "Focaccia all’origano", "descrizione": "", "prezzo": 4, "allergeni": [1], "segni": ["vegetariano"] }
           ]
         },
         {
           "id": "pizze-bianche",
           "titolo": "Le bianche",
           "piatti": [
-            { "nome": "Zola e mele", "descrizione": "Mozzarella, gorgonzola, mele", "prezzo": null, "segni": ["vegetariano"] },
-            { "nome": "Zola e pere", "descrizione": "Mozzarella, gorgonzola, pere", "prezzo": null, "segni": ["vegetariano"] },
-            { "nome": "Bufala", "descrizione": "Mozzarella di bufala, pomodorini, basilico", "prezzo": null, "segni": ["vegetariano"] },
-            { "nome": "Giusy", "descrizione": "Mozzarella, pomodorini Pachino, basilico", "prezzo": null, "segni": ["vegetariano"] },
-            { "nome": "Mario", "descrizione": "Mozzarella, prosciutto crudo, brie, radicchio", "prezzo": null, "segni": [] },
-            { "nome": "Riviera", "descrizione": "Mozzarella, pesto, pomodorini Pachino, gamberi, grana", "prezzo": null, "segni": ["pesce"], "surgelato": true }
+            { "nome": "Zola e mele", "descrizione": "Mozzarella, gorgonzola, mele", "prezzo": 9, "allergeni": [1, 7], "segni": ["vegetariano"] },
+            { "nome": "Zola e pere", "descrizione": "Mozzarella, gorgonzola, pere", "prezzo": 9, "allergeni": [1, 7], "segni": ["vegetariano"] },
+            { "nome": "Bufala", "descrizione": "Mozzarella di bufala, pomodorini, basilico", "prezzo": 10, "allergeni": [1, 7], "segni": ["vegetariano"] },
+            { "nome": "Giusy", "descrizione": "Mozzarella, pomodorini Pachino, basilico", "prezzo": 8.5, "allergeni": [1, 7], "segni": ["vegetariano"] },
+            { "nome": "Mario", "descrizione": "Mozzarella, prosciutto crudo, brie, radicchio", "prezzo": 9, "allergeni": [1, 7], "segni": [] },
+            { "nome": "Riviera", "descrizione": "Mozzarella, pesto, pomodorini Pachino, gamberi, grana", "prezzo": 11, "allergeni": [1, 2, 7], "segni": ["pesce"] }
           ]
         },
         {
           "id": "calzoni",
           "titolo": "I calzoni",
           "piatti": [
-            { "nome": "Calzone", "descrizione": "Mozzarella, prosciutto cotto, origano", "prezzo": null, "segni": [] },
-            { "nome": "Calzone farcito", "descrizione": "Mozzarella, prosciutto cotto, carciofi, funghi, origano", "prezzo": null, "segni": [] },
-            { "nome": "Maxi calzone", "descrizione": "Mozzarella, salame piccante, mais, gorgonzola, scaglie di grana, origano", "prezzo": null, "segni": ["piccante"] }
+            { "nome": "Calzone normale", "descrizione": "Mozzarella, prosciutto cotto, origano", "prezzo": 8, "allergeni": [1, 7], "segni": [] },
+            { "nome": "Calzone farcito", "descrizione": "Mozzarella, prosciutto cotto, carciofi, funghi, origano", "prezzo": 9, "allergeni": [1, 7], "segni": [] },
+            { "nome": "Maxi calzone", "descrizione": "Mozzarella, salame piccante, mais, gorgonzola, scaglie di grana, origano", "prezzo": 12, "allergeni": [1, 7], "segni": ["piccante"] }
           ]
         },
         {
           "id": "pizze-novita",
           "titolo": "Le novità",
           "piatti": [
-            { "nome": "Burrata", "descrizione": "Mozzarella, pomodoro, burrata, prosciutto crudo, pomodorini", "prezzo": null, "segni": [] },
-            { "nome": "Salsiccia e friarielli", "descrizione": "Mozzarella, salsiccia, friarielli", "prezzo": null, "segni": [] }
+            { "nome": "Burratina", "descrizione": "Mozzarella, pomodoro, burrata, prosciutto crudo, pomodorini", "prezzo": 12, "allergeni": [1, 7], "segni": [] },
+            { "nome": "Salsiccia e friarielli", "descrizione": "Mozzarella, salsiccia, friarielli", "prezzo": 11, "allergeni": [1, 7], "segni": [] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bevande",
+      "titolo": "Bevande",
+      "sottotitolo": "Vino, birra e caffetteria",
+      "categorie": [
+        {
+          "id": "bevande-fredde",
+          "titolo": "Bibite, vino e birra",
+          "piatti": [
+            { "nome": "Bibite in lattina", "descrizione": "", "prezzo": 3.5, "allergeni": [], "segni": [] },
+            { "nome": "Acqua in bottiglia", "descrizione": "", "prezzi": [{ "litri": 0.7, "prezzo": 3 }], "allergeni": [], "segni": [] },
+            { "nome": "Vino sfuso", "descrizione": "Bianco o rosso", "prezzi": [{ "litri": 0.25, "prezzo": 3.5 }, { "litri": 0.5, "prezzo": 6.5 }, { "litri": 1, "prezzo": 12 }], "allergeni": [], "allergeniDaConfermare": [12], "segni": [] },
+            { "nome": "Calice di vino", "descrizione": "", "prezzo": 4.5, "allergeni": [], "allergeniDaConfermare": [12], "segni": [] },
+            { "nome": "Birra blanche", "descrizione": "", "prezzi": [{ "litri": 0.2, "prezzo": 4 }, { "litri": 0.4, "prezzo": 6.5 }], "allergeni": [], "allergeniDaConfermare": [1], "segni": [] },
+            { "nome": "Birra non filtrata", "descrizione": "", "prezzi": [{ "litri": 0.2, "prezzo": 4 }, { "litri": 0.4, "prezzo": 6.5 }], "allergeni": [], "allergeniDaConfermare": [1], "segni": [] },
+            { "nome": "Birra chiara pils", "descrizione": "", "prezzi": [{ "litri": 0.2, "prezzo": 4 }, { "litri": 0.4, "prezzo": 6 }], "allergeni": [], "allergeniDaConfermare": [1], "segni": [] },
+            { "nome": "Birra rossa", "descrizione": "", "prezzi": [{ "litri": 0.2, "prezzo": 4 }, { "litri": 0.4, "prezzo": 7 }], "allergeni": [], "allergeniDaConfermare": [1], "segni": [] },
+            { "nome": "Panaché", "descrizione": "Birra e gassosa", "prezzi": [{ "litri": 0.2, "prezzo": 3.5 }, { "litri": 0.4, "prezzo": 5.5 }], "allergeni": [], "allergeniDaConfermare": [1], "segni": [] }
+          ]
+        },
+        {
+          "id": "caffetteria",
+          "titolo": "Caffetteria",
+          "piatti": [
+            { "nome": "Caffè", "descrizione": "", "prezzo": 1.5, "allergeni": [], "segni": [] },
+            { "nome": "Caffè corretto", "descrizione": "", "prezzo": 2, "allergeni": [], "segni": [] },
+            { "nome": "Cappuccino", "descrizione": "", "prezzo": 2, "allergeni": [], "allergeniDaConfermare": [7], "segni": [] },
+            { "nome": "Amari", "descrizione": "", "prezzo": 4, "allergeni": [], "segni": [] },
+            { "nome": "Grappe", "descrizione": "", "prezzo": 4, "allergeni": [], "segni": [] },
+            { "nome": "Brandy", "descrizione": "", "prezzo": 4.5, "allergeni": [], "segni": [] },
+            { "nome": "Whisky", "descrizione": "", "prezzo": 5, "allergeni": [], "segni": [] },
+            { "nome": "Whisky 5, 7, 10 e 12 anni", "descrizione": "", "prezzo": 6.5, "allergeni": [], "segni": [] },
+            { "nome": "Cognac", "descrizione": "", "prezzo": 6, "allergeni": [], "segni": [] }
           ]
         }
       ]

@@ -1,5 +1,5 @@
 // Le pagine del sito. Ogni funzione riceve ctx con i dati già nella lingua della pagina.
-import { esc, GIORNI, fasceTesto, indirizzoRiga, linkMappe, prezzo, giorniChiusura } from './dati.mjs';
+import { esc, GIORNI, fasceTesto, indirizzoRiga, linkMappe, prezzo, litri, allergeni, giorniChiusura } from './dati.mjs';
 import { head, testata, piede, coda, gallo, foto, freccia, numero, linkSocial } from './parti.mjs';
 
 const SEGNI = { vegetariano: 'segnoVegetariano', pesce: 'segnoPesce', piccante: 'segnoPiccante' };
@@ -165,6 +165,7 @@ ${coda(ctx, 'inizio', 'index')}`;
 const piatto = (ctx, p, demo) => {
   const { t, lingua } = ctx;
   const valore = demo ? p.prezzoDemo : p.prezzo;
+  const nomiAllergeni = allergeni(p).map((n) => t.voce('allergeniNomi')[n - 1]);
   const segni = (p.segni || []).filter((s) => SEGNI[s]);
   const etichette = segni.map((s) => t(SEGNI[s]));
   // Si trova un piatto anche scrivendo in italiano, dalla pagina di un'altra lingua
@@ -175,10 +176,12 @@ const piatto = (ctx, p, demo) => {
     <div class="piatto__riga">
       <h4 class="piatto__nome"${it}>${esc(p.nome)}${p.surgelato ? '*' : ''}</h4>
       ${valore != null ? `<span class="piatto__prezzo"><span class="visivamente-nascosto">${esc(t('prezzo'))} </span>${prezzo(valore, lingua.locale)}&nbsp;€${demo ? `<small>${esc(t('prezzoEsempio'))}</small>` : ''}</span>` : ''}
+      ${p.prezzi ? `<span class="piatto__prezzo piatto__formati"><span class="visivamente-nascosto">${esc(t('prezzo'))} </span>${p.prezzi.map((f) => `<span><small>${esc(litri(f.litri, lingua.locale))}</small> ${prezzo(f.prezzo, lingua.locale)}&nbsp;€</span>`).join(' ')}</span>` : ''}
     </div>
     ${p.nomeTrad ? `<p class="piatto__trad">${esc(p.nomeTrad)}</p>` : ''}
     ${p.descrizione ? `<p class="piatto__desc">${esc(p.descrizione)}</p>` : ''}
     ${segni.length ? `<p class="piatto__segni">${segni.map((s, i) => `<span class="segno segno--${s}">${esc(etichette[i])}</span>`).join('')}</p>` : ''}
+    ${nomiAllergeni.length ? `<p class="piatto__allergeni">${esc(t('allergeniPiatto', { elenco: t.elenco(nomiAllergeni) }))}</p>` : ''}
   </li>`;
 };
 
@@ -187,6 +190,7 @@ const menuPagina = (ctx) => {
   const t0 = sito.telefoni[0];
   const demo = menu.esempio && sito.anteprima;
   const tutte = menu.sezioni.flatMap((s) => s.categorie.map((c) => ({ ...c, sezione: s.id })));
+  const extra = Object.fromEntries(Object.entries(menu.extra || {}).map(([k, v]) => [k, prezzo(v, lingua.locale)]));
   return `${head(ctx, {
     titolo: t('metaTitoloMenu', { nome: sito.nomeCompleto }),
     descrizione: t('metaDescrizioneMenu', { nome: sito.nomeCompleto }),
@@ -220,7 +224,7 @@ ${testata(ctx, 'menu', 'menu')}
 
   <div class="menu-barra" data-menu-barra>
     <div class="menu-barra__in">
-      <div class="interruttore" role="group" aria-label="${esc(t('sezioneMenu'))}">
+      <div class="interruttore" style="--voci: ${menu.sezioni.length}" role="group" aria-label="${esc(t('sezioneMenu'))}">
         ${menu.sezioni.map((s, i) => `<a href="#${s.id}" class="interruttore__voce" data-sezione-link="${s.id}"${i === 0 ? ' aria-current="true"' : ''}>${esc(s.titolo)}</a>`).join('')}
         <span class="interruttore__cursore" aria-hidden="true"></span>
       </div>
@@ -239,13 +243,13 @@ ${testata(ctx, 'menu', 'menu')}
       <header class="menu-sezione__testa griglia">
         <h2 id="t-${s.id}" class="menu-sezione__titolo">${esc(s.titolo)}</h2>
         <p class="menu-sezione__sotto">${esc(s.sottotitolo)}</p>
-        ${s.nota ? `<p class="menu-sezione__nota">${esc(s.nota)}</p>` : ''}
+        ${s.nota ? `<p class="menu-sezione__nota">${esc(t.riempi(s.nota, extra))}</p>` : ''}
       </header>
       ${s.categorie.map((c) => `
       <section class="categoria griglia" id="${c.id}" aria-labelledby="t-${c.id}" data-categoria="${c.id}">
         <div class="categoria__testa">
           <h3 id="t-${c.id}" class="categoria__titolo">${esc(c.titolo)}</h3>
-          <p class="categoria__conta">${esc(t.n(s.id === 'pizzeria' ? 'pizze' : 'piatti', c.piatti.length))}</p>
+          ${s.id === 'bevande' ? '' : `<p class="categoria__conta">${esc(t.n(s.id === 'pizzeria' ? 'pizze' : 'piatti', c.piatti.length))}</p>`}
         </div>
         <ul class="piatti">
           ${c.piatti.map((p) => piatto(ctx, p, demo)).join('')}
@@ -268,7 +272,7 @@ ${testata(ctx, 'menu', 'menu')}
       </div>
       <div>
         <h2 class="titolo-piccolo">${esc(t('prezziTitolo'))}</h2>
-        <p>${menu.coperto != null ? `${esc(t('coperto', { prezzo: prezzo(menu.coperto, lingua.locale) }))} ` : ''}${esc(demo ? t('prezziDemo') : menu.notaPrezzi)}${menu.aggiornato ? ` ${esc(t('aggiornato', { data: data(ctx, menu.aggiornato) }))}` : ''}</p>
+        <p>${menu.coperto != null ? `${esc(t('coperto', { prezzo: prezzo(menu.coperto, lingua.locale) }))} ` : ''}${menu.tortaCliente != null ? `${esc(t('tortaCliente', { prezzo: prezzo(menu.tortaCliente, lingua.locale) }))} ` : ''}${esc(demo ? t('prezziDemo') : menu.notaPrezzi)}${menu.aggiornato ? ` ${esc(t('aggiornato', { data: data(ctx, menu.aggiornato) }))}` : ''}</p>
       </div>
       <div>
         <h2 class="titolo-piccolo">${esc(t('prenotaTitolo'))}</h2>

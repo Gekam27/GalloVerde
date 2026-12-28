@@ -127,7 +127,7 @@ const datiOrari = (sito) => `<script type="application/json" id="dati-orari">${j
 })}</script>`;
 
 // I testi che servono allo script, nella lingua della pagina
-const PER_LO_SCRIPT = /^(stato|quando|oraItalia|verso|canta|esito|indice$|chiudi$|giorniFrase$|piatti$|vuotoTitolo$)/;
+const PER_LO_SCRIPT = /^(stato|quando|oraItalia|verso|canta|esito|indice$|chiudi$|giorniFrase$|piatti$|risultati$|vuotoTitolo$)/;
 const testiScript = (ctx) => {
   const testi = Object.fromEntries(Object.keys(ctx.it.testi).filter((k) => PER_LO_SCRIPT.test(k)).map((k) => [k, ctx.t.voce(k)]));
   return `<script type="application/json" id="testi-js">${json({ locale: ctx.lingua.locale, ...testi })}</script>`;

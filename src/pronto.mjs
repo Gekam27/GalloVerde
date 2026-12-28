@@ -3,7 +3,7 @@
 // e lo si può lanciare a mano: npm run pronto
 
 // Le foto usate davvero nelle pagine
-const FOTO_USATE = ['sala', 'pesce', 'pizza', 'lago'];
+const FOTO_USATE = ['sala', 'pesce', 'pizza'];
 const FOTO_FAMIGLIA = ['famiglia', 'archivio1', 'archivio2'];
 
 // Partita IVA italiana: 11 cifre, l'ultima è di controllo

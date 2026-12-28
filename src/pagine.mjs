@@ -1,6 +1,6 @@
 // Le pagine del sito. Ogni funzione riceve ctx con i dati già nella lingua della pagina.
 import { esc, GIORNI, fasceTesto, indirizzoRiga, linkMappe, prezzo, litri, allergeni, giorniChiusura } from './dati.mjs';
-import { head, testata, piede, coda, gallo, foto, freccia, numero, linkSocial } from './parti.mjs';
+import { head, testata, piede, coda, logo, foto, freccia, numero } from './parti.mjs';
 
 const SEGNI = { vegetariano: 'segnoVegetariano', pesce: 'segnoPesce', piccante: 'segnoPiccante' };
 
@@ -45,7 +45,6 @@ ${testata(ctx, 'inizio', 'index')}
         <div class="insegna__azioni">
           <a class="bottone" href="tel:${t0.tel}"><span>${esc(t('prenotaTavolo'))}</span></a>
           <a class="link-freccia link-freccia--chiaro" href="menu.html">${esc(t('sfogliaMenu'))} ${freccia}</a>
-          ${linkSocial(ctx, { classe: 'insegna__social' })}
         </div>
       </div>
     </div>
@@ -79,7 +78,6 @@ ${testata(ctx, 'inizio', 'index')}
     <div class="storia__in griglia">
       <div class="storia__margine">
         <p class="storia__anni">${esc(sito.storia.annoApertura ? t('storiaDal', { anno: sito.storia.annoApertura }) : t('storiaDa', { anni }))}</p>
-        ${gallo(ctx.galloSVG, { classe: 'storia__gallo' })}
       </div>
       <div class="storia__testo">
         <h2 id="storia-titolo" class="titolo-sezione">${esc(t('storiaTitolo'))}</h2>
@@ -134,13 +132,12 @@ ${testata(ctx, 'inizio', 'index')}
           <span class="dove__comune">${esc(sito.indirizzo.cap || '')} ${esc(sito.indirizzo.comune)} (${esc(sito.indirizzo.provincia)})${estero ? `, ${esc(t('paese'))}` : ''}</span>
         </address>
         <p class="dove__zona">${esc(t('doveZona', { regione: sito.indirizzo.regione, zona: sito.indirizzo.zona }))}</p>
-        <p class="dove__azioni">
-          <a class="bottone bottone--verde" href="${mappe.indicazioni}" rel="noopener"><span>${esc(t('indicazioniStradali'))}</span>${freccia}</a>
-          <a class="link-sottile" href="${mappe.apple}" rel="noopener">${esc(t('mappeApple'))}</a>
-          <button class="link-sottile copia" type="button" data-copia="${esc(`${sito.nomeCompleto}, ${indirizzoRiga(sito.indirizzo)}${estero ? `, ${t('paese')}` : ''}`)}" data-copiato="${esc(t('copiato'))}">${esc(t('copiaIndirizzo'))}</button>
-        </p>
       </div>
-      ${foto(ctx, 'lago', { classe: 'dove__foto', sizes: '(min-width: 900px) 34vw, 100vw' })}
+      <p class="dove__azioni">
+        <a class="bottone bottone--verde" href="${mappe.indicazioni}" rel="noopener"><span>${esc(t('indicazioniStradali'))}</span>${freccia}</a>
+        <a class="link-sottile" href="${mappe.apple}" rel="noopener">${esc(t('mappeApple'))}</a>
+        <button class="link-sottile copia" type="button" data-copia="${esc(`${sito.nomeCompleto}, ${indirizzoRiga(sito.indirizzo)}${estero ? `, ${t('paese')}` : ''}`)}" data-copiato="${esc(t('copiato'))}">${esc(t('copiaIndirizzo'))}</button>
+      </p>
       <div class="prenota" id="prenota" aria-labelledby="prenota-titolo">
         <h2 id="prenota-titolo" class="titolo-sezione">${esc(t('prenotaTitolo'))}</h2>
         <p>${esc(t('prenotaTesto'))}</p>
@@ -206,7 +203,7 @@ ${testata(ctx, 'menu', 'menu')}
         <p class="lede">${esc(t('menuLede'))}</p>
         ${demo ? `<p class="nota-anteprima nota-anteprima--scura">${esc(t('menuEsempio'))}</p>` : ''}
       </div>
-      ${gallo(ctx.galloSVG, { classe: 'menu-testa__gallo' })}
+      ${logo(ctx, 'menu-testa__gallo')}
     </div>
   </header>
 
@@ -258,7 +255,6 @@ ${testata(ctx, 'menu', 'menu')}
     </section>`).join('')}
 
     <div class="menu-vuoto" data-vuoto hidden>
-      ${gallo(ctx.galloSVG, { classe: 'menu-vuoto__gallo' })}
       <p class="menu-vuoto__titolo">${esc(t('vuotoTitolo'))}</p>
       <p>${esc(t('vuotoTesto', { telefono: '\u0000' })).replace('\u0000', `<a href="tel:${t0.tel}">${esc(numero(ctx, t0))}</a>`)}</p>
       <button type="button" class="link-sottile" data-azzera>${esc(t('vuotoAzzera'))}</button>
@@ -333,7 +329,6 @@ const nonTrovata = (ctx) => {
 ${testata(ctx, '', '404')}
 <main id="contenuto" class="nonc">
   <div class="nonc__in">
-    ${gallo(ctx.galloSVG, { classe: 'nonc__gallo' })}
     <h1 class="nonc__titolo">${esc(t('nonTrovataTitolo'))}</h1>
     <p class="lede">${esc(t('nonTrovataTesto'))}</p>
     <p class="nonc__azioni"><a class="bottone" href="index.html"><span>${esc(t('tornaInizio'))}</span>${freccia}</a> <a class="link-freccia link-freccia--chiaro" href="menu.html">${esc(t('vaiMenu'))} ${freccia}</a></p>

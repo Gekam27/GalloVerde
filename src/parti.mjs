@@ -13,27 +13,15 @@ const versione = (path) => createHash('sha256')
 const CSS_V = versione('css/sito.css');
 const JS_V = versione('js/sito.js');
 
-// Il gallo: disegno a linea (assets/img/gallo.svg). Con disegna=true ogni tratto viene animato.
-export const gallo = (svg, { classe = '', disegna = false, etichetta = '' } = {}) => {
-  let interno = svg.slice(svg.indexOf('>') + 1, svg.lastIndexOf('</svg>')).replace(/<!--.*?-->/g, '');
-  if (disegna) {
-    let i = 0;
-    interno = interno.replace(/<path /g, () => `<path pathLength="1" style="--i:${i++}" `);
-  }
-  const a11y = etichetta ? `role="img" aria-label="${esc(etichetta)}"` : 'aria-hidden="true" focusable="false"';
-  return `<svg class="gallo ${classe}${disegna ? ' gallo--disegna' : ''}" viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" ${a11y}>${interno}</svg>`;
-};
-
-// Solo la testa del gallo, per marchio piccolo e favicon
-export const testaGallo = (classe = '') => `<svg class="testa ${classe}" viewBox="140 30 74 74" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M150 52c-3-9 3-15 9-10c0-10 9-13 13-5c3-9 13-9 14 0c6-6 14-1 10 8"/><path d="M150 56c4-6 14-9 24-7c10 2 17 9 19 17"/><path d="M193 66l15 5l-16 5"/><circle cx="178" cy="62" r="3.4" fill="currentColor" stroke="none"/><path d="M188 80c3 9 0 17-7 17c-6 0-7-8-3-15"/><path d="M150 56c-8 14-10 30-6 44"/><path d="M182 82c-2 14-1 24 4 36"/></svg>`;
+export const logo = (ctx, classe) => `<img class="${classe}" src="${ctx.radice}assets/img/gallo-ufficiale.png" width="456" height="505" alt="">`;
 
 // Loghi ufficiali, monocromatici: prendono il colore del testo. L'ordine è quello di visualizzazione
 const SOCIAL = [
-  { id: 'instagram', nome: 'Instagram', logo: 'M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077' },
   { id: 'facebook', nome: 'Facebook', logo: 'M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z' },
+  { id: 'instagram', nome: 'Instagram', logo: 'M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077' },
 ];
 
-// I collegamenti social configurati in content/sito.json (hero e piè di pagina).
+// I collegamenti social configurati in content/sito.json (testata e piè di pagina).
 // Senza indirizzi restituisce una stringa vuota. Con nomi: true mostra il nome al posto del logo.
 export const linkSocial = (ctx, { classe = '', nomi = false } = {}) => {
   const { sito, t } = ctx;
@@ -73,7 +61,7 @@ export const foto = (ctx, chiave, { classe = '', sizes = '100vw', priorita = fal
   // La descrizione dello scatto da fare è una nota per chi cura il sito: solo in italiano
   const scatto = ctx.lingua.codice === 'it' ? esc(f.scatto || '') : '';
   const nota = ctx.sito.anteprima ? `<span class="foto__nota"><b>${esc(t('fotoDaRealizzare'))}</b>${scatto}</span>` : '';
-  return `<figure class="foto foto--vuota ${classe}"><div class="foto__cornice" role="img" aria-label="${esc(f.alt)}">${gallo(ctx.galloSVG, { classe: 'foto__gallo' })}${nota}</div>${cap}</figure>`;
+  return `<figure class="foto foto--vuota ${classe}"><div class="foto__cornice" role="img" aria-label="${esc(f.alt)}">${nota}</div>${cap}</figure>`;
 };
 
 export const head = (ctx, { titolo, descrizione, pagina }) => {
@@ -102,7 +90,7 @@ ${tradotta ? lingue.filter((l) => l !== lingua).map((l) => `<meta property="og:l
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${sito.url.replace(/\/$/, '')}/assets/img/condivisione.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${radice}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${radice}assets/img/favicon.png" type="image/png">
 <link rel="manifest" href="${radice}site.webmanifest">
 <link rel="preload" href="${radice}assets/fonts/sofia-sans-extra-condensed.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${radice}assets/fonts/sofia-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -180,7 +168,8 @@ export const testata = (ctx, attiva, pagina) => {
 ${striscia(ctx, pagina)}
 <header class="testata">
   <div class="testata__in">
-    <a class="marchio" href="index.html" aria-label="${esc(t('marchioEtichetta', { nome: ctx.sito.nome }))}">${testaGallo('marchio__testa')}<span class="marchio__nome">Gallo Verde</span></a>
+    <a class="marchio" href="index.html" aria-label="${esc(t('marchioEtichetta', { nome: ctx.sito.nome }))}">${logo(ctx, 'marchio__testa')}<span class="marchio__nome">Gallo Verde</span></a>
+    ${linkSocial(ctx, { classe: 'testata__social' })}
     <nav class="nav" aria-label="${esc(t('navPrincipale'))}">
       <ul>
         ${voci(t).map(([k, href, label]) => `<li><a href="${href}"${k === attiva ? ' aria-current="page"' : ''}>${esc(label)}</a></li>`).join('')}
@@ -210,7 +199,7 @@ const indice = (ctx, pagina) => {
       ${sito.telefoni.map((tel) => `<a href="tel:${tel.tel}">${esc(numero(ctx, tel))}</a>`).join('')}
       <span>${esc(sito.indirizzo.via)}<br>${esc(sito.indirizzo.comune)} (${esc(sito.indirizzo.provincia)})</span>
     </div>
-    ${gallo(ctx.galloSVG, { classe: 'indice__gallo' })}
+
   </div>
 </div>`;
 };
@@ -235,7 +224,7 @@ export const piede = (ctx, pagina) => {
   return `<footer class="piede">
   <div class="piede__in">
     <div class="piede__insegna">
-      ${gallo(ctx.galloSVG, { classe: 'piede__gallo' })}
+      ${logo(ctx, 'piede__gallo')}
       <p class="piede__nome">Gallo Verde</p>
       <p class="piede__sotto">${esc(sito.storia.annoApertura ? t('piedeDal', { anno: sito.storia.annoApertura }) : t('piedeSotto'))}</p>
     </div>

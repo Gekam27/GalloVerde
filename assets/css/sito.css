@@ -151,8 +151,8 @@ table { border-collapse: collapse; }
   max-width: var(--max); margin-inline: auto; padding: 0 var(--margine);
   min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px;
 }
-.marchio { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; min-height: 48px; }
-.marchio__testa { width: 34px; height: 34px; color: var(--tuorlo); transition: transform .35s var(--ease); transform-origin: 30% 80%; }
+.marchio { white-space: nowrap; display: inline-flex; align-items: center; gap: 10px; text-decoration: none; min-height: 48px; }
+.marchio__testa { width: 36px; height: auto; transition: transform .35s var(--ease); transform-origin: 30% 80%; }
 .marchio:hover .marchio__testa { transform: rotate(-12deg); }
 .marchio__nome { font: 850 30px/1 var(--f-insegna); letter-spacing: -.005em; }
 .nav ul { display: flex; align-items: center; gap: clamp(16px, 2.2vw, 34px); }
@@ -184,10 +184,9 @@ table { border-collapse: collapse; }
 .indice[hidden] { display: block; visibility: hidden; clip-path: inset(0 0 100% 0); pointer-events: none; transition: clip-path .35s var(--ease), visibility 0s .35s; }
 .indice nav a { display: block; font: 850 clamp(48px, 15vw, 84px)/.98 var(--f-insegna); text-decoration: none; padding: 2px 0; }
 .indice nav a:hover { color: var(--tuorlo); }
-.indice__piede { margin-top: 36px; display: grid; justify-items: start; gap: 6px; font: 600 18px/1.4 var(--f-ui); max-width: 58%; position: relative; z-index: 1; }
+.indice__piede { margin-top: 36px; display: grid; justify-items: start; gap: 6px; font: 600 18px/1.4 var(--f-ui); position: relative; z-index: 1; }
 .indice__piede span { font-weight: 500; opacity: .85; }
 .indice__piede a { font-variant-numeric: tabular-nums; }
-.indice__gallo { width: 38vw; max-width: 200px; color: var(--tuorlo); position: absolute; right: var(--margine); bottom: calc(96px + env(safe-area-inset-bottom)); opacity: .9; }
 body.indice-aperto { overflow: hidden; }
 
 /* ---------- insegna (apertura della pagina iniziale) ---------- */
@@ -213,7 +212,7 @@ html[data-momento="sera"] .p-inizio .indice { background: var(--verde-notte); }
 .insegna__verde-parola { grid-row: 2; justify-self: end; margin-right: -.02em; }
 .insegna__gallo {
   grid-column: 1; grid-row: 1; align-self: end; justify-self: end;
-  width: calc(var(--mega) * .66); margin-right: calc(var(--mega) * .04); transform: translateY(-10%); position: relative;
+  width: calc(var(--mega) * .76); margin-right: calc(var(--mega) * .025); transform: translateY(-5%); position: relative;
 }
 .insegna__foto { grid-column: 2; grid-row: 1 / 4; position: relative; }
 .insegna__foto .foto__cornice { position: absolute; inset: 0; aspect-ratio: auto; }
@@ -230,19 +229,20 @@ html[data-momento="sera"] .p-inizio .indice { background: var(--verde-notte); }
 .social svg { width: 22px; height: 22px; }
 .social--nomi { gap: 0 14px; margin-block: -12px; }
 
-/* Nella hero, di fianco ai pulsanti, le icone stanno a destra. Se vanno su una riga
-   tutta loro (più larga di 240px) partono da sinistra e un filetto riempie il resto.
-   I margini di 11px allineano i loghi, non le aree da toccare, ai bordi della colonna. */
-.insegna__social { flex: 1 1 auto; margin-inline: -11px; }
-.insegna__social li { flex: none; }
-.insegna__social li:first-child { margin-left: auto; }
-.insegna__social::after {
-  content: ""; flex: 1 1 0; height: 1px; background: rgb(242 239 230 / .3);
-  max-width: clamp(0px, (100% - 240px) * 999, 100%);
-  margin-right: clamp(0px, (100% - 240px) * 999, 11px);
+.testata__social { margin-right: auto; }
+@media (max-width: 1100px) {
+  .testata__in { gap: 8px; }
 }
-@media (min-width: 1101px) { .insegna__social::after { display: none; } }
-@media (min-width: 761px) and (max-width: 1100px) { .insegna__azioni:has(.insegna__social) { column-gap: 16px; } }
+@media (max-width: 900px) {
+  .testata__social { margin-left: auto; margin-right: 0; }
+}
+@media (max-width: 460px) {
+  .apri-indice { min-width: 44px; padding: 0; justify-content: center; }
+  .apri-indice span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .testata__in { gap: 2px; }
+  .marchio { gap: 5px; }
+  .testata__social svg { width: 20px; height: 20px; }
+}
 
 /* il gallo canta */
 .canta { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; border-radius: 50%; }
@@ -252,18 +252,11 @@ html[data-momento="sera"] .p-inizio .indice { background: var(--verde-notte); }
   font: italic 500 clamp(18px, 1.8vw, 26px)/1 var(--f-testo); color: var(--calce);
   opacity: 0; transform: translate(-6px, 6px) rotate(-8deg); pointer-events: none; white-space: nowrap;
 }
-.gallo .g-testa { transform-box: view-box; transform-origin: 150px 100px; transition: transform .4s var(--ease); }
 .insegna__gallo:hover .gallo { transform: rotate(-6deg); }
 .insegna__gallo.sta-cantando .gallo { animation: canto .9s var(--ease); }
 .insegna__gallo.sta-cantando .verso { animation: verso 1.6s var(--ease); }
 @keyframes canto { 0% { transform: rotate(0); } 25% { transform: rotate(-22deg); } 60% { transform: rotate(-18deg); } 100% { transform: rotate(0); } }
 @keyframes verso { 0% { opacity: 0; transform: translate(-6px, 6px) rotate(-8deg); } 20% { opacity: 1; transform: translate(0, 0) rotate(-8deg); } 75% { opacity: 1; } 100% { opacity: 0; transform: translate(10px, -10px) rotate(-8deg); } }
-
-/* disegno del gallo al caricamento */
-.gallo--disegna path { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; animation: traccia .9s var(--ease) forwards; animation-delay: calc(.15s + var(--i) * 55ms); }
-.gallo--disegna circle { opacity: 0; animation: appari .3s 1.4s forwards; }
-@keyframes traccia { 0% { opacity: 0; } 4% { opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
-@keyframes appari { to { opacity: 1; } }
 
 /* ---------- fotografie ---------- */
 .foto { position: relative; }
@@ -277,7 +270,6 @@ html[data-momento="sera"] .p-inizio .indice { background: var(--verde-notte); }
     #E6E1D4;
   display: grid; place-items: center;
 }
-.foto__gallo { width: 38%; max-width: 160px; color: rgb(14 92 54 / .22); }
 .foto__nota {
   position: absolute; left: 12px; right: 12px; bottom: 12px;
   font: 500 14px/1.35 var(--f-ui); color: var(--grigio);
@@ -321,7 +313,6 @@ html[data-momento="sera"] .p-inizio .indice { background: var(--verde-notte); }
 .storia__in { row-gap: clamp(48px, 6vw, 96px); }
 .storia__margine { grid-column: 1 / 4; }
 .storia__anni { font: 850 clamp(40px, 4.4vw, 68px)/.9 var(--f-insegna); color: var(--verde); max-width: 5em; }
-.storia__gallo { width: clamp(90px, 10vw, 150px); color: var(--verde); margin-top: 28px; }
 .storia__testo { grid-column: 4 / 11; }
 .storia__grande { font: 400 clamp(28px, 3.3vw, 50px)/1.16 var(--f-testo); letter-spacing: -.01em; margin-bottom: .7em; }
 .storia__corpo { font-size: clamp(19px, 1.5vw, 22px); max-width: 32em; color: var(--grigio); }
@@ -363,17 +354,17 @@ html[data-momento="sera"] .p-inizio .indice { background: var(--verde-notte); }
 
 /* ---------- dove siamo e prenota ---------- */
 .dove { padding-block: var(--sezione); }
-.dove__in { row-gap: clamp(56px, 7vw, 112px); align-items: start; }
+.dove__in { row-gap: 0; align-items: start; }
 .dove__indirizzo { grid-column: 1 / 8; }
 .dove address { display: grid; gap: 8px; margin-bottom: 20px; }
 .dove__via { font: 900 clamp(60px, 8.4vw, 136px)/.84 var(--f-insegna); color: var(--verde); letter-spacing: -.015em; }
 .dove__comune { font: 650 clamp(20px, 1.8vw, 26px)/1.2 var(--f-ui); }
 .dove__zona { font-style: italic; color: var(--grigio); margin-bottom: 30px; }
-.dove__azioni { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; }
+.dove__azioni { grid-column: 8 / -1; align-self: center; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; }
 .copia { position: relative; }
 .copia[data-fatto]::after { content: attr(data-copiato); position: absolute; left: 0; top: -22px; font: 700 13px var(--f-ui); color: var(--verde); }
-.dove__foto { grid-column: 9 / 13; --rapporto: 4 / 5; }
 .prenota {
+  margin-top: clamp(56px, 7vw, 112px);
   grid-column: 1 / -1;
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter);
   grid-template-rows: auto 1fr;
@@ -398,6 +389,7 @@ body:has(.anteprima) .piede { padding-bottom: 28px; }
   display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, auto); column-gap: clamp(32px, 4.5vw, 72px); row-gap: 40px;
 }
 .piede__insegna { grid-column: 1; }
+.piede__gallo, .menu-testa__gallo { height: auto; }
 .piede__gallo { width: clamp(110px, 12vw, 170px); color: var(--tuorlo); margin-bottom: 18px; }
 .piede__nome { font: 900 clamp(64px, 7vw, 112px)/.82 var(--f-insegna); letter-spacing: -.015em; }
 .piede__sotto { font: italic 400 20px var(--f-testo); margin-top: 10px; opacity: .85; }
@@ -595,7 +587,6 @@ html[data-momento="sera"] .menu-testa { background: var(--verde-notte); }
 .piatto[hidden], .categoria[hidden], .menu-sezione[hidden] { display: none; }
 
 .menu-vuoto { max-width: 560px; margin: 64px auto; padding-inline: var(--margine); text-align: left; }
-.menu-vuoto__gallo { width: 120px; color: var(--verde); transform: scaleX(-1); margin-bottom: 16px; }
 .menu-vuoto__titolo { font: 850 48px/1 var(--f-insegna); color: var(--verde); margin-bottom: 10px; }
 
 .menu-note { padding-top: clamp(48px, 6vw, 96px); row-gap: 28px; }
@@ -605,7 +596,6 @@ html[data-momento="sera"] .menu-testa { background: var(--verde-notte); }
 /* ---------- 404 ---------- */
 .nonc { background: var(--verde); color: var(--calce); }
 .nonc__in { max-width: var(--max); margin-inline: auto; padding: clamp(48px, 8vw, 120px) var(--margine) var(--sezione); }
-.nonc__gallo { width: clamp(140px, 18vw, 240px); color: var(--tuorlo); transform: scaleX(-1); margin-bottom: 32px; }
 .nonc__titolo { font: 900 clamp(72px, 12vw, 200px)/.84 var(--f-insegna); letter-spacing: -.02em; margin-bottom: 24px; }
 .nonc__azioni { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; margin-top: 32px; }
 
@@ -631,7 +621,7 @@ html[data-momento="sera"] .menu-testa { background: var(--verde-notte); }
   .apri-indice { display: inline-flex; }
   .testata__in { min-height: 64px; }
   body.indice-aperto .testata { position: fixed; inset: 0 0 auto; }
-  .marchio__nome { font-size: 28px; }
+  .marchio__nome { font-size: clamp(24px, 7vw, 28px); }
 
 
   .cucina__foto { grid-column: 1 / -1; grid-row: auto; }
@@ -642,7 +632,6 @@ html[data-momento="sera"] .menu-testa { background: var(--verde-notte); }
   .pizzeria__tavola { margin-top: -48px; width: calc(100% - var(--margine)); margin-right: 0; }
 
   .storia__margine { grid-column: 1 / -1; display: flex; align-items: end; justify-content: space-between; gap: 24px; }
-  .storia__gallo { margin-top: 0; width: 96px; }
   .storia__testo { grid-column: 1 / -1; }
   .storia__foto--a { grid-column: 1 / -1; }
   .storia__foto--b { grid-column: 1 / 7; margin-top: 32px; }
@@ -650,8 +639,7 @@ html[data-momento="sera"] .menu-testa { background: var(--verde-notte); }
 
   .orari__ora, .orari__tabella { grid-column: 1 / -1; }
 
-  .dove__indirizzo { grid-column: 1 / -1; }
-  .dove__foto { grid-column: 1 / -1; --rapporto: 3 / 2; }
+  .dove__indirizzo, .dove__azioni { grid-column: 1 / -1; }
   .prenota .titolo-sezione, .prenota > p, .prenota > p:first-of-type, .prenota__mail, .prenota__numeri { grid-column: 1 / -1; grid-row: auto; }
   .prenota__numeri { margin: 12px 0 8px; }
 
@@ -703,11 +691,6 @@ html[data-momento="sera"] .menu-testa { background: var(--verde-notte); }
   .insegna__foto { grid-column: 1; grid-row: 4; margin: 24px calc(-1 * var(--margine)) 0; height: clamp(188px, 58vw, 310px); }
   .insegna__testo { margin-top: 22px; }
   .insegna__lede { margin-bottom: 14px; }
-  /* 190px sta, in tutte le lingue, tra la larghezza del secondo pulsante e quella dei due
-     affiancati: se sono su una riga i social vanno a capo, se sono su due stanno accanto al
-     secondo. Da ricontrollare se cambiano i testi dei pulsanti */
-  .insegna__social { flex-basis: calc(100% - 190px); }
-  .insegna__in:has(.insegna__social) .insegna__foto { margin-top: 12px; }
 }
 @media (max-width: 560px) {
   .insegna__azioni { gap: 10px 18px; }
@@ -731,8 +714,6 @@ html[data-momento="sera"] .menu-testa { background: var(--verde-notte); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; animation-delay: 0s !important; }
-  .gallo--disegna path { stroke-dashoffset: 0; opacity: 1; }
-  .gallo--disegna circle { opacity: 1; }
   @view-transition { navigation: none; }
 }
 

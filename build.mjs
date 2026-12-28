@@ -20,7 +20,6 @@ const sito = await leggiJSON('content/sito.json');
 // ad esempio SITO_URL=https://utente.github.io/GalloVerde/ node build.mjs
 if (process.env.SITO_URL) sito.url = process.env.SITO_URL.replace(/\/?$/, '/');
 const menu = await leggiJSON('content/menu.json');
-const galloSVG = await readFile(join(root, 'assets/img/gallo.svg'), 'utf8');
 const immagini = existsSync(join(root, 'assets/img/foto/manifest.json'))
   ? await leggiJSON('assets/img/foto/manifest.json')
   : {};
@@ -47,7 +46,7 @@ for (const lingua of lingue) {
   const ctx = {
     sito: unisci(sito, lingua.sito),
     menu: traduciMenu(menu, lingua.menu),
-    galloSVG, immagini, anno: new Date().getFullYear(),
+    immagini, anno: new Date().getFullYear(),
     lingua, lingue, it, tutte,
     t: tutte[lingua.codice],
     radice: lingua.cartella ? '../' : '',
@@ -74,7 +73,7 @@ await writeFile(join(out, 'sitemap.xml'),
 await writeFile(join(out, 'site.webmanifest'), JSON.stringify({
   name: sito.nomeCompleto, short_name: sito.nome, lang: lingue[0].hreflang, start_url: './', display: 'browser',
   background_color: '#0E5C36', theme_color: '#0E5C36',
-  icons: [{ src: 'assets/img/favicon.svg', type: 'image/svg+xml', sizes: 'any' }],
+  icons: [{ src: 'assets/img/favicon.png', type: 'image/png', sizes: '192x192' }],
 }, null, 2));
 
 console.log(`Gallo Verde: ${generate} pagine in ${lingue.length} lingue (${lingue.map((l) => l.codice).join(', ')}) in dist/`);

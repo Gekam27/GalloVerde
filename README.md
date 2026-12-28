@@ -17,7 +17,7 @@ src/                  Page templates (index, menu, privacy, 404), shared parts, 
 scripts/              Photo pipeline, translation helper
 assets/css/sito.css   All styles
 assets/js/sito.js     Status, mobile index, menu search/filters
-assets/img/gallo.svg  The rooster illustration (source of every rooster on the site)
+assets/img/gallo-crema.svg  Animated official logo for the homepage (static version in gallo-ufficiale.png)
 assets/fonts/         Sofia Sans, Sofia Sans Extra Condensed, Newsreader (SIL OFL)
 build.mjs             Zero-dependency build → dist/
 research/             Visual research and art directions

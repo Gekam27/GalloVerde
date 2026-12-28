@@ -217,15 +217,15 @@
     },
     "foto": {
       "pesce": {
-        "alt": "木桌上的蛤蜊意大利面，配柠檬",
-        "didascalia": "来自厨房：海鲜意面。"
+        "alt": "番茄汁贻贝和蛤蜊",
+        "didascalia": "海鲜。"
       },
       "sala": {
-        "alt": "餐厅里摆好餐具的圆桌和木椅",
+        "alt": "窗边摆好的餐桌",
         "didascalia": "开餐前的餐厅。"
       },
       "pizza": {
-        "alt": "一张刚出炉的玛格丽特披萨，饼边微焦",
+        "alt": "配火腿、樱桃番茄和罗勒的披萨",
         "didascalia": "刚刚出炉。"
       },
       "legna": {
@@ -237,16 +237,16 @@
         "didascalia": "前往湖边。"
       },
       "famiglia": {
-        "alt": "Gallo Verde一家人在餐厅门口",
-        "didascalia": "Gallo Verde一家人。"
+        "alt": "餐厅立柱之间摆好的餐桌",
+        "didascalia": "夜晚的餐厅。"
       },
       "archivio1": {
-        "alt": "餐厅的老照片",
-        "didascalia": "来自家庭相册。"
+        "alt": "身穿白色厨师服、佩戴奖牌并手持奖状的披萨师傅",
+        "didascalia": "我们的披萨获得的荣誉。"
       },
       "archivio2": {
-        "alt": "一家人工作时的老照片",
-        "didascalia": "来自家庭相册。"
+        "alt": "在 Gallo Verde 用餐的客人",
+        "didascalia": "用餐时光。"
       }
     }
   },

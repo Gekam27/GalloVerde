@@ -217,15 +217,15 @@
     },
     "foto": {
       "pesce": {
-        "alt": "Spaghetti met venusschelpen en citroen, op een houten tafel",
-        "didascalia": "Uit de keuken: pasta met vis."
+        "alt": "Mosselen en venusschelpen in tomatensaus",
+        "didascalia": "Zeevruchten."
       },
       "sala": {
-        "alt": "Gedekte ronde tafel in een zaal met houten stoelen",
+        "alt": "Gedekte tafel bij de ramen",
         "didascalia": "De zaal, voordat de gasten komen."
       },
       "pizza": {
-        "alt": "Een pizza margherita net uit de oven, met een licht geblakerde rand",
+        "alt": "Pizza met ham, kerstomaatjes en basilicum",
         "didascalia": "Net uit de oven."
       },
       "legna": {
@@ -237,16 +237,16 @@
         "didascalia": "Richting het meer."
       },
       "famiglia": {
-        "alt": "De familie van Gallo Verde bij de ingang van het restaurant",
-        "didascalia": "De familie van Gallo Verde."
+        "alt": "Gedekte tafels tussen de zuilen in de eetzaal",
+        "didascalia": "De eetzaal in de avond."
       },
       "archivio1": {
-        "alt": "Archieffoto van het restaurant",
-        "didascalia": "Uit het familiearchief."
+        "alt": "Pizzabakker in witte jas met medaille en onderscheiding",
+        "didascalia": "Een prijs voor onze pizza."
       },
       "archivio2": {
-        "alt": "Archieffoto van de familie aan het werk",
-        "didascalia": "Uit het familiearchief."
+        "alt": "Gasten aan tafel bij Gallo Verde",
+        "didascalia": "Tijdens het diner."
       }
     }
   },

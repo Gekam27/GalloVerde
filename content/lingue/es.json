@@ -217,15 +217,15 @@
     },
     "foto": {
       "pesce": {
-        "alt": "Espaguetis con almejas y limón, sobre una mesa de madera",
-        "didascalia": "De la cocina: primeros de pescado."
+        "alt": "Mejillones y almejas con tomate",
+        "didascalia": "El marisco."
       },
       "sala": {
-        "alt": "Mesa redonda puesta en un comedor con sillas de madera",
+        "alt": "Mesa puesta junto a los ventanales",
         "didascalia": "El comedor, antes del servicio."
       },
       "pizza": {
-        "alt": "Una pizza margherita recién salida del horno, con el borde tostado",
+        "alt": "Pizza con jamón, tomates cherry y albahaca",
         "didascalia": "Recién salida del horno."
       },
       "legna": {
@@ -237,16 +237,16 @@
         "didascalia": "Hacia el lago."
       },
       "famiglia": {
-        "alt": "La familia de Gallo Verde en la entrada del restaurante",
-        "didascalia": "La familia de Gallo Verde."
+        "alt": "Mesas preparadas entre las columnas del comedor",
+        "didascalia": "El comedor por la noche."
       },
       "archivio1": {
-        "alt": "Fotografía de archivo del restaurante",
-        "didascalia": "Del archivo familiar."
+        "alt": "Pizzero de chaqueta blanca con una medalla y un premio",
+        "didascalia": "Un premio para nuestra pizza."
       },
       "archivio2": {
-        "alt": "Fotografía de archivo de la familia trabajando",
-        "didascalia": "Del archivo familiar."
+        "alt": "Comensales en el Gallo Verde",
+        "didascalia": "Durante el servicio."
       }
     }
   },

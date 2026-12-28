@@ -217,15 +217,15 @@
     },
     "foto": {
       "pesce": {
-        "alt": "Spaghetti with clams and lemon on a wooden table",
-        "didascalia": "From the kitchen: seafood pasta."
+        "alt": "Mussels and clams in tomato sauce",
+        "didascalia": "Shellfish."
       },
       "sala": {
-        "alt": "A round table laid in a dining room with wooden chairs",
+        "alt": "Table set by the windows",
         "didascalia": "The dining room, before service."
       },
       "pizza": {
-        "alt": "A freshly baked margherita pizza with a charred crust",
+        "alt": "Pizza with ham, cherry tomatoes and basil",
         "didascalia": "Straight out of the oven."
       },
       "legna": {
@@ -237,16 +237,16 @@
         "didascalia": "Towards the lake."
       },
       "famiglia": {
-        "alt": "The Gallo Verde family at the restaurant entrance",
-        "didascalia": "The Gallo Verde family."
+        "alt": "Tables set between the dining room columns",
+        "didascalia": "The dining room in the evening."
       },
       "archivio1": {
-        "alt": "Archive photograph of the restaurant",
-        "didascalia": "From the family archive."
+        "alt": "Pizza chef in a white jacket holding an award and wearing a medal",
+        "didascalia": "An award for our pizza."
       },
       "archivio2": {
-        "alt": "Archive photograph of the family at work",
-        "didascalia": "From the family archive."
+        "alt": "Guests dining at Gallo Verde",
+        "didascalia": "During service."
       }
     }
   },

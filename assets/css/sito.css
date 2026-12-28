@@ -213,11 +213,11 @@ html[data-momento="sera"] .p-inizio .indice { background: var(--verde-notte); }
 .insegna__verde-parola { grid-row: 2; justify-self: end; margin-right: -.02em; }
 .insegna__gallo {
   grid-column: 1; grid-row: 1; align-self: end; justify-self: end;
-  width: calc(var(--mega) * .76); color: var(--tuorlo); position: relative;
+  width: calc(var(--mega) * .66); margin-right: calc(var(--mega) * .04); transform: translateY(-10%); position: relative;
 }
 .insegna__foto { grid-column: 2; grid-row: 1 / 4; position: relative; }
 .insegna__foto .foto__cornice { position: absolute; inset: 0; aspect-ratio: auto; }
-.insegna__gallo .gallo { width: 100%; height: auto; overflow: visible; }
+.insegna__gallo .gallo { display: block; width: 100%; height: auto; overflow: visible; }
 .insegna__testo { grid-column: 1; grid-row: 3; margin-top: clamp(24px, 2.8vw, 42px); }
 .insegna__lede { font: 400 clamp(19px, 1.65vw, 25px)/1.32 var(--f-testo); max-width: 24em; margin-bottom: 20px; }
 .insegna__azioni { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
@@ -253,8 +253,8 @@ html[data-momento="sera"] .p-inizio .indice { background: var(--verde-notte); }
   opacity: 0; transform: translate(-6px, 6px) rotate(-8deg); pointer-events: none; white-space: nowrap;
 }
 .gallo .g-testa { transform-box: view-box; transform-origin: 150px 100px; transition: transform .4s var(--ease); }
-.insegna__gallo:hover .g-testa { transform: rotate(-6deg); }
-.insegna__gallo.sta-cantando .g-testa { animation: canto .9s var(--ease); }
+.insegna__gallo:hover .gallo { transform: rotate(-6deg); }
+.insegna__gallo.sta-cantando .gallo { animation: canto .9s var(--ease); }
 .insegna__gallo.sta-cantando .verso { animation: verso 1.6s var(--ease); }
 @keyframes canto { 0% { transform: rotate(0); } 25% { transform: rotate(-22deg); } 60% { transform: rotate(-18deg); } 100% { transform: rotate(0); } }
 @keyframes verso { 0% { opacity: 0; transform: translate(-6px, 6px) rotate(-8deg); } 20% { opacity: 1; transform: translate(0, 0) rotate(-8deg); } 75% { opacity: 1; } 100% { opacity: 0; transform: translate(10px, -10px) rotate(-8deg); } }
@@ -331,7 +331,7 @@ html[data-momento="sera"] .p-inizio .indice { background: var(--verde-notte); }
   align-items: start;
 }
 .storia__foto--a { grid-column: 1 / 7; --rapporto: 3 / 2; }
-.storia__foto--b { grid-column: 8 / 10; --rapporto: 4 / 5; margin-top: clamp(40px, 8vw, 140px); }
+.storia__foto--b { grid-column: 8 / 10; --rapporto: 3 / 4; margin-top: clamp(40px, 8vw, 140px); }
 .storia__foto--c { grid-column: 10 / 13; --rapporto: 1 / 1; margin-top: clamp(0px, 2vw, 30px); }
 .storia__foto--b .foto__nota, .storia__foto--c .foto__nota { font-size: 13px; }
 

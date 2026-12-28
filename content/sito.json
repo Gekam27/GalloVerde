@@ -76,13 +76,13 @@
 
   "foto": {
     "_nota": "Gli originali stanno in content/foto/. Dopo averne aggiunto o sostituito uno: npm run immagini, poi node build.mjs. Se 'src' è null viene mostrato un riquadro disegnato con la descrizione dello scatto da realizzare. 'esempio': true segnala (solo in anteprima) che è una foto di repertorio da sostituire. 'fuoco' sposta il ritaglio (es. \"50% 30%\").",
-    "pesce":    { "src": "pesce.jpg", "esempio": true, "fuoco": "50% 45%", "alt": "Spaghetti alle vongole con limone, su un tavolo di legno", "didascalia": "Dalla cucina: primi di pesce.", "scatto": "Un primo di pesce appena impiattato al pass, luce laterale.", "credito": "Unsplash, photo-1595295333158" },
-    "sala":     { "src": "sala.jpg", "esempio": true, "fuoco": "40% 60%", "alt": "Tavolo rotondo apparecchiato in una sala con sedie di legno", "didascalia": "La sala, prima del servizio.", "scatto": "La sala apparecchiata, luce del pomeriggio, nessuna persona in posa.", "credito": "Unsplash, photo-1544148103" },
-    "pizza":    { "src": "pizza.jpg", "esempio": true, "fuoco": "50% 50%", "alt": "Una pizza margherita appena sfornata, con il cornicione bruciacchiato", "didascalia": "Appena uscita dal forno.", "scatto": "La bocca del forno a legna con una pizza sulla pala, oppure una pizza appena sfornata dall’alto.", "credito": "Unsplash, photo-1574071318508" },
+    "pesce":    {"src": "pesce.jpg", "fuoco": "50% 45%", "alt": "Cozze e vongole al pomodoro", "didascalia": "I frutti di mare."},
+    "sala":     {"src": "sala.jpg", "fuoco": "40% 60%", "alt": "Tavolo apparecchiato accanto alle vetrate", "didascalia": "La sala, prima del servizio."},
+    "pizza":    {"src": "pizza.jpg", "fuoco": "50% 50%", "alt": "Pizza con prosciutto, pomodorini e basilico", "didascalia": "Appena uscita dal forno."},
     "legna":    { "src": "legna.jpg", "esempio": true, "fuoco": "50% 50%", "alt": "Una catasta di legna spaccata", "didascalia": "La legna per il forno.", "scatto": "La legna accatastata accanto al forno.", "credito": "Mika Baumeister, Unsplash" },
     "lago":     { "src": "lago.jpg", "esempio": true, "fuoco": "50% 60%", "alt": "La riva di un lago con canne e acqua calma", "didascalia": "Verso il lago.", "scatto": "Il Lago Maggiore da Arona o Meina, oppure l’insegna del ristorante la sera.", "credito": "Jade Stephens, Unsplash" },
-    "famiglia": { "src": null, "alt": "La famiglia del Gallo Verde all’ingresso del ristorante", "didascalia": "La famiglia del Gallo Verde.", "scatto": "Ritratto della famiglia all’ingresso, sotto l’insegna, luce naturale." },
-    "archivio1":{ "src": null, "alt": "Fotografia d’archivio del ristorante", "didascalia": "Dall’archivio di famiglia.", "scatto": "Foto d’archivio: l’insegna o la sala nei primi anni." },
-    "archivio2":{ "src": null, "alt": "Fotografia d’archivio della famiglia al lavoro", "didascalia": "Dall’archivio di famiglia.", "scatto": "Foto d’archivio: la famiglia al lavoro." }
+    "famiglia": {"src": "sera.jpg", "fuoco": "50% 50%", "alt": "Tavoli apparecchiati tra le colonne della sala", "didascalia": "La sala di sera."},
+    "archivio1":{"src": "premio.jpg", "fuoco": "50% 50%", "alt": "Pizzaiolo in giacca bianca con medaglia e premio", "didascalia": "Un riconoscimento per la nostra pizza."},
+    "archivio2":{"src": "interni.jpg", "fuoco": "50% 50%", "alt": "Clienti a tavola al Gallo Verde", "didascalia": "Durante il servizio."}
   }
 }

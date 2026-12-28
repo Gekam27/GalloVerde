@@ -38,7 +38,7 @@ ${testata(ctx, 'inizio', 'index')}
   <section class="insegna" aria-labelledby="insegna-titolo">
     <div class="insegna__in">
       <h1 id="insegna-titolo" class="insegna__nome" lang="it"><span class="insegna__gallo-parola">Gallo</span> <span class="insegna__verde-parola">Verde</span></h1>
-      <div class="insegna__gallo">${gallo(ctx.galloSVG, { disegna: true })}</div>
+      <div class="insegna__gallo"><img class="gallo" src="${ctx.radice}assets/img/gallo-crema.svg" width="760" height="842" alt=""></div>
       ${foto(ctx, 'sala', { classe: 'insegna__foto', priorita: true, didascalia: false, sizes: '(max-width: 760px) 100vw, 46vw' })}
       <div class="insegna__testo">
         <p class="insegna__lede">${esc(t('inizioLede', { anni }))}</p>
@@ -88,7 +88,7 @@ ${testata(ctx, 'inizio', 'index')}
         ${notaAnteprima(ctx, t('storiaNotaAnteprima'))}
       </div>
       ${['famiglia', 'archivio1', 'archivio2'].some((k) => sito.anteprima || sito.foto[k]?.src) ? `<div class="storia__album">
-        ${foto(ctx, 'famiglia', { classe: 'storia__foto storia__foto--a', sizes: '(min-width: 900px) 30vw, 90vw' })}
+        ${foto(ctx, 'famiglia', { classe: 'storia__foto storia__foto--a', sizes: '(min-width: 900px) 46vw, 90vw' })}
         ${foto(ctx, 'archivio1', { classe: 'storia__foto storia__foto--b', sizes: '(min-width: 900px) 20vw, 60vw' })}
         ${foto(ctx, 'archivio2', { classe: 'storia__foto storia__foto--c', sizes: '(min-width: 900px) 20vw, 60vw' })}
       </div>` : ''}

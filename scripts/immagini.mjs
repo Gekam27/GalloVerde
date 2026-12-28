@@ -23,8 +23,8 @@ for (const file of (await readdir(sorgente)).filter((f) => /\.(jpe?g|png|webp)$/
   const larghezze = LARGHEZZE.filter((w) => w <= meta.width);
   if (!larghezze.length) larghezze.push(meta.width);
 
-  // Un trattamento comune e leggero, perché foto di provenienza diversa stiano insieme
-  const trattata = () => base.clone().modulate({ saturation: 0.9 }).linear(0.97, 4);
+  // Solo gli scatti di repertorio richiedono la correzione colore.
+  const trattata = () => ['legna', 'lago'].includes(name) ? base.clone().modulate({ saturation: 0.9 }).linear(0.97, 4) : base.clone();
 
   const varianti = [];
   for (const w of larghezze) {

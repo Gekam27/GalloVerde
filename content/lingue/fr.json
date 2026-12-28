@@ -217,15 +217,15 @@
     },
     "foto": {
       "pesce": {
-        "alt": "Spaghetti aux palourdes avec du citron, sur une table en bois",
-        "didascalia": "De la cuisine : les pâtes aux fruits de mer."
+        "alt": "Moules et palourdes à la tomate",
+        "didascalia": "Les fruits de mer."
       },
       "sala": {
-        "alt": "Table ronde dressée dans une salle aux chaises en bois",
+        "alt": "Table dressée près des baies vitrées",
         "didascalia": "La salle, avant le service."
       },
       "pizza": {
-        "alt": "Une pizza margherita tout juste sortie du four, au bord légèrement brûlé",
+        "alt": "Pizza au jambon, tomates cerises et basilic",
         "didascalia": "Tout juste sortie du four."
       },
       "legna": {
@@ -237,16 +237,16 @@
         "didascalia": "Vers le lac."
       },
       "famiglia": {
-        "alt": "La famille du Gallo Verde à l’entrée du restaurant",
-        "didascalia": "La famille du Gallo Verde."
+        "alt": "Tables dressées entre les colonnes de la salle",
+        "didascalia": "La salle le soir."
       },
       "archivio1": {
-        "alt": "Photo d’archives du restaurant",
-        "didascalia": "Des archives de la famille."
+        "alt": "Pizzaïolo en veste blanche avec sa médaille et son prix",
+        "didascalia": "Une récompense pour notre pizza."
       },
       "archivio2": {
-        "alt": "Photo d’archives de la famille au travail",
-        "didascalia": "Des archives de la famille."
+        "alt": "Clients à table au Gallo Verde",
+        "didascalia": "Pendant le service."
       }
     }
   },

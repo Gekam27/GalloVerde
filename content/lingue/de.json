@@ -217,15 +217,15 @@
     },
     "foto": {
       "pesce": {
-        "alt": "Spaghetti mit Venusmuscheln und Zitrone auf einem Holztisch",
-        "didascalia": "Aus der Küche: Pasta mit Fisch."
+        "alt": "Miesmuscheln und Venusmuscheln in Tomatensauce",
+        "didascalia": "Meeresfrüchte."
       },
       "sala": {
-        "alt": "Gedeckter runder Tisch in einem Gastraum mit Holzstühlen",
+        "alt": "Gedeckter Tisch am Fenster",
         "didascalia": "Der Gastraum vor dem Service."
       },
       "pizza": {
-        "alt": "Eine frisch gebackene Pizza Margherita mit leicht angekohltem Rand",
+        "alt": "Pizza mit Schinken, Kirschtomaten und Basilikum",
         "didascalia": "Frisch aus dem Ofen."
       },
       "legna": {
@@ -237,16 +237,16 @@
         "didascalia": "Richtung See."
       },
       "famiglia": {
-        "alt": "Die Familie des Gallo Verde am Eingang des Restaurants",
-        "didascalia": "Die Familie des Gallo Verde."
+        "alt": "Gedeckte Tische zwischen den Säulen im Gastraum",
+        "didascalia": "Der Gastraum am Abend."
       },
       "archivio1": {
-        "alt": "Archivfoto des Restaurants",
-        "didascalia": "Aus dem Familienarchiv."
+        "alt": "Pizzabäcker in weißer Jacke mit Medaille und Auszeichnung",
+        "didascalia": "Eine Auszeichnung für unsere Pizza."
       },
       "archivio2": {
-        "alt": "Archivfoto der Familie bei der Arbeit",
-        "didascalia": "Aus dem Familienarchiv."
+        "alt": "Gäste beim Essen im Gallo Verde",
+        "didascalia": "Während des Betriebs."
       }
     }
   },

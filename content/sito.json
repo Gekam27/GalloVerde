@@ -40,8 +40,8 @@
   "prenotazioneOnline": null,
   "_prenotazioneOnline": "Facoltativo: { \"nome\": \"TheFork\", \"url\": \"https://...\" }",
   "social": {
-    "facebook": "https://www.facebook.com/ristorantegalloverde",
-    "instagram": null
+    "facebook": "https://www.facebook.com/gallo.verde.94/",
+    "instagram": "https://www.instagram.com/ristorante_galloverde/"
   },
   "ragioneSociale": null,
   "_ragioneSociale": "Il nome legale dell’attività, com’è sulla visura (es. \"Gallo Verde di … s.n.c.\"). Compare nel piè di pagina e nella pagina Privacy.",

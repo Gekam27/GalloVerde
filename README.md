@@ -97,6 +97,6 @@ Public sources disagree on some facts, so every item below is marked in the cont
 - [ ] Reservation channels: phone only, or also WhatsApp or an online service?
 - [ ] Menu: the 85 dishes come from the current site (28 December 2026) and have no prices yet. Its allergen PDF is a different printed menu from July 2018, with prices that are surely out of date: ask which dishes are current. The vegetarian/fish/spicy marks were worked out from the ingredients.
 - [ ] Legal name (ragione sociale). The VAT number, 02276630031, comes from the current site.
-- [ ] Social profiles, if any.
+- [x] Social profiles: Instagram and Facebook confirmed by the owner (28 December 2026).
 - [ ] Real photography to replace the stock placeholders: dishes, pizza, the dining room, the wood-fired oven, the family, archive photos, the sign.
 - [ ] Map coordinates (optional, for more precise directions).

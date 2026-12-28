@@ -1,6 +1,6 @@
 // Le pagine del sito. Ogni funzione riceve ctx con i dati già nella lingua della pagina.
 import { esc, GIORNI, fasceTesto, indirizzoRiga, linkMappe, prezzo, giorniChiusura } from './dati.mjs';
-import { head, testata, piede, coda, gallo, foto, freccia, numero } from './parti.mjs';
+import { head, testata, piede, coda, gallo, foto, freccia, numero, linkSocial } from './parti.mjs';
 
 const SEGNI = { vegetariano: 'segnoVegetariano', pesce: 'segnoPesce', piccante: 'segnoPiccante' };
 
@@ -42,10 +42,11 @@ ${testata(ctx, 'inizio', 'index')}
       ${foto(ctx, 'sala', { classe: 'insegna__foto', priorita: true, didascalia: false, sizes: '(max-width: 760px) 100vw, 46vw' })}
       <div class="insegna__testo">
         <p class="insegna__lede">${esc(t('inizioLede', { anni }))}</p>
-        <p class="insegna__azioni">
+        <div class="insegna__azioni">
           <a class="bottone" href="tel:${t0.tel}"><span>${esc(t('prenotaTavolo'))}</span></a>
           <a class="link-freccia link-freccia--chiaro" href="menu.html">${esc(t('sfogliaMenu'))} ${freccia}</a>
-        </p>
+          ${linkSocial(ctx, { classe: 'insegna__social' })}
+        </div>
       </div>
     </div>
   </section>

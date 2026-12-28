@@ -238,6 +238,22 @@
      Lingua: un invito discreto nella lingua del browser, mai un
      reindirizzamento. La scelta (o il "no grazie") viene ricordata.
      ------------------------------------------------------------------ */
+  const tendina = $('.cambia-lingua');
+  if (tendina) {
+    const chiudiFuori = (e) => {
+      if (tendina.open && !tendina.contains(e.target)) tendina.open = false;
+    };
+    document.addEventListener('click', chiudiFuori);
+    document.addEventListener('focusin', chiudiFuori);
+    tendina.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !tendina.open) return;
+      e.stopPropagation();
+      tendina.open = false;
+      $('summary', tendina).focus();
+    });
+    matchMedia('(min-width: 901px)').addEventListener('change', () => { tendina.open = false; });
+  }
+
   const CHIAVE_LINGUA = 'gv-lingua';
   const ricorda = (codice) => { try { localStorage.setItem(CHIAVE_LINGUA, codice); } catch { /* niente memoria: pazienza */ } };
   const ricordata = () => { try { return localStorage.getItem(CHIAVE_LINGUA); } catch { return null; } };

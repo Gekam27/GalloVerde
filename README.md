@@ -95,7 +95,7 @@ Public sources disagree on some facts, so every item below is marked in the cont
 - [ ] Street number and CAP: Via Mazzini 66, 28013 on every page of the current site; some directories list 10.
 - [ ] Family story for the "Storia" section. The year (opened 25 June 1975) comes from the current site.
 - [ ] Reservation channels: phone only, or also WhatsApp or an online service?
-- [ ] Menu: the 85 dishes come from the current site (28 December 2026) and have no prices yet. Its allergen PDF is a different, undated printed menu with prices: ask which one is current. The vegetarian/fish/spicy marks were worked out from the ingredients.
+- [ ] Menu: the 85 dishes come from the current site (28 December 2026) and have no prices yet. Its allergen PDF is a different printed menu from July 2018, with prices that are surely out of date: ask which dishes are current. The vegetarian/fish/spicy marks were worked out from the ingredients.
 - [ ] Legal name (ragione sociale). The VAT number, 02276630031, comes from the current site.
 - [ ] Social profiles, if any.
 - [ ] Real photography to replace the stock placeholders: dishes, pizza, the dining room, the wood-fired oven, the family, archive photos, the sign.
